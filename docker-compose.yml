@@ -1,4 +1,15 @@
 services:
+  # Qdrant Vector Database
+  qdrant:
+    image: qdrant/qdrant:v1.14.1
+    container_name: campusgpt-qdrant
+    restart: always
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
   # Python FastAPI Application
   backend:
     build:
@@ -8,13 +19,21 @@ services:
     restart: always
     env_file:
       - ./campusgpt/.env
+    environment:
+      - QDRANT_URL=http://qdrant:6333
+      - QDRANT_COLLECTION=${QDRANT_COLLECTION:-vitap}
+      - QDRANT_VECTOR_DIM=${QDRANT_VECTOR_DIM:-384}
     volumes:
       - ./campusgpt/chroma_db:/app/chroma_db
+      - ./campusgpt/qdrant_storage:/app/qdrant_storage
       - ./campusgpt/data:/app/data
       - ./campusgpt/app.py:/app/app.py
+      - ./campusgpt/rag:/app/rag
       - C:/Users/hp/.cache/huggingface:/root/.cache/huggingface
     ports:
       - "7860:7860"
+    depends_on:
+      - qdrant
 
 
   # Nginx Reverse Proxy & Static Assets Server
@@ -42,4 +61,7 @@ services:
     command: tunnel --url http://nginx:80
     depends_on:
       - nginx
+
+volumes:
+  qdrant_data:
 

@@ -1,236 +1,277 @@
-# CampusGPT 🎓
+# CampusGPT — VIT-AP AI Assistant
 
-[![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
-[![ChromaDB](https://img.shields.io/badge/VectorDB-ChromaDB-blue?style=for-the-badge&logoColor=white)](https://www.trychroma.com/)
-[![Gemini](https://img.shields.io/badge/LLM-Gemini_Cloud-orange?style=for-the-badge&logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
-[![Cloudflare](https://img.shields.io/badge/Tunnel-Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://www.cloudflare.com/)
+An AI-powered university knowledge assistant that uses **Retrieval-Augmented Generation (RAG)** to answer questions from VIT-AP university documents.
 
-**CampusGPT** is a production-ready, feature-rich **Retrieval-Augmented Generation (RAG) assistant** specifically built for navigating regulations, policies, schedules, and code-of-conduct documents at **VIT-AP University**. It employs an advanced search pipeline combining hybrid retrieval, neural reranking, local/cloud model switching, and automated document synchronization.
+CampusGPT combines hybrid information retrieval, vector databases, CrossEncoder reranking, and grounded LLM generation to provide answers with supporting document references.
 
----
+> **Project status:** Active development. Core hybrid retrieval, grounded generation, reliability guards, and regression tests have been implemented. Final end-to-end Qdrant validation is pending.
 
-## 🚀 Key Features
+## Overview
 
-*   🔍 **Advanced Hybrid Retrieval Pipeline**: Integrates dense vector search (using `sentence-transformers` embeddings in ChromaDB) and sparse lexical search (using `BM25Okapi`) to retrieve highly relevant context.
-*   🥇 **Cross-Encoder Reranking**: Utilizes the `ms-marco-MiniLM-L-6-v2` cross-encoder to re-score and re-rank the retrieved passages for maximum context accuracy.
-*   🧠 **Flexible LLM Architectures**:
-    *   **Cloud Mode**: Uses Google's **Gemini 2.5 Flash** for quick, high-quality, and robust answers.
-    *   **Local Mode**: Fallback to local model execution via **Ollama** (e.g., `qwen2.5:3b`) or **fine-tuned local models** (supports PEFT LoRA adapters / full-model checkpoints loaded on CPU).
-*   🔄 **Dynamic Document Syncing**: Automatically monitors the `campusgpt/data/pdfs/` folder for changes. Adding, modifying, or removing a PDF prompts incremental extraction (via `pypdf`) and updating of text chunks in ChromaDB and BM25.
-*   📝 **Smart Response Sanitizer**: Contains post-processing rules to clean up hallucinations of document paths, strip raw references (e.g. `[1]`, `VIT-AP-Academic-Regulations.pdf`), and filter out pure reference/metadata statements to provide clean, natural-language answers.
-*   🛡️ **Safety Guardrails**: Implements query validation, query length checks (< 500 characters), response content checks, and semantic context filtering.
-*   🔄 **Context-Aware Query Reformulation**: Integrates conversation history with the query optimization engine, allowing contextual follow-up questions (e.g., *"What if it's the second time?"*) to be reformulated into complete standalone queries prior to ChromaDB and BM25 search.
-*   🚦 **Robust Exception Diagnostics**: Gracefully catches specific provider exceptions (such as Gemini API key configuration errors or rate limits) and surfaces descriptive warnings to the user instead of displaying a generic offline message.
-*   🎨 **Premium Dark UI**: Responsive, modern glassmorphic web dashboard with chat-history persistence, real-time backend/Ollama status indicators, and slider-adjustable RAG parameters.
+University information is often spread across PDFs, policies, academic regulations, and schedules. Finding specific rules or numbers manually can be time-consuming.
 
----
+CampusGPT allows users to ask questions in natural language and retrieve relevant passages from an indexed university document collection. Instead of relying solely on an LLM's pretrained weights, it retrieves supporting passages and validates answers against that evidence.
 
-## 🏗️ System Architecture & Workflow
+## Key Features
 
-Here is a comprehensive view of how **CampusGPT** processes document ingestion and handles queries:
+- **Document-based RAG:** Retrieves information from university documents before generating answers.
+- **PDF ingestion:** Extracts, processes, and chunks PDF content using `pypdf` and `RecursiveCharacterTextSplitter`.
+- **Hybrid retrieval:** Combines dense vector search and sparse BM25 retrieval.
+- **Dual vector database support:** Supports ChromaDB (rollback-safe default) and Qdrant.
+- **Reciprocal Rank Fusion (RRF):** Combines dense and sparse retrieval results.
+- **CrossEncoder reranking:** Reorders deduplicated candidate passages using `cross-encoder/ms-marco-MiniLM-L-6-v2`.
+- **Metadata filtering:** Supports filtering by document category and document type.
+- **Grounded generation:** Instructs the LLM to answer strictly from retrieved evidence.
+- **Evidence-based abstention:** Refuses to answer when retrieved evidence is missing or too weak.
+- **Numeric grounding:** Checks numerical claims against retrieved context.
+- **Flexible LLM support:** Supports Google Gemini API (cloud) and local inference via Ollama (`qwen2.5:3b`) or local Transformers (`Qwen/Qwen2.5-0.5B-Instruct`).
+- **Offline-safe web fallback:** Triggers external fallback only when configured thresholds miss and refuses safely when offline/unavailable.
+- **Evaluation framework:** Tracks retrieval metrics (`Recall@k`, `MRR`, `nDCG@10`) and answer-quality metrics.
+- **Docker support:** Provides containerized infrastructure for Qdrant, FastAPI backend, Nginx, and Cloudflare Tunnel.
+
+## System Architecture
 
 ```mermaid
-flowchart LR
-    subgraph Ingestion ["1. Document Ingestion & Sync (Incremental)"]
-        direction LR
-        A[pdfs Folder] -->|Scan / Change Detection| B(sync_database_logic)
-        B -->|Add / Update| C[Extract Text via PdfReader]
-        B -->|Delete| D[Remove Chunks from DB]
-        C --> E[Recursive Character Splitter]
-        E -->|Chunks & Metadata| F[Vector Store: ChromaDB]
-        E -->|Tokenized Corpus| G[Lexical Store: BM25]
-    end
-
-    subgraph QueryPipeline ["2. Query Retrieval & Generation Pipeline"]
-        direction LR
-        H[User Query] -->|Guardrails| I{Valid?}
-        I -->|No| J[Return Error Alert]
-        I -->|Yes| K{Query Optimizer?}
-        K -->|Enabled| L[LLM Query Rewriter + History]
-        K -->|Disabled| M[Raw Query]
-        L --> N[Optimized Query]
-        M --> N
-
-        N -->|Dense Search| O[ChromaDB Vector Retrieval]
-        N -->|Sparse Search| P[BM25 Lexical Retrieval]
-
-        O --> Q[RRF: Reciprocal Rank Fusion]
-        P --> Q
-
-        Q -->|Combined Passages| R{Rerank Enabled?}
-        R -->|Yes| S[Cross-Encoder: ms-marco]
-        R -->|No| T[Direct Pipeline]
-        S --> U[Select Top-K Chunks]
-        T --> U
-
-        U --> V[Construct Context Prompt]
-        V --> W{Select LLM Engine}
-        W -->|Cloud| X[Gemini 2.5 Flash API]
-        W -->|Local / Custom| Y[PEFT CPU / Ollama Qwen]
-
-        X --> Z[Raw LLM Answer]
-        Y --> Z
-
-        Z --> AA[Smart Response Sanitizer]
-        AA -->|Cleaned Text| AB[Render in UI]
-    end
-
-    classDef database fill:#1e3a8a,stroke:#3b82f6,stroke-width:2px,color:#fff;
-    classDef process fill:#1f2937,stroke:#9ca3af,stroke-width:1px,color:#fff;
-    classDef decision fill:#78350f,stroke:#f59e0b,stroke-width:1.5px,color:#fff;
-    class F,G database;
-    class B,C,E,L,O,P,Q,S,V,AA process;
-    class I,K,R,W decision;
+flowchart TD
+    A[User Query] --> B[FastAPI Backend]
+    B --> C[Query Validation & Processing]
+    C --> D[Dense Retrieval]
+    C --> E[Sparse BM25 Retrieval]
+    D --> F[Hybrid Fusion - RRF]
+    E --> F
+    F --> G[Candidate Deduplication & CrossEncoder Reranking]
+    G --> H{Sufficient Evidence?}
+    H -->|No| I[Abstain or Safe Web Fallback]
+    H -->|Yes| J[Grounded Prompt Construction]
+    J --> K[Cloud / Local LLM Inference]
+    K --> L[Numeric Grounding & Validation]
+    L --> M[Answer with Source References]
+    I --> M
+    M --> N[Web Frontend]
 ```
 
-### 🧠 Architectural Deep Dive
+## Technology Stack
 
-#### A. Incremental Database Ingestion & Sync Pipeline
-Instead of rebuilding the entire collection whenever files change, CampusGPT executes an **incremental synchronization routine** (`sync_database_logic`):
-1.  **Change Detection**: Evaluates files in `data/pdfs/` against stored document names in ChromaDB and text file modification times in `extracted/`.
-2.  **State Synchronization**:
-    *   **New/Modified PDFs**: Parsed using `PdfReader`, split using the `RecursiveCharacterTextSplitter` (configured with `chunk_size=1000` and `chunk_overlap=200`), embedded, and indexed.
-    *   **Deleted PDFs**: Dynamically queries and deletes all associated chunks from the ChromaDB collection using metadata querying (`where={"source": pdf_name}`).
-3.  **Search Index Reloading**: Rebuilds the sparse `BM25Okapi` index only when active changes occur.
+| Component | Technologies |
+|---|---|
+| Programming language | Python |
+| Backend | FastAPI, Uvicorn |
+| Frontend | HTML, CSS, JavaScript |
+| PDF & text splitting | `pypdf`, `langchain-text-splitters` |
+| Vector databases | ChromaDB, Qdrant (`qdrant-client`) |
+| Dense retrieval | 384-dimensional embeddings (`sentence-transformers`) |
+| Sparse retrieval | BM25 (`rank-bm25` + Qdrant sparse BM25 encoder) |
+| Hybrid fusion | Reciprocal Rank Fusion (RRF) |
+| Reranking | CrossEncoder (`ms-marco-MiniLM-L-6-v2`) |
+| Cloud & local LLMs | Google Gemini API, Ollama (`qwen2.5:3b`), `Qwen/Qwen2.5-0.5B-Instruct` |
+| Fine-tuning / PEFT | LoRA / PEFT (`peft`, `transformers`, `torch`) |
+| Infrastructure | Docker, Docker Compose, Nginx |
+| Testing | Pytest |
 
-#### B. Retrieval Pipeline & Fusion (RRF)
-To prevent keyword failure in vector models and semantic failure in lexical models, CampusGPT utilizes a hybrid retrieval method:
-1.  **Query Rewriting**: An LLM-powered prompt expands acronyms (e.g. "FAT", "CAT") or adds context like "VIT-AP University" to query terms. It now incorporates **conversation history** to dynamically resolve references/pronouns in follow-up questions, turning them into standalone search queries.
-2.  **Dense Retrieval**: Utilizes ChromaDB to fetch documents matching semantic concepts.
-3.  **Sparse Retrieval**: Utilizes a Python implementation of the BM25 algorithm to capture exact matching strings, regulations, or schedule times.
-4.  **Reciprocal Rank Fusion (RRF)**: Merges retrieval lists by scoring candidates using:
-    $$RRF\_Score(d \in D) = \sum_{m \in M} \frac{1}{k + r_m(d)}$$
-    where $r_m(d)$ is the rank of document $d$ in system $m$, and $k$ is a constant (default $60$). This ensures documents ranked highly in both modes rise to the top.
+## RAG Pipeline
 
-#### C. Cross-Encoder Neural Reranking
-Traditional embedding-based search measures cosine similarity of independent vectors. To achieve optimal alignment, the pipeline passes the top candidates through a **Cross-Encoder model** (`ms-marco-MiniLM-L-6-v2`). The Cross-Encoder processes the query and passage *together* in self-attention layers, computing a robust similarity score that filters out irrelevant search results.
+### 1. Document Ingestion
 
-#### D. Sanitization & Guardrails
-*   **Security Guardrails**: Checks input query sizes to prevent resource exhaustion attacks and filters out malicious inputs.
-*   **Response Sanitization**: Large Language Models tend to append generic citing phrases such as *"based on the provided VIT-AP Academic Regulations.pdf page 3"* or bracketed identifiers like `[1] [2]`. The `clean_llm_answer` post-processor uses regular expression engines to clean citations and discard reference-only sentences while preserving the core factual answer.
+- Loads university PDF documents from `campusgpt/data/pdfs/`.
+- Extracts text using `pypdf`.
+- Splits extracted content into chunks (`chunk_size=1000`, `chunk_overlap=200`).
+- Stores metadata including `source`, `category`, `document_type`, and `page_number`.
 
----
+### 2. Embedding and Indexing
 
-## 📂 Project Structure
+Extracted chunks are converted into 384-dimensional dense embeddings. CampusGPT supports two vector database backends controlled by `RETRIEVAL_BACKEND`:
+
+- **ChromaDB (`chroma`, default):** Original retrieval backend preserved intact as the safe rollback option.
+- **Qdrant (`qdrant`):** Hybrid retrieval backend with dense and sparse vector support stored in a named Docker volume (`qdrant_data`).
+
+### 3. Hybrid Retrieval
+
+CampusGPT combines two retrieval signals using Reciprocal Rank Fusion (RRF):
+
+- **Dense retrieval:** Captures semantic similarity via embeddings.
+- **Sparse retrieval:** Captures exact keywords, codes, and university terminology via BM25 weighting.
+
+### 4. Deduplication & Reranking
+
+Candidate chunks are deduplicated before passing into the `CrossEncoder`, reordering top passages by query-passage relevance while avoiding redundant CPU inference.
+
+### 5. Grounded Generation & Guardrails
+
+The generation pipeline applies:
+- Pre-generation evidence sufficiency and threshold checks.
+- Offline-safe web fallback (never generates factual answers when external lookup fails offline).
+- Context-grounded prompt instructions and numeric grounding validation.
+- Disabling the closed-book LoRA adapter (`disable_adapter()`) by default during grounded RAG so memorized QA responses do not override retrieved documents.
+
+## Evaluation and Results
+
+CampusGPT evaluates retrieval quality, CPU latency, and grounded answer reliability quantitatively.
+
+### Retrieval benchmark (30-query dataset)
+
+Measured on Qdrant hybrid retrieval + deduplicated CrossEncoder reranking (`eval_dataset.json`):
+
+| Metric | Qdrant hybrid + reranking |
+|---|---:|
+| Recall@5 | 0.9833 |
+| Recall@10 | 1.0000 |
+| MRR | 0.9333 |
+| nDCG@10 | 0.9493 |
+
+### Reranking CPU optimization
+
+CPU ablation comparing 20 raw candidates against 12 deduplicated candidates:
+
+| Metric | 20 raw candidates | 12 deduplicated candidates |
+|---|---:|---:|
+| Recall@5 | 0.9833 | 0.9833 |
+| Recall@10 | 1.0000 | 1.0000 |
+| MRR | 0.9333 | 0.9333 |
+| nDCG@10 | 0.9458 | 0.9493 |
+| Mean reranking latency | 1540 ms | 847 ms |
+
+This reduced mean CPU reranking latency by approximately 45% without degrading retrieval quality.
+
+### Answer quality evaluation (55-case benchmark)
+
+Measured across the 55-case evaluation suite (`eval_phase52_dataset.json`) on ChromaDB (412 chunks) with `Qwen/Qwen2.5-0.5B-Instruct` (`max_new_tokens=256`):
+
+| Metric | Baseline (LoRA + Old Prompt) | Phase 5.2 (Base Qwen + Grounded Prompt) | Phase 5.3 (Reliable Grounded Pipeline) |
+|---|---:|---:|---:|
+| Exact answer correctness | 18.2% | 38.2% | 60.0% |
+| Claim-level faithfulness | 48.8% | 82.1% | 95.3% |
+| Numerical accuracy | 50.0% | 74.9% | 84.2% |
+| Completeness | 40.8% | 73.0% | 77.9% |
+| Abstention accuracy | 0.0% | 25.0% | 100.0% |
+| Conflict detection accuracy | 0.0% | 33.3% | 66.7% |
+
+> **Note:** These 55-case metrics reflect offline `chroma` evaluation runs (`max_new_tokens=256`; current default `LOCAL_MAX_NEW_TOKENS` in `campusgpt/app.py` is `180` for lower CPU latency) and should not be interpreted as production-wide accuracy guarantees. Final end-to-end validation on `qdrant` is still pending.
+
+### Reliability regression suite
+
+Automated suite via `pytest campusgpt/tests/ -v` (**39 tests total**):
+
+- **28 offline unit & reliability tests** covering zero-context guards, weak-evidence abstention, offline fallback refusal, LoRA adapter gating, numeric hallucination guards, evaluator calibration, and deduplication.
+- **11 Qdrant integration tests** verifying dense/sparse/hybrid retrieval, RRF, filtering, reranking, corpus `avgdl` consistency, and FastAPI `/api/query` smoke checks (require Qdrant running on `localhost:6333`).
+
+## Project Engineering Challenges
+
+### 1. Closed-book fine-tuning interfering with RAG
+The original LoRA adapter was trained on short closed-book QA pairs, which caused memorized answers to override retrieved document context. Disabling the LoRA adapter by default (`GROUNDED_RAG_DISABLE_CLOSED_BOOK_ADAPTER=1`) during grounded RAG restored faithfulness to retrieved passages.
+
+### 2. Qdrant storage corruption on Windows
+Qdrant raised an `OutputTooSmall` error on Windows NTFS bind-mounted directories. Migrating persistence to a named Docker volume (`qdrant_data:/qdrant/storage`) resolved the error and preserved collections across restarts.
+
+### 3. Retrieval and generation reliability
+Retrieved passages alone do not prevent fabricated numbers or offline hallucinations. Pre-generation sufficiency checks, numeric validation, and explicit offline fallback refusal prevent unsupported claims.
+
+### 4. CPU latency optimization
+Deduplicating candidates before CrossEncoder reranking (`1540 ms` -> `847 ms`) and bounding local CPU generation tokens (`LOCAL_MAX_NEW_TOKENS=180`) improved response times while preserving retrieval accuracy.
+
+## Repository Structure
 
 ```text
-├── campusgpt/                    # Core FastAPI backend & Frontend assets
-│   ├── data/
-│   │   └── pdfs/                 # VIT-AP policy documents (PDF format)
-│   ├── extracted/                # Extracted text outputs from PDFs
-│   ├── scripts/                  # Testing and evaluation utilities
-│   ├── app.py                    # Main FastAPI server (APIs, RAG pipeline, Guardrails)
-│   ├── app.js                    # UI Interaction & REST requests logic
-│   ├── index.html                # Frontend entry layout (Glassmorphism layout)
-│   ├── style.css                 # Custom styled dark aesthetics
-│   ├── build_db.py               # Offline ChromaDB creation script
-│   ├── requirements.txt          # Python packages list
-│   └── Dockerfile                # Multi-stage production container setup
-├── campusgpt_hf/                 # Mirror repository optimized for Hugging Face Spaces
-├── docker-compose.yml            # Multi-container orchestration (FastAPI + Nginx + Cloudflare)
-├── nginx.conf                    # Nginx configuration (serving static assets & API reverse-proxy)
-├── .gitignore                    # Project rules for excluding caches and local credentials
-└── README.md                     # Project documentation (This file)
+├── campusgpt/                 # FastAPI backend, frontend assets, RAG modules, scripts, and tests
+│   ├── data/pdfs/             # Source university PDFs
+│   ├── rag/                   # Hybrid retriever, sparse BM25, Qdrant store, dedup, grounding, evaluation
+│   ├── scripts/               # Evaluation, migration, profiling, and live verification scripts
+│   ├── tests/                 # Pytest unit and reliability regression suites
+│   ├── .env.example           # Documented environment variable defaults (RETRIEVAL_BACKEND=chroma)
+│   ├── app.py                 # Main FastAPI application
+│   └── build_db.py            # Offline ChromaDB index builder
+├── campusgpt_hf/              # Mirror repository for Hugging Face Spaces
+├── dataset/                   # Fine-tuning datasets and preparation scripts
+├── docker-compose.yml         # Qdrant, FastAPI backend (7860), Nginx (80), Cloudflare Tunnel
+└── nginx.conf                 # Reverse proxy configuration
 ```
 
----
+## Running Locally
 
-## ⚙️ Configuration & Environment Variables
+### Prerequisites
 
-Create a file named `.env` in the `campusgpt/` directory (or workspace root if running Docker Compose) to configure settings.
+- Python 3.10+ (tested on Python 3.11)
+- Docker Desktop (required for Qdrant or full Docker Compose deployment)
+- Git
 
-```env
-# Google Gemini API Credentials
-GEMINI_API_KEY=YOUR_GEMINI_API_KEY_HERE
+### 1. Clone the repository
 
-# Ollama Endpoint Configuration (For local fallbacks)
-OLLAMA_URL=http://localhost:11434/api/generate
-OLLAMA_MODEL=qwen2.5:3b
-
-# ChromaDB Custom Collection Name
-CHROMA_COLLECTION=vitap
-```
-
----
-
-## 🛠️ Local Setup Guide
-
-### Method 1: Docker Compose (Recommended)
-This instantiates a full-stack environment consisting of:
-1.  **FastAPI Backend** (Port `7860`)
-2.  **Nginx Server** (Port `80` - serves the HTML/CSS/JS frontend directly and proxies api requests)
-3.  **Cloudflare Tunnel** (automatically provisions a temporary public URL to access your chatbot from anywhere!)
-
-To run using Docker Compose:
-1. Make sure you have Docker and Docker Compose installed.
-2. Place your `.env` file in `./campusgpt/` containing your `GEMINI_API_KEY`.
-3. Run the following command:
-   ```bash
-   docker-compose up --build -d
-   ```
-4. Access the web app at `http://localhost`.
-
----
-
-### Method 2: Manual Installation
-
-#### 1. Setup Virtual Environment
 ```bash
-# Clone the repository and navigate to the directory
+git clone https://github.com/Ramani01/CampusGPT.git
+cd CampusGPT
+```
+
+### 2. Configure environment variables
+
+Copy the template environment file:
+
+- **Windows (PowerShell):**
+  ```powershell
+  Copy-Item campusgpt/.env.example campusgpt/.env
+  ```
+- **Linux / macOS:**
+  ```bash
+  cp campusgpt/.env.example campusgpt/.env
+  ```
+
+`campusgpt/.env.example` defaults safely to `RETRIEVAL_BACKEND=chroma`. To trial Qdrant hybrid retrieval, set `RETRIEVAL_BACKEND=qdrant` in `campusgpt/.env` and ensure `GEMINI_API_KEY` (or a local Ollama/Transformers setup) is configured. Keep secrets out of version control.
+
+### 3. Install Python dependencies
+
+```bash
 cd campusgpt
-
-# Create virtual environment
 python -m venv venv
-source venv/bin/activate  # On Windows: .\venv\Scripts\activate
-
-# Install dependencies
+# Windows: .\venv\Scripts\activate
+# Linux/macOS: source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 2. Index Documents
-Place your university PDF documents inside `campusgpt/data/pdfs/` and run the offline builder to generate the database:
+### 4. Build and populate vector storage
+
+If starting from a fresh clone without prebuilt vector data:
+
 ```bash
+# Build ChromaDB from campusgpt/data/pdfs/
 python build_db.py
 ```
 
-#### 3. Run Server
-Launch the development server via Uvicorn:
+If using `RETRIEVAL_BACKEND=qdrant`, start Qdrant from the repository root and migrate chunks + corpus statistics into the named volume:
+
 ```bash
-uvicorn app:app --host 0.0.0.0 --port 7860 --reload
+# From repository root
+docker compose up -d qdrant
+
+# From campusgpt/
+python scripts/migrate_chroma_to_qdrant.py
 ```
-Open your browser and navigate to `http://localhost:7860` to use the chatbot.
 
----
+### 5. Start FastAPI
 
-## ⚙️ RAG Customization Settings
+From `campusgpt/`:
 
-CampusGPT features an **Agentic RAG Settings** panel directly in the UI where you can configure the search pipeline parameters in real-time:
-*   **Agentic RAG Mode (Toggle)**: Enable/disable retrieval-augmentation. Disabling queries the LLM directly without local context.
-*   **Category Filters**: Limit vector search results to specific document domains (e.g. `Academic`, `Hostel`, `Ethics`, `Admissions`, `Administration`).
-*   **Document Type Filters**: Filter by document type (e.g. `Policy`, `Schedule`, `Affidavit`, `Brochure`).
-*   **Context Chunks (Slider)**: Configure the top-$k$ limit of document snippets to feed into the prompt context (1 to 10 chunks).
-*   **Hybrid Search (Toggle)**: Turn off to rely purely on Dense Vector Search, or turn on to enable combined BM25 search.
-*   **Cross-Encoder Reranking (Toggle)**: Enable or disable the CPU-based MS-Marco reranking step.
-*   **Query Optimizer (Toggle)**: Toggle LLM-powered query expansion/rewriting prior to querying ChromaDB.
+```bash
+uvicorn app:app --host 127.0.0.1 --port 8000
+```
 
----
+Open `http://127.0.0.1:8000` in your browser.
 
-## 🧪 Development & Testing Scripts
+*(To launch the full containerized stack with Nginx on port `80` and FastAPI on `7860`, run `docker compose up -d --build` from the repository root.)*
 
-Inside `campusgpt/scripts/` are a few utility scripts you can execute for diagnostics:
-*   `test_local_server.py`: Runs basic checks on the local FastAPI endpoints.
-*   `test_query.py`: Directly queries the backend engine from command line to verify RAG response quality.
-*   `test_api_models.py`: Verifies connections and response capabilities of Ollama and Gemini API.
-*   `test_cleaner_new.py`: Inspects string post-processing cleaner rules on simulated LLM outputs.
+## Testing
 
----
+Start Qdrant first if running the full integration suite (`docker compose up -d qdrant`), then run pytest from the repository root:
 
-## 🤗 Deployment to Hugging Face Spaces
+```bash
+pytest campusgpt/tests/ -v
+```
 
-This project contains a mirror version in `campusgpt_hf` configured with a custom `Dockerfile` ready to deploy directly as a Hugging Face Space using the Docker SDK:
-1. Create a new Space on [Hugging Face](https://huggingface.co/new-space).
-2. Choose **Docker** as the SDK.
-3. Push the files under `campusgpt_hf` to the Space repository or link it to your GitHub repo.
-4. Set the `GEMINI_API_KEY` repository secret in the Space Settings page for cloud generation support.
+## Future Improvements
+
+- Improve multi-page PDF table and schedule extraction.
+- Improve numerical precision on complex local CPU queries.
+- Expand conflict detection across university documents.
+- Complete final end-to-end validation on Qdrant.
+- Expand evaluation dataset coverage and deployment monitoring.
+
+## License
+
+Add an appropriate license before making the repository public, and verify redistribution permissions for all included university PDF documents.

@@ -1,0 +1,150 @@
+{
+  "chroma_before": 412,
+  "chroma_after": 412,
+  "results": [
+    {
+      "id": "t01_acad_dyod",
+      "status_code": 200,
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "backend": "qdrant",
+      "web_fallback_triggered": false,
+      "sources": [
+        "IDP+Draft.pdf",
+        "IDP+Draft.pdf",
+        "VIT-AP-University-IPR_Policy-and-Guidelines.pdf",
+        "IDP+Draft.pdf"
+      ],
+      "answer": "The Design Your Own Degree (DYOD) programme at VIT-AP offers Minors, Specializations, and Double Majors options.",
+      "timings_ms": {
+        "retrieval_ms": 1575.09,
+        "rerank_ms": 1571.8,
+        "prompt_ms": 92.68,
+        "generation_ms": 28280.86,
+        "total_ms": 35621.38
+      },
+      "http_wall_ms": 35732.64
+    },
+    {
+      "id": "t02_acad_ipr_rev",
+      "status_code": 200,
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "backend": "qdrant",
+      "web_fallback_triggered": false,
+      "sources": [
+        "VIT-AP-University-IPR_Policy-and-Guidelines.pdf",
+        "VIT-AP-University-IPR_Policy-and-Guidelines.pdf",
+        "VIT-AP-University-IPR_Policy-and-Guidelines.pdf",
+        "VIT-AP-University-IPR_Policy-and-Guidelines.pdf"
+      ],
+      "answer": "The revenue-sharing ratio between inventors and VIT-AP University for commercialized intellectual property is currently 60:40. This means that 60% of the revenue arising from the commercial exploitation of IP will be shared equally between the inventor(s) and the University.",
+      "timings_ms": {
+        "retrieval_ms": 7637.83,
+        "rerank_ms": 1664.02,
+        "prompt_ms": 11.01,
+        "generation_ms": 44073.43,
+        "total_ms": 59649.03
+      },
+      "http_wall_ms": 63954.95
+    },
+    {
+      "id": "t05_adm_msc_ds",
+      "status_code": 200,
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "backend": "qdrant",
+      "web_fallback_triggered": false,
+      "sources": [
+        "M.Sc.Programme-With-Entrance-Information-Brochure.pdf",
+        "vitree-january-2025-information-brochure.pdf",
+        "M.Sc.Programme-With-Entrance-Information-Brochure.pdf",
+        "vitree-january-2025-information-brochure.pdf"
+      ],
+      "answer": "1. **Eligibility Criteria**:\n- **Graduation in Mathematics / Computer Science / Computer Application / Physics / Statistics / Data Science or UG Degree in Engineering or Technology in CSE/IT/ECE/EEE/E&I/ Mechanical/Civil with a minimum of 60% marks or 6.5 CGPA on a 10-point scale**\n\n2. **Annual Tuition Fee**:\n- **\u20b9 3,000**\n\nGiven these points, the eligibility criteria for M.Sc. Data Science at VIT-AP are that the candidate must have graduated from an institution located in India and have a minimum of 60% marks or 6.5 CGPA on a",
+      "timings_ms": {
+        "retrieval_ms": 1375.1,
+        "rerank_ms": 1844.85,
+        "prompt_ms": 9.71,
+        "generation_ms": 3366173.25,
+        "total_ms": 3373653.84
+      },
+      "http_wall_ms": 3373888.03
+    },
+    {
+      "id": "t13_gen_motto",
+      "status_code": 200,
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "backend": "qdrant",
+      "web_fallback_triggered": false,
+      "sources": [
+        "IDP+Draft.pdf",
+        "IDP+Draft.pdf",
+        "VIT-AP-University-IPR_Policy-and-Guidelines.pdf",
+        "VIT-AP-University-IPR_Policy-and-Guidelines.pdf"
+      ],
+      "answer": "Apply Knowledge, Improve Life!",
+      "timings_ms": {
+        "retrieval_ms": 1596.62,
+        "rerank_ms": 1548.53,
+        "prompt_ms": 8.15,
+        "generation_ms": 14226.54,
+        "total_ms": 21902.28
+      },
+      "http_wall_ms": 22051.21
+    },
+    {
+      "id": "t14_nomatch_filter",
+      "status_code": 200,
+      "active_model": "Offline Web Fallback (Unavailable)",
+      "backend": "qdrant",
+      "web_fallback_triggered": true,
+      "sources": [],
+      "answer": "No relevant university documents were found, and live web search is currently unavailable.",
+      "timings_ms": {
+        "retrieval_ms": 1417.74,
+        "rerank_ms": 0.76,
+        "prompt_ms": 0.07,
+        "generation_ms": 9.65,
+        "total_ms": 5722.98
+      },
+      "http_wall_ms": 5782.36
+    },
+    {
+      "id": "t15_external_web",
+      "status_code": 200,
+      "active_model": "Offline Web Fallback (Unavailable)",
+      "backend": "qdrant",
+      "web_fallback_triggered": true,
+      "sources": [],
+      "answer": "No relevant university documents were found, and live web search is currently unavailable.",
+      "timings_ms": {
+        "retrieval_ms": 882.14,
+        "rerank_ms": 3065.69,
+        "prompt_ms": 0.03,
+        "generation_ms": 8.06,
+        "total_ms": 8048.2
+      },
+      "http_wall_ms": 8066.39
+    },
+    {
+      "id": "weak_vitap_mess_fee",
+      "status_code": 200,
+      "active_model": "Weak Evidence Guard",
+      "backend": "qdrant",
+      "web_fallback_triggered": false,
+      "sources": [
+        "VIT-AP-ADMISSION-POLICY.pdf",
+        "VIT-AP-ADMISSION-POLICY.pdf",
+        "VIT-AP-ADMISSION-POLICY.pdf",
+        "vitree-january-2025-information-brochure.pdf"
+      ],
+      "answer": "The requested information is unavailable in the retrieved documents.",
+      "timings_ms": {
+        "retrieval_ms": 910.23,
+        "rerank_ms": 1604.17,
+        "prompt_ms": 0.0,
+        "generation_ms": 0.0,
+        "total_ms": 6547.17
+      },
+      "http_wall_ms": 6575.76
+    }
+  ]
+}

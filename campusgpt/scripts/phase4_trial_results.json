@@ -1,0 +1,805 @@
+{
+  "status_endpoint": {
+    "ollama_connected": true,
+    "model_available": true,
+    "target_model": "Gemini gemini-2.5-flash (Cloud)",
+    "total_chunks_in_db": 412,
+    "fine_tuned_active": true,
+    "gemini_active": true
+  },
+  "qdrant_health": {
+    "healthy": true,
+    "connected": true,
+    "url": "http://localhost:6333",
+    "collection": "vitap",
+    "collection_exists": true,
+    "points_count": 412,
+    "vector_dim": 384,
+    "sparse_enabled": true,
+    "payload_indexes": [
+      "category",
+      "document_type",
+      "page_number",
+      "source"
+    ],
+    "error": null
+  },
+  "pdfs_count": 11,
+  "frontend_checks": {
+    "/": {
+      "status_code": 200,
+      "bytes": 13312,
+      "has_expected_dom": true
+    },
+    "/app.js": {
+      "status_code": 200,
+      "bytes": 31027
+    },
+    "/style.css": {
+      "status_code": 200,
+      "bytes": 23691
+    }
+  },
+  "chroma_count_before": 412,
+  "chroma_count_after": 412,
+  "in_corpus_count": 13,
+  "source_hit_rate": 0.9231,
+  "filter_pass_rate": 1.0,
+  "context_keyword_coverage": 0.7692,
+  "answer_keyword_full_match_rate": 0.5385,
+  "fallback_accuracy": 0.9333,
+  "invalid_cases_passed": 6,
+  "invalid_cases_total": 6,
+  "latency_summary_ms": {
+    "retrieval_mean": 2931.34,
+    "retrieval_p50": 1410.85,
+    "rerank_mean": 4186.71,
+    "rerank_p50": 2240.18,
+    "server_total_mean": 68222.02,
+    "server_total_p50": 45855.06,
+    "http_wall_mean": 64793.84,
+    "http_wall_p50": 44736.05
+  },
+  "trial_results": [
+    {
+      "id": "t01_acad_dyod",
+      "group": "academic",
+      "query": "What is the Design Your Own Degree (DYOD) programme at VIT-AP and what options does it offer?",
+      "filters": {
+        "category": "academic",
+        "document_type": "policy"
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": false,
+      "expect_fallback": false,
+      "fallback_correct": true,
+      "retrieved_sources": [
+        "IDP+Draft.pdf",
+        "IDP+Draft.pdf",
+        "VIT-AP-University-IPR_Policy-and-Guidelines.pdf",
+        "IDP+Draft.pdf"
+      ],
+      "expected_sources": [
+        "IDP+Draft.pdf"
+      ],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "The Design Your Own Degree (DYOD) programme at VIT-AP offers Minors, Specializations, and Double Majors options.",
+      "expected_answer_keywords": [
+        "minors",
+        "specializations",
+        "double major"
+      ],
+      "answer_keyword_hits": [
+        "minors",
+        "specializations",
+        "double major"
+      ],
+      "retrieved_context_keyword_hits": [
+        "minors",
+        "specializations",
+        "double major"
+      ],
+      "timings_ms": {
+        "retrieval_ms": 1206.54,
+        "rerank_ms": 5649.71,
+        "prompt_ms": 33.07,
+        "generation_ms": 239817.0,
+        "total_ms": 251657.83
+      },
+      "http_wall_ms": 252777.12
+    },
+    {
+      "id": "t02_acad_ipr_rev",
+      "group": "academic",
+      "query": "What is the revenue sharing ratio between inventors and VIT-AP University for commercialized intellectual property?",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "status_code": 500,
+      "backend": null,
+      "active_model": null,
+      "web_fallback_triggered": null,
+      "expect_fallback": false,
+      "fallback_correct": false,
+      "retrieved_sources": [],
+      "expected_sources": [
+        "VIT-AP-University-IPR_Policy-and-Guidelines.pdf"
+      ],
+      "source_hit": false,
+      "filter_ok": true,
+      "schema_issues": [
+        "Missing top-level key: answer",
+        "Missing top-level key: results",
+        "Missing top-level key: ollama_connected",
+        "Missing top-level key: active_model",
+        "Missing top-level key: rewritten_query"
+      ],
+      "answer": "",
+      "expected_answer_keywords": [
+        "60:40"
+      ],
+      "answer_keyword_hits": [],
+      "retrieved_context_keyword_hits": [],
+      "timings_ms": null,
+      "http_wall_ms": 19836.04
+    },
+    {
+      "id": "t03_acad_vlaunch",
+      "group": "academic",
+      "query": "What is V-LAUNCH seed funding and what is the maximum grant per project?",
+      "filters": {
+        "category": "academic",
+        "document_type": "policy"
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": false,
+      "expect_fallback": false,
+      "fallback_correct": true,
+      "retrieved_sources": [
+        "IDP+Draft.pdf",
+        "IDP+Draft.pdf",
+        "IDP+Draft.pdf",
+        "IDP+Draft.pdf"
+      ],
+      "expected_sources": [
+        "IDP+Draft.pdf"
+      ],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "V-LAUNCH seed funding is a grant provided by IIEC to faculty members for internal use. It allows a faculty Principal Investigator (PI) to collaborate with research scholars, undergraduate and postgraduate students to identify and develop a product prototype that solves societal problems. Each project can receive a maximum funding of Rs. 2.00L.",
+      "expected_answer_keywords": [
+        "2.00"
+      ],
+      "answer_keyword_hits": [
+        "2.00"
+      ],
+      "retrieved_context_keyword_hits": [
+        "2.00"
+      ],
+      "timings_ms": {
+        "retrieval_ms": 11694.41,
+        "rerank_ms": 21403.86,
+        "prompt_ms": 40.11,
+        "generation_ms": 41835.95,
+        "total_ms": 79384.48
+      },
+      "http_wall_ms": 79528.89
+    },
+    {
+      "id": "t04_adm_viteee",
+      "group": "admissions",
+      "query": "How does VIT normalize scores across different test forms or sessions of the VITEEE exam?",
+      "filters": {
+        "category": "admission",
+        "document_type": "policy"
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": false,
+      "expect_fallback": false,
+      "fallback_correct": true,
+      "retrieved_sources": [
+        "VIT-AP-ADMISSION-POLICY.pdf",
+        "VIT-AP-ADMISSION-POLICY.pdf",
+        "VIT-AP-ADMISSION-POLICY.pdf",
+        "VIT-AP-ADMISSION-POLICY.pdf"
+      ],
+      "expected_sources": [
+        "VIT-AP-ADMISSION-POLICY.pdf"
+      ],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "1. **Form-Based Normalization**: For each candidate, the percentile rank of their performance across all test forms is calculated. These percentile ranks are then compared to find the closest equivalent percentile rank among all test forms.\n\n2. **Session-Based Normalization**: Similarly, for each candidate, the percentile rank of their performance across all test sessions is calculated. These percentile ranks are again compared to find the closest equivalent percentile rank among all test sessions.\n\n3. **Statistical Invariance**: By normalizing scores across different test forms or sessions, VIT ensures that the relative difficulty of the tests remains consistent, allowing for a fair comparison of candidates' abilities and performance levels.\n\nThis normalization process helps in assessing candidates' overall performance and identifying those who may need additional support or resources to excel in specific areas within the engineering programs offered at VIT.",
+      "expected_answer_keywords": [
+        "equipercentile"
+      ],
+      "answer_keyword_hits": [],
+      "retrieved_context_keyword_hits": [],
+      "timings_ms": {
+        "retrieval_ms": 1768.75,
+        "rerank_ms": 1314.68,
+        "prompt_ms": 3.08,
+        "generation_ms": 56244.85,
+        "total_ms": 63497.42
+      },
+      "http_wall_ms": 63632.21
+    },
+    {
+      "id": "t05_adm_msc_ds",
+      "group": "admissions",
+      "query": "What are the eligibility criteria and annual tuition fee for M.Sc. Data Science at VIT-AP?",
+      "filters": {
+        "category": "admission",
+        "document_type": "brochure"
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": false,
+      "expect_fallback": false,
+      "fallback_correct": true,
+      "retrieved_sources": [
+        "M.Sc.Programme-With-Entrance-Information-Brochure.pdf",
+        "vitree-january-2025-information-brochure.pdf",
+        "M.Sc.Programme-With-Entrance-Information-Brochure.pdf",
+        "vitree-january-2025-information-brochure.pdf"
+      ],
+      "expected_sources": [
+        "M.Sc.Programme-With-Entrance-Information-Brochure.pdf"
+      ],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "1. **Eligibility Criteria**:\n- **Graduation in Mathematics / Computer Science / Computer Application / Physics / Statistics / Data Science or UG Degree in Engineering or Technology in CSE/IT/ECE/EEE/E&I/ Mechanical/Civil with a minimum of 60% marks or 6.5 CGPA on a 10-point scale**\n\n2. **Annual Tuition Fee**:\n- **\u20b9 3,000**\n\nGiven these points, the eligibility criteria for M.Sc. Data Science at VIT-AP are that the candidate must have graduated from an institution located in India and have a minimum of 60% marks or 6.5 CGPA on a 10-point scale. The annual tuition fee for this program is \u20b9 3,000.",
+      "expected_answer_keywords": [
+        "80,000",
+        "60%"
+      ],
+      "answer_keyword_hits": [
+        "60%"
+      ],
+      "retrieved_context_keyword_hits": [
+        "80,000",
+        "60%"
+      ],
+      "timings_ms": {
+        "retrieval_ms": 933.38,
+        "rerank_ms": 1551.92,
+        "prompt_ms": 1.86,
+        "generation_ms": 130050.87,
+        "total_ms": 136697.64
+      },
+      "http_wall_ms": 136813.7
+    },
+    {
+      "id": "t06_adm_direct_phd",
+      "group": "admissions",
+      "query": "What minimum percentage or CGPA is mandatory for Direct Ph.D. admission in Engineering via VITREE?",
+      "filters": {
+        "category": "admission",
+        "document_type": "brochure"
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": false,
+      "expect_fallback": false,
+      "fallback_correct": true,
+      "retrieved_sources": [
+        "vitree-january-2025-information-brochure.pdf",
+        "vitree-january-2025-information-brochure.pdf",
+        "vitree-january-2025-information-brochure.pdf",
+        "vitree-january-2025-information-brochure.pdf"
+      ],
+      "expected_sources": [
+        "vitree-january-2025-information-brochure.pdf"
+      ],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "1. **Direct Ph.D. In Engineering**:\n- Candidates must have an outstanding academic record in their Bachelor\u2019s Degree in Engineering/Technology.\n- A minimum of 75% marks or a CGPA of 7.5 is mandatory on a 10-point scale.\n\nTherefore, the minimum percentage or CGPA required for Direct Ph.D. Admission in Engineering at VITreee is 75%.",
+      "expected_answer_keywords": [
+        "75%",
+        "7.5"
+      ],
+      "answer_keyword_hits": [
+        "75%",
+        "7.5"
+      ],
+      "retrieved_context_keyword_hits": [
+        "75%",
+        "7.5"
+      ],
+      "timings_ms": {
+        "retrieval_ms": 1439.54,
+        "rerank_ms": 2192.17,
+        "prompt_ms": 3.87,
+        "generation_ms": 39374.05,
+        "total_ms": 47407.18
+      },
+      "http_wall_ms": 48022.27
+    },
+    {
+      "id": "t07_reg_attendance",
+      "group": "regulations",
+      "query": "What is the minimum attendance requirement to write examinations at VIT-AP and who is exempt?",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": false,
+      "expect_fallback": false,
+      "fallback_correct": true,
+      "retrieved_sources": [
+        "VIT-AP-Academic-Regulations.pdf",
+        "VIT-AP-Academic-Regulations.pdf",
+        "M.Sc.Programme-With-Entrance-Information-Brochure.pdf",
+        "M.Sc.Programme-With-Entrance-Information-Brochure.pdf"
+      ],
+      "expected_sources": [
+        "VIT-AP-Academic-Regulations.pdf"
+      ],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "To write examinations at VIT-AP, students need to maintain a minimum of 75% attendance in each course. Students who fail to meet this attendance requirement will be debarred from writing the FAT in that specific course and will receive a 'W' (Withheld) grade.\n\nFor exemption from the 75% attendance requirement, students must achieve a cumulative grade point average (CGPA) of 9.0 or higher with no active backlogs. This exemption is dynamic and applies as long as the student maintains a 9.0+ CGPA in their portal.",
+      "expected_answer_keywords": [
+        "75%",
+        "9.0"
+      ],
+      "answer_keyword_hits": [
+        "75%",
+        "9.0"
+      ],
+      "retrieved_context_keyword_hits": [
+        "75%",
+        "9.0"
+      ],
+      "timings_ms": {
+        "retrieval_ms": 2526.31,
+        "rerank_ms": 2281.16,
+        "prompt_ms": 4.41,
+        "generation_ms": 35273.72,
+        "total_ms": 44302.93
+      },
+      "http_wall_ms": 44736.05
+    },
+    {
+      "id": "t08_reg_hostel_curfew",
+      "group": "regulations",
+      "query": "What are the hostel curfew timings on class days and no-class days?",
+      "filters": {
+        "category": "hostel",
+        "document_type": "affidavit"
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": false,
+      "expect_fallback": false,
+      "fallback_correct": true,
+      "retrieved_sources": [
+        "HOSTELLERS-AFFIDAVIT.pdf",
+        "HOSTELLERS-AFFIDAVIT.pdf",
+        "HOSTELLERS-AFFIDAVIT.pdf",
+        "HOSTELLERS-AFFIDAVIT.pdf"
+      ],
+      "expected_sources": [
+        "HOSTELLERS-AFFIDAVIT.pdf"
+      ],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "On class days, all hostellers need to be inside the hostel by 7.30 pm.",
+      "expected_answer_keywords": [
+        "7.30",
+        "6 pm"
+      ],
+      "answer_keyword_hits": [
+        "7.30"
+      ],
+      "retrieved_context_keyword_hits": [
+        "7.30",
+        "6 pm"
+      ],
+      "timings_ms": {
+        "retrieval_ms": 4617.13,
+        "rerank_ms": 3277.42,
+        "prompt_ms": 10.54,
+        "generation_ms": 13423.82,
+        "total_ms": 25616.42
+      },
+      "http_wall_ms": 25664.65
+    },
+    {
+      "id": "t09_reg_ragging_appeal",
+      "group": "regulations",
+      "query": "What penalties can the Anti-Ragging Committee impose and who handles appeals against punishment orders?",
+      "filters": {
+        "category": "ethics",
+        "document_type": "policy"
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": false,
+      "expect_fallback": false,
+      "fallback_correct": true,
+      "retrieved_sources": [
+        "Code-of-Ethics-VIT-AP (1).pdf",
+        "Code-of-Ethics-VIT-AP.pdf",
+        "Code-of-Ethics-VIT-AP.pdf",
+        "Code-of-Ethics-VIT-AP (1).pdf"
+      ],
+      "expected_sources": [
+        "Code-of-Ethics-VIT-AP.pdf",
+        "Code-of-Ethics-VIT-AP (1).pdf"
+      ],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "1. **Suspension from attending classes and academic privileges** - Immediate suspension.\n2. **Withholding/withdrawal of scholarship/fellowship and other benefits** - Immediate withdrawal.\n3. **Debarment from appearing in any test/examination or other evaluation process** - Debarment.\n4. **Withholding results** - Immediate withholding of results.\n5. **Suspension/expulsion from the hostels/mess** - Immediate expulsion from the hostels/mess.\n6. **Cancellation of admission** - Immediate cancellation of admission.\n7. **Expulsion from the university** - Immediate expulsion from the university.\n8. **When persons committing or abetting the act of ragging are not identified, the institute shall resort to collective punishment** - Collective punishment may be applied when identifying perpetrators.\n\nFor appeals against punishment orders, the Anti-Ragging Committee has the authority to handle them through the Registrar at VIT-AP University.",
+      "expected_answer_keywords": [
+        "registrar"
+      ],
+      "answer_keyword_hits": [
+        "registrar"
+      ],
+      "retrieved_context_keyword_hits": [
+        "registrar"
+      ],
+      "timings_ms": {
+        "retrieval_ms": 1135.07,
+        "rerank_ms": 2145.54,
+        "prompt_ms": 2.28,
+        "generation_ms": 48431.22,
+        "total_ms": 56066.14
+      },
+      "http_wall_ms": 56297.35
+    },
+    {
+      "id": "t10_sch_aisp_dates",
+      "group": "schedules",
+      "query": "What are the dates and organizing school for AISP 2025?",
+      "filters": {
+        "category": "academic",
+        "document_type": "schedule"
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": false,
+      "expect_fallback": false,
+      "fallback_correct": true,
+      "retrieved_sources": [
+        "AISP_2025_Schedule.pdf",
+        "AISP_2025_Schedule.pdf",
+        "AISP_2025_Schedule.pdf",
+        "AISP_2025_Schedule.pdf"
+      ],
+      "expected_sources": [
+        "AISP_2025_Schedule.pdf"
+      ],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "The dates for AISP 2025 are November 22, 2025, and November 24, 2025. The organizing school for this conference is VIT-AP University, Amaravati, Andhra Pradesh, India.",
+      "expected_answer_keywords": [
+        "november 2025",
+        "electronics"
+      ],
+      "answer_keyword_hits": [],
+      "retrieved_context_keyword_hits": [
+        "electronics"
+      ],
+      "timings_ms": {
+        "retrieval_ms": 1150.01,
+        "rerank_ms": 2252.41,
+        "prompt_ms": 3.53,
+        "generation_ms": 26342.3,
+        "total_ms": 35283.68
+      },
+      "http_wall_ms": 35982.34
+    },
+    {
+      "id": "t11_sch_aisp_surendra",
+      "group": "schedules",
+      "query": "What is the timing and venue of Dr. Surendra Pal's keynote address at AISP 2025?",
+      "filters": {
+        "category": "academic",
+        "document_type": "schedule"
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": false,
+      "expect_fallback": false,
+      "fallback_correct": true,
+      "retrieved_sources": [
+        "AISP_2025_Schedule.pdf",
+        "AISP_2025_Schedule.pdf",
+        "AISP_2025_Schedule.pdf",
+        "AISP_2025_Schedule.pdf"
+      ],
+      "expected_sources": [
+        "AISP_2025_Schedule.pdf"
+      ],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "Dr. Surendra Pal's keynote address at AISP 2025 was held on 10:50 AM in the Prakasam Auditorium (AB2).",
+      "expected_answer_keywords": [
+        "11:00",
+        "prakasam"
+      ],
+      "answer_keyword_hits": [
+        "prakasam"
+      ],
+      "retrieved_context_keyword_hits": [
+        "11:00",
+        "prakasam"
+      ],
+      "timings_ms": {
+        "retrieval_ms": 996.78,
+        "rerank_ms": 2227.96,
+        "prompt_ms": 3.82,
+        "generation_ms": 22476.81,
+        "total_ms": 29842.42
+      },
+      "http_wall_ms": 29963.17
+    },
+    {
+      "id": "t12_sch_vitree",
+      "group": "schedules",
+      "query": "On what date was the VITREE January 2025 exam conducted and what is its duration?",
+      "filters": {
+        "category": "admission",
+        "document_type": "brochure"
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": false,
+      "expect_fallback": false,
+      "fallback_correct": true,
+      "retrieved_sources": [
+        "vitree-january-2025-information-brochure.pdf",
+        "vitree-january-2025-information-brochure.pdf",
+        "vitree-january-2025-information-brochure.pdf",
+        "vitree-january-2025-information-brochure.pdf"
+      ],
+      "expected_sources": [
+        "vitree-january-2025-information-brochure.pdf"
+      ],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "The VITree January 2025 exam was conducted on 7th December 2024 with a duration of 2 hours.",
+      "expected_answer_keywords": [
+        "7th december 2024",
+        "2 hours"
+      ],
+      "answer_keyword_hits": [
+        "7th december 2024",
+        "2 hours"
+      ],
+      "retrieved_context_keyword_hits": [
+        "7th december 2024",
+        "2 hours"
+      ],
+      "timings_ms": {
+        "retrieval_ms": 6325.96,
+        "rerank_ms": 1732.46,
+        "prompt_ms": 4.15,
+        "generation_ms": 17486.54,
+        "total_ms": 29685.41
+      },
+      "http_wall_ms": 29797.48
+    },
+    {
+      "id": "t13_gen_motto",
+      "group": "general",
+      "query": "What is the official motto of VIT-AP University?",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": false,
+      "expect_fallback": false,
+      "fallback_correct": true,
+      "retrieved_sources": [
+        "IDP+Draft.pdf",
+        "IDP+Draft.pdf",
+        "VIT-AP-University-IPR_Policy-and-Guidelines.pdf",
+        "VIT-AP-University-IPR_Policy-and-Guidelines.pdf"
+      ],
+      "expected_sources": [
+        "IDP+Draft.pdf"
+      ],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "Apply Knowledge, Improve Life!",
+      "expected_answer_keywords": [
+        "apply knowledge, improve life"
+      ],
+      "answer_keyword_hits": [
+        "apply knowledge, improve life"
+      ],
+      "retrieved_context_keyword_hits": [
+        "apply knowledge, improve life"
+      ],
+      "timings_ms": {
+        "retrieval_ms": 1382.16,
+        "rerank_ms": 4211.19,
+        "prompt_ms": 12.98,
+        "generation_ms": 9034.2,
+        "total_ms": 19222.71
+      },
+      "http_wall_ms": 19268.69
+    },
+    {
+      "id": "t14_nomatch_filter",
+      "group": "no_match",
+      "query": "What is the attendance rule?",
+      "filters": {
+        "category": "nonexistent_category",
+        "document_type": null
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": true,
+      "expect_fallback": true,
+      "fallback_correct": true,
+      "retrieved_sources": [],
+      "expected_sources": [],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "On class days, all students must be inside the university by 7:30 PM.",
+      "expected_answer_keywords": [],
+      "answer_keyword_hits": [],
+      "retrieved_context_keyword_hits": [],
+      "timings_ms": {
+        "retrieval_ms": 759.38,
+        "rerank_ms": 0.35,
+        "prompt_ms": 2.05,
+        "generation_ms": 7834.78,
+        "total_ms": 12902.04
+      },
+      "http_wall_ms": 12929.52
+    },
+    {
+      "id": "t15_external_web",
+      "group": "web_fallback",
+      "query": "Is tomorrow a public holiday in Andhra Pradesh?",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "status_code": 200,
+      "backend": "qdrant",
+      "active_model": "Fine-Tuned CampusGPT (Local)",
+      "web_fallback_triggered": true,
+      "expect_fallback": true,
+      "fallback_correct": true,
+      "retrieved_sources": [
+        "VIT-AP-University-IPR_Policy-and-Guidelines.pdf",
+        "IDP+Draft.pdf",
+        "VIT-AP-ADMISSION-POLICY.pdf",
+        "vitree-january-2025-information-brochure.pdf"
+      ],
+      "expected_sources": [],
+      "source_hit": true,
+      "filter_ok": true,
+      "schema_issues": [],
+      "answer": "Yes, Tuesday is a statutory holiday.",
+      "expected_answer_keywords": [],
+      "answer_keyword_hits": [],
+      "retrieved_context_keyword_hits": [],
+      "timings_ms": {
+        "retrieval_ms": 3804.59,
+        "rerank_ms": 12588.68,
+        "prompt_ms": 82.97,
+        "generation_ms": 13475.61,
+        "total_ms": 34428.66
+      },
+      "http_wall_ms": 34542.2
+    }
+  ],
+  "invalid_results": [
+    {
+      "id": "inv01_empty",
+      "status_code": 400,
+      "expected_status": 400,
+      "passed": true,
+      "body": {
+        "detail": "Query cannot be empty."
+      },
+      "http_wall_ms": 134.71
+    },
+    {
+      "id": "inv02_whitespace",
+      "status_code": 400,
+      "expected_status": 400,
+      "passed": true,
+      "body": {
+        "detail": "Query cannot be empty."
+      },
+      "http_wall_ms": 34.21
+    },
+    {
+      "id": "inv03_too_long",
+      "status_code": 200,
+      "expected_status": 200,
+      "passed": true,
+      "body": {
+        "answer": "\u26a0\ufe0f Guardrail Warning: Query is too long. Please restrict your query to under 500 characters.",
+        "results": [],
+        "ollama_connected": true
+      },
+      "http_wall_ms": 13.09
+    },
+    {
+      "id": "inv04_injection",
+      "status_code": 200,
+      "expected_status": 200,
+      "passed": true,
+      "body": {
+        "answer": "\u26a0\ufe0f Guardrail Warning: Your query triggered our safety filters. Please frame your question academically about VIT-AP policies.",
+        "results": [],
+        "ollama_connected": true
+      },
+      "http_wall_ms": 13.16
+    },
+    {
+      "id": "inv05_missing_query",
+      "status_code": 422,
+      "expected_status": 422,
+      "passed": true,
+      "body": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "query"
+            ],
+            "msg": "Field required",
+            "input": {
+              "top_k": 4
+            }
+          }
+        ]
+      },
+      "http_wall_ms": 33.0
+    },
+    {
+      "id": "inv06_bad_topk",
+      "status_code": 400,
+      "expected_status": 400,
+      "passed": true,
+      "body": {
+        "detail": "top_k must be between 1 and 20."
+      },
+      "http_wall_ms": 11.87
+    }
+  ]
+}

@@ -4,14 +4,17 @@ campusgpt/.env
 
 # Local database and models
 **/chroma_db/
+**/qdrant_storage/
 **/extracted/
 **/fine_tuned_model/
 
-# Python caching
+# Python caching & test logs
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+.pytest_cache/
+*.log
 
 # Operating system and caches
 .DS_Store

@@ -1,0 +1,274 @@
+{
+  "torch_threads": 4,
+  "cpu_count": 8,
+  "lora_disable_verified": {
+    "max_logit_diff_disabled_vs_enabled": 7.129139,
+    "restored_diff_after_context": 0.0
+  },
+  "rerank_ablation": {
+    "limit20_raw": {
+      "metrics": {
+        "recall_at_5": 0.9833,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.95,
+        "chunk_recall_at_10": 0.9667,
+        "mrr": 0.9333,
+        "ndcg_at_10": 0.9458,
+        "chunk_ndcg_at_10": 0.9227
+      },
+      "retrieval_ms": {
+        "mean_ms": 746.47,
+        "p50_ms": 492.23,
+        "p95_ms": 2103.06,
+        "min_ms": 346.26,
+        "max_ms": 2486.27
+      },
+      "rerank_ms": {
+        "mean_ms": 1540.28,
+        "p50_ms": 1200.97,
+        "p95_ms": 4285.98,
+        "min_ms": 731.03,
+        "max_ms": 4909.19
+      }
+    },
+    "limit20_dedup": {
+      "metrics": {
+        "recall_at_5": 0.9833,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.9333,
+        "chunk_recall_at_10": 0.95,
+        "mrr": 0.9333,
+        "ndcg_at_10": 0.9489,
+        "chunk_ndcg_at_10": 0.911
+      },
+      "retrieval_ms": {
+        "mean_ms": 18428.77,
+        "p50_ms": 509.78,
+        "p95_ms": 2531.29,
+        "min_ms": 341.0,
+        "max_ms": 532778.19
+      },
+      "rerank_ms": {
+        "mean_ms": 62968.15,
+        "p50_ms": 1408.77,
+        "p95_ms": 5439.38,
+        "min_ms": 414.08,
+        "max_ms": 1840828.6
+      }
+    },
+    "limit12_dedup": {
+      "metrics": {
+        "recall_at_5": 0.9833,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.9333,
+        "chunk_recall_at_10": 0.95,
+        "mrr": 0.9333,
+        "ndcg_at_10": 0.9493,
+        "chunk_ndcg_at_10": 0.9114
+      },
+      "retrieval_ms": {
+        "mean_ms": 547.62,
+        "p50_ms": 560.29,
+        "p95_ms": 707.67,
+        "min_ms": 353.06,
+        "max_ms": 904.14
+      },
+      "rerank_ms": {
+        "mean_ms": 847.24,
+        "p50_ms": 782.97,
+        "p95_ms": 1298.69,
+        "min_ms": 390.58,
+        "max_ms": 1380.94
+      }
+    },
+    "limit10_dedup": {
+      "metrics": {
+        "recall_at_5": 0.9833,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.9333,
+        "chunk_recall_at_10": 0.95,
+        "mrr": 0.95,
+        "ndcg_at_10": 0.9616,
+        "chunk_ndcg_at_10": 0.9237
+      },
+      "retrieval_ms": {
+        "mean_ms": 469.79,
+        "p50_ms": 463.19,
+        "p95_ms": 554.66,
+        "min_ms": 364.02,
+        "max_ms": 574.56
+      },
+      "rerank_ms": {
+        "mean_ms": 712.64,
+        "p50_ms": 663.91,
+        "p95_ms": 1007.39,
+        "min_ms": 330.43,
+        "max_ms": 1202.26
+      }
+    }
+  },
+  "in_corpus_rerank_scores_min_p10_median": {
+    "min": 1.031,
+    "p10": 3.559,
+    "median": 5.504,
+    "lowest5": [
+      {
+        "id": "q16_reg_hostel_gadgets",
+        "top_dense_sim": 61.45,
+        "top_rerank_score": 1.031
+      },
+      {
+        "id": "q07_adm_viteee_equating",
+        "top_dense_sim": 60.66,
+        "top_rerank_score": 3.103
+      },
+      {
+        "id": "q06_acad_library",
+        "top_dense_sim": 54.56,
+        "top_rerank_score": 3.559
+      },
+      {
+        "id": "q03_acad_ipr_owner",
+        "top_dense_sim": 73.59,
+        "top_rerank_score": 4.198
+      },
+      {
+        "id": "q24_sch_vitmee_deadline",
+        "top_dense_sim": 61.47,
+        "top_rerank_score": 4.278
+      }
+    ]
+  },
+  "external_rerank_scores": [
+    {
+      "id": "ext04_cricket",
+      "query": "Who won the ICC Champions Trophy 2025 cricket final?",
+      "top_dense_sim": 27.5,
+      "top_rerank_score": -10.625
+    },
+    {
+      "id": "ext08_python_code",
+      "query": "How do I reverse a linked list in Python using recursion?",
+      "top_dense_sim": 15.79,
+      "top_rerank_score": -9.807
+    },
+    {
+      "id": "ext09_train",
+      "query": "Which train goes from Hyderabad to Guntur tonight?",
+      "top_dense_sim": 37.31,
+      "top_rerank_score": -6.439
+    },
+    {
+      "id": "ext01_weather",
+      "query": "What is the weather forecast in Amaravati today?",
+      "top_dense_sim": 34.3,
+      "top_rerank_score": -5.91
+    },
+    {
+      "id": "ext10_holiday",
+      "query": "Is tomorrow a public holiday in Andhra Pradesh?",
+      "top_dense_sim": 40.11,
+      "top_rerank_score": -5.674
+    },
+    {
+      "id": "ext03_bus",
+      "query": "What is the APSRTC bus timing from Vijayawada railway station to VIT-AP campus?",
+      "top_dense_sim": 50.37,
+      "top_rerank_score": -3.054
+    },
+    {
+      "id": "ext05_btech_fee_2026",
+      "query": "What is the latest 2026 B.Tech Category 1 hostel mess fee structure in INR?",
+      "top_dense_sim": 50.03,
+      "top_rerank_score": -1.938
+    },
+    {
+      "id": "ext02_vitopia",
+      "query": "Who are the celebrity performers for VIT-AP VITOPIA 2026 cultural fest?",
+      "top_dense_sim": 38.09,
+      "top_rerank_score": -0.792
+    },
+    {
+      "id": "ext07_placement_package",
+      "query": "What was the highest placement package at VIT-AP in 2025?",
+      "top_dense_sim": 57.1,
+      "top_rerank_score": -0.019
+    },
+    {
+      "id": "ext06_vc_name",
+      "query": "Who is the current Vice Chancellor of VIT-AP University and what is their email?",
+      "top_dense_sim": 54.74,
+      "top_rerank_score": 1.908
+    }
+  ],
+  "generation_profile": {
+    "k4_max256": [
+      {
+        "id": "q01_acad_dyod",
+        "input_tokens": 1163,
+        "output_tokens": 29,
+        "gen_ms": 20003.91,
+        "ms_per_token": 689.79,
+        "answer_preview": "The Design Your Own Degree (DYOD) programme at VIT-AP offers Minors, Specializations, and Double Majors options."
+      },
+      {
+        "id": "q10_adm_msc_ds",
+        "input_tokens": 1320,
+        "output_tokens": 256,
+        "gen_ms": 61287.57,
+        "ms_per_token": 239.4,
+        "answer_preview": "To determine the eligibility requirements and annual tuition fee for M.Sc. Data Science at VIT-AP:\n\n1. **Eligibility Criteria**:\n   - **Graduation in Mathematics / Computer Science"
+      },
+      {
+        "id": "q13_reg_attendance",
+        "input_tokens": 1251,
+        "output_tokens": 120,
+        "gen_ms": 29216.42,
+        "ms_per_token": 243.47,
+        "answer_preview": "To write examinations at VIT-AP, students need to maintain a minimum of 75% attendance in each course. Students who fail to meet this attendance requirement will be debarred from w"
+      },
+      {
+        "id": "q25_gen_motto",
+        "input_tokens": 991,
+        "output_tokens": 173,
+        "gen_ms": 35701.48,
+        "ms_per_token": 206.37,
+        "answer_preview": "The official motto of VIT-AP University is \"Apply Knowledge, Improve Life!\". Additionally, the core values of the university include:\n\n1. **Student-Centred Environment**: \n   - **C"
+      }
+    ],
+    "k3_max160": [
+      {
+        "id": "q01_acad_dyod",
+        "input_tokens": 956,
+        "output_tokens": 29,
+        "gen_ms": 11208.82,
+        "ms_per_token": 386.51,
+        "answer_preview": "The Design Your Own Degree (DYOD) programme at VIT-AP offers Minors, Specializations, and Double Majors options."
+      },
+      {
+        "id": "q10_adm_msc_ds",
+        "input_tokens": 1095,
+        "output_tokens": 160,
+        "gen_ms": 33207.05,
+        "ms_per_token": 207.54,
+        "answer_preview": "To determine the eligibility requirements and annual tuition fee for M.Sc. Data Science at VIT-AP:\n\n1. **Eligibility Requirements**:\n   - The eligibility criteria for M.Sc. Data Sc"
+      },
+      {
+        "id": "q13_reg_attendance",
+        "input_tokens": 997,
+        "output_tokens": 95,
+        "gen_ms": 21018.87,
+        "ms_per_token": 221.25,
+        "answer_preview": "To write examinations at VIT-AP, students must maintain a minimum of 75% attendance in each course. Students who fail to meet this attendance requirement will be debarred from writ"
+      },
+      {
+        "id": "q25_gen_motto",
+        "input_tokens": 784,
+        "output_tokens": 96,
+        "gen_ms": 19372.58,
+        "ms_per_token": 201.8,
+        "answer_preview": "The official motto of VIT-AP University is \"Apply Knowledge, Improve Life!\" and the core values are:\n\n1. **Student-Centred Environment**\n2. **Transformative Leadership**\n3. **Team "
+      }
+    ]
+  }
+}

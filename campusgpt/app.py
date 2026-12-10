@@ -1,8 +1,9 @@
 import os
 import re
+import time
 import requests
 import chromadb
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, nullcontext
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
@@ -21,6 +22,77 @@ try:
     from duckduckgo_search import DDGS
 except ImportError:
     DDGS = None
+
+try:
+    from rag.dedup import build_deduplication_report, compute_file_sha256, compute_text_sha256
+    from rag.generation import (
+        OFFLINE_WEB_UNAVAILABLE_ANSWER,
+        UNAVAILABLE_ANSWER,
+        build_flat_rag_prompt,
+        build_rag_system_prompt,
+        build_rag_user_prompt,
+        capitalize_sentences,
+        clean_llm_answer,
+        deduplicate_retrieved_items,
+        format_retrieved_context,
+        has_sufficient_evidence,
+        is_vitap_specific_query,
+        should_trigger_secondary_web_fallback,
+    )
+    from rag.grounding import (
+        detect_context_conflicts,
+        ensure_conflict_preservation,
+        validate_numeric_grounding,
+    )
+    from rag.qdrant_store import (
+        check_qdrant_health,
+        ensure_collection as ensure_qdrant_collection,
+        get_qdrant_client,
+        get_qdrant_config,
+        upsert_documents_incremental,
+    )
+    from rag.retriever import QdrantHybridRetriever
+except ImportError:
+    try:
+        from campusgpt.rag.dedup import build_deduplication_report, compute_file_sha256, compute_text_sha256
+        from campusgpt.rag.generation import (
+            OFFLINE_WEB_UNAVAILABLE_ANSWER,
+            UNAVAILABLE_ANSWER,
+            build_flat_rag_prompt,
+            build_rag_system_prompt,
+            build_rag_user_prompt,
+            capitalize_sentences,
+            clean_llm_answer,
+            deduplicate_retrieved_items,
+            format_retrieved_context,
+            has_sufficient_evidence,
+            is_vitap_specific_query,
+            should_trigger_secondary_web_fallback,
+        )
+        from campusgpt.rag.grounding import (
+            detect_context_conflicts,
+            ensure_conflict_preservation,
+            validate_numeric_grounding,
+        )
+        from campusgpt.rag.qdrant_store import (
+            check_qdrant_health,
+            ensure_collection as ensure_qdrant_collection,
+            get_qdrant_client,
+            get_qdrant_config,
+            upsert_documents_incremental,
+        )
+        from campusgpt.rag.retriever import QdrantHybridRetriever
+    except ImportError as e:
+        print(f"Warning: Could not import Qdrant store/retriever module: {e}")
+        build_deduplication_report = None
+        compute_file_sha256 = None
+        compute_text_sha256 = None
+        check_qdrant_health = None
+        ensure_qdrant_collection = None
+        get_qdrant_client = None
+        get_qdrant_config = None
+        upsert_documents_incremental = None
+        QdrantHybridRetriever = None
 
 def search_web(query: str, max_results: int = 5) -> List[dict]:
     if not DDGS:
@@ -46,113 +118,7 @@ def search_web(query: str, max_results: int = 5) -> List[dict]:
             print(f"Web search failed with backend {backend}: {e}")
     return []
 
-def clean_llm_answer(text: str) -> str:
-    if not text:
-        return text
-
-    # Strip markdown links (e.g. [Google](https://google.com) -> Google)
-    text = re.sub(r'\[([^\]]+)\]\([^\)]+\)', r'\1', text)
-    # Strip bracketed reference numbers like [1], [2], [1, 2], [1 - 3]
-    text = re.sub(r'\[\d+(?:[\s,\\\-]*\d+)*\]', '', text)
-    # Strip parenthesized reference numbers like (1), (2), (1, 2)
-    text = re.sub(r'\(\d+(?:[\s,\\\-]*\d+)*\)', '', text)
-
-    # Specific documents and files
-    pdf_pattern = r'[\w\-\+\.]+(?:\s+\(\d+\))?\.pdf'
-    
-    doc_names = [
-        pdf_pattern,
-        r'vit\-ap academic regulations',
-        r'academic regulations',
-        r'code of ethics',
-        r'hostellers affidavit',
-        r'idp\+?draft',
-        r'idp draft',
-        r'ipr policy and guidelines',
-        r'ipr policy',
-        r'ipr guidelines',
-        r'admission policy',
-        r'aisp 2025 schedule',
-        r'aisp schedule',
-        r'm\.sc\.\s*programme[\w\-\s]*brochure',
-        r'm\.sc\.\s*programme',
-        r'public self disclosure',
-        r'self disclosure',
-        r'vitree[\w\-\s]*brochure',
-    ]
-
-    # Generic terms for documents/sources
-    generic_terms = [
-        r'the (?:provided )?documents?',
-        r'the (?:provided )?snippets?',
-        r'the (?:provided )?policies?',
-        r'the (?:provided )?regulations?',
-        r'the (?:provided )?affidavits?',
-        r'the (?:provided )?guidelines?',
-        r'the (?:provided )?files?',
-        r'the (?:provided )?context',
-        r'the (?:provided )?sources?',
-        r'the (?:provided )?database',
-        r'the (?:provided )?texts?',
-    ]
-
-    all_docs_pattern = '|'.join(doc_names + generic_terms)
-
-    # Split into sentences to filter out pure reference sentences
-    sentences = re.split(r'(?<=[.!?])\s+', text)
-    cleaned_sentences = []
-
-    # Regex to match sentences that are purely about where the info is located or what a doc contains
-    sentence_ref_regex = (
-        r'(?i)^\s*(?:please\s+)?(?:you\s+can\s+(?:find|check|read|see|look\s+up)\s+)?'
-        r'(?:the|this|these|our|more|provided|local|context|source|\s)*\s*'
-        r'(?:this|these|it|information|info|details?|regulations?|guidelines?|policies?|rules?|fees?|timings?|procedures?|affidavits?|pages?|numbers?|snippets?|documents?|snippets)\s+'
-        r'(?:is|are|was|were|can\s+be|will\s+be|has\s+been|have\s+been|only|just|\s)*\s*'
-        r'(?:described|detailed|specified|outlined|found|stated|contained|mentioned|given|provided|explained|retrieved|sourced|contain|contains|list|lists|show|shows|have|has|include|includes)\b'
-        r'[^.]{0,30}?' # limit intermediate words before preposition to prevent matching long clauses
-        r'(?:in|from|under|at|by|refer\s+to|see|check|details?\s+in)\s+(?:the\s+)?(?:provided\s+)?'
-        r'(?:' + all_docs_pattern + r')\b\s*[\.\!\?]?\s*$'
-    )
-
-    for s in sentences:
-        s_strip = s.strip()
-        if not s_strip:
-            continue
-        
-        # If it's a pure reference sentence, discard it completely
-        if re.match(sentence_ref_regex, s_strip):
-            continue
-            
-        # Otherwise, clean the sentence at the word/phrase level
-        # 1. Strip introductory phrases + document/generic mentions
-        intro_phrase_regex = r'(?i)\b(?:according to|based on|as per|in accordance with|referring to|refer to|in|from|under|details? in|specified in|described in|outlined in|contained in|see|as mentioned in|as outlined in|as detailed in|as described in|as specified in|found in|stated in)\s+(?:the\s+)?(?:provided\s+)?(?:' + all_docs_pattern + r')\b(?:,\s*)?'
-        s_clean = re.sub(intro_phrase_regex, '', s_strip)
-
-        # 2. Strip standalone PDF filenames
-        s_clean = re.sub(r'(?i)\b[\w\-\+\.]+(?:\s+\(\d+\))?\.pdf\b', '', s_clean)
-
-        # 3. Clean up empty parentheses/brackets
-        s_clean = s_clean.replace("()", "").replace("[]", "")
-
-        # 4. Clean up spacing and punctuation
-        s_clean = re.sub(r'\s{2,}', ' ', s_clean)
-        s_clean = s_clean.replace(" .", ".").replace(" ,", ",").strip()
-        
-        if s_clean:
-            cleaned_sentences.append(s_clean)
-
-    text = ' '.join(cleaned_sentences)
-    text = capitalize_sentences(text)
-    return text
-
-def capitalize_sentences(text: str) -> str:
-    if not text:
-        return text
-    # Capitalize first character of text if it's a letter
-    text = re.sub(r'^([a-z])', lambda m: m.group(1).upper(), text)
-    # Capitalize first character after a sentence boundary (.!? followed by whitespace)
-    text = re.sub(r'([\.\!\?]\s+)([a-z])', lambda m: m.group(1) + m.group(2).upper(), text)
-    return text
+# Grounded answer sanitizer & capitalization helpers are imported from rag.generation.
 
 
 
@@ -223,7 +189,7 @@ def generate_gemini_response(prompt_text: str, max_tokens: int = 8192, enable_se
     payload = {
         "contents": contents,
         "generationConfig": {
-            "temperature": 0.3,
+            "temperature": 0.1,
             "maxOutputTokens": max_tokens
         },
         "safetySettings": [
@@ -285,19 +251,30 @@ def load_fine_tuned_model():
             from transformers import AutoTokenizer, AutoModelForCausalLM, pipeline
             import torch
             try:
-                tokenizer = AutoTokenizer.from_pretrained(FINE_TUNED_MODEL_PATH)
-            except Exception as tok_err:
-                print(f"Tokenizer not found in fine-tuned model path ({tok_err}). Loading from base model 'Qwen/Qwen2.5-0.5B-Instruct'...")
-                tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
+                tokenizer = AutoTokenizer.from_pretrained(FINE_TUNED_MODEL_PATH, local_files_only=True)
+            except Exception:
+                try:
+                    tokenizer = AutoTokenizer.from_pretrained(FINE_TUNED_MODEL_PATH)
+                except Exception as tok_err:
+                    print(f"Tokenizer not found in fine-tuned model path ({tok_err}). Loading from base model 'Qwen/Qwen2.5-0.5B-Instruct'...")
+                    tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", local_files_only=True)
                 
             if has_adapter:
                 from peft import PeftModel
                 print("Loading base model 'Qwen/Qwen2.5-0.5B-Instruct' on CPU...")
-                base_model = AutoModelForCausalLM.from_pretrained(
-                    "Qwen/Qwen2.5-0.5B-Instruct",
-                    torch_dtype=torch.float32,
-                    device_map="cpu"
-                )
+                try:
+                    base_model = AutoModelForCausalLM.from_pretrained(
+                        "Qwen/Qwen2.5-0.5B-Instruct",
+                        torch_dtype=torch.float32,
+                        device_map="cpu",
+                        local_files_only=True,
+                    )
+                except Exception:
+                    base_model = AutoModelForCausalLM.from_pretrained(
+                        "Qwen/Qwen2.5-0.5B-Instruct",
+                        torch_dtype=torch.float32,
+                        device_map="cpu",
+                    )
                 print("Loading PEFT adapter weights...")
                 model = PeftModel.from_pretrained(base_model, FINE_TUNED_MODEL_PATH)
             else:
@@ -321,6 +298,39 @@ def load_fine_tuned_model():
 
 # Reranker global reference
 reranker = None
+qdrant_client = None
+qdrant_retriever = None
+
+def init_qdrant():
+    global qdrant_client, qdrant_retriever
+    if get_qdrant_client is None or ensure_qdrant_collection is None:
+        return
+    try:
+        qdrant_client = get_qdrant_client()
+        result = ensure_qdrant_collection(client=qdrant_client)
+        qdrant_retriever = None
+        print(
+            f"Qdrant collection '{result['collection']}' ready "
+            f"(created={result['created']}, dim={result['vector_dim']}, distance={result['distance']}, hybrid={result.get('hybrid_enabled')})."
+        )
+    except Exception as e:
+        print(f"Warning: Qdrant initialization skipped (service may be offline): {e}")
+        qdrant_client = None
+        qdrant_retriever = None
+
+def get_qdrant_retriever():
+    global qdrant_client, qdrant_retriever
+    if QdrantHybridRetriever is None:
+        return None
+    if qdrant_client is None and get_qdrant_client is not None:
+        qdrant_client = get_qdrant_client()
+    if qdrant_retriever is None or qdrant_retriever.reranker is not reranker:
+        qdrant_retriever = QdrantHybridRetriever(
+            client=qdrant_client,
+            embedding_fn=emb_fn,
+            reranker=reranker,
+        )
+    return qdrant_retriever
 
 def load_reranker():
     global reranker
@@ -341,11 +351,19 @@ async def lifespan(app: FastAPI):
     # Load models inside the worker process
     load_fine_tuned_model()
     load_reranker()
+    init_qdrant()
     yield
     # Clean up on shutdown
-    global fine_tuned_pipeline, reranker
+    global fine_tuned_pipeline, reranker, qdrant_client, qdrant_retriever
     fine_tuned_pipeline = None
     reranker = None
+    qdrant_retriever = None
+    if qdrant_client is not None:
+        try:
+            qdrant_client.close()
+        except Exception:
+            pass
+        qdrant_client = None
 
 app = FastAPI(title="CampusGPT RAG Web API", lifespan=lifespan)
 
@@ -490,6 +508,20 @@ def sync_database_logic() -> dict:
     )
     
     chunks_added_count = 0
+    skipped_duplicates = []
+
+    # Track text hashes of already-indexed PDFs so newly added duplicates are skipped
+    # without deleting existing records automatically.
+    indexed_text_hashes = {}
+    if compute_text_sha256 is not None:
+        for existing_source in sorted(db_sources):
+            existing_txt = os.path.join(extracted_dir, existing_source.replace(".pdf", ".txt"))
+            if os.path.exists(existing_txt):
+                try:
+                    with open(existing_txt, "r", encoding="utf-8") as ef:
+                        indexed_text_hashes.setdefault(compute_text_sha256(ef.read(), normalize=True), existing_source)
+                except Exception:
+                    pass
     
     for pdf_name in pdf_files:
         pdf_path = os.path.join(PDF_DIR, pdf_name)
@@ -529,7 +561,23 @@ def sync_database_logic() -> dict:
                         text += page_text + "\n"
                     else:
                         text += f"[Empty Page {idx + 1}]\n"
-                
+
+                content_hash = compute_text_sha256(text, normalize=True) if compute_text_sha256 else None
+                if (
+                    content_hash
+                    and pdf_name not in db_sources
+                    and content_hash in indexed_text_hashes
+                    and indexed_text_hashes[content_hash] != pdf_name
+                ):
+                    canonical_src = indexed_text_hashes[content_hash]
+                    print(f"Skipping duplicate PDF '{pdf_name}' (matches existing '{canonical_src}').")
+                    skipped_duplicates.append({
+                        "duplicate_source": pdf_name,
+                        "canonical_source": canonical_src,
+                        "content_hash": content_hash,
+                    })
+                    continue
+
                 with open(txt_path, "w", encoding="utf-8") as f:
                     f.write(text)
                     
@@ -548,7 +596,8 @@ def sync_database_logic() -> dict:
                         {
                             "source": pdf_name,
                             "category": doc_meta["category"],
-                            "document_type": doc_meta["document_type"]
+                            "document_type": doc_meta["document_type"],
+                            **({"content_hash": content_hash} if content_hash else {}),
                         }
                         for _ in range(len(chunks))
                     ]
@@ -563,7 +612,35 @@ def sync_database_logic() -> dict:
                             documents=batch_chunks,
                             metadatas=batch_metadatas
                         )
+
+                    # Keep Qdrant synchronized incrementally using corpus sparse statistics
+                    if qdrant_client is not None and upsert_documents_incremental is not None:
+                        try:
+                            import uuid as _uuid
+                            _ns = _uuid.uuid5(_uuid.NAMESPACE_URL, "campusgpt:vitap:chromadb")
+                            q_ids = [str(_uuid.uuid5(_ns, cid)) for cid in ids]
+                            raw_vecs = emb_fn(chunks)
+                            dense_vecs = [v.tolist() if hasattr(v, "tolist") else list(v) for v in raw_vecs]
+                            q_payloads = [
+                                {**meta, "chroma_id": cid}
+                                for meta, cid in zip(metadatas, ids)
+                            ]
+                            upsert_documents_incremental(
+                                client=qdrant_client,
+                                collection_name=None,
+                                point_ids=q_ids,
+                                documents=chunks,
+                                dense_vectors=dense_vecs,
+                                payloads=q_payloads,
+                            )
+                            if qdrant_retriever is not None:
+                                qdrant_retriever.refresh_sparse_stats()
+                        except Exception as qe:
+                            print(f"Qdrant incremental sync skipped for {pdf_name}: {qe}")
+
                     chunks_added_count += len(chunks)
+                    if content_hash:
+                        indexed_text_hashes.setdefault(content_hash, pdf_name)
                     
                 updated_files.append(pdf_name)
             except Exception as e:
@@ -579,6 +656,7 @@ def sync_database_logic() -> dict:
         "status": "success",
         "updated_files": updated_files,
         "deleted_files": deleted_files,
+        "skipped_duplicates": skipped_duplicates,
         "chunks_added": chunks_added_count,
         "total_chunks": collection.count()
     }
@@ -697,21 +775,22 @@ def reciprocal_rank_fusion(vector_results: list, bm25_results: list, k: int = 60
 
 def rerank_passages(query: str, passages: list, top_k: int = 4) -> list:
     """
-    Uses the CrossEncoder to rerank candidates.
+    Uses the CrossEncoder to rerank deduplicated candidates.
     """
-    if not reranker or not passages:
-        return passages[:top_k]
-        
-    pairs = [[query, p["document"]] for p in passages]
+    target = deduplicate_retrieved_items(passages) if passages else []
+    if not reranker or not target:
+        return target[:top_k]
+
+    pairs = [[query, p["document"]] for p in target]
     try:
         scores = reranker.predict(pairs)
         for idx, score in enumerate(scores):
-            passages[idx]["rerank_score"] = float(score)
-        passages.sort(key=lambda x: x["rerank_score"], reverse=True)
-        return passages[:top_k]
+            target[idx]["rerank_score"] = float(score)
+        target.sort(key=lambda x: x["rerank_score"], reverse=True)
+        return target[:top_k]
     except Exception as e:
         print("Reranking failed:", e)
-        return passages[:top_k]
+        return target[:top_k]
 
 @app.get("/")
 def read_root():
@@ -764,6 +843,32 @@ def check_status():
         "gemini_active": gemini_active
     }
 
+@app.get("/api/health/qdrant")
+def qdrant_health():
+    """
+    Checks Qdrant connectivity and target collection readiness.
+    """
+    if check_qdrant_health is None:
+        raise HTTPException(status_code=503, detail="Qdrant store module not available.")
+    return check_qdrant_health(client=qdrant_client)
+
+@app.get("/api/dedup/report")
+def dedup_report():
+    """
+    Read-only content-hash deduplication report across PDFs, ChromaDB, and Qdrant.
+    """
+    if build_deduplication_report is None:
+        raise HTTPException(status_code=503, detail="Deduplication module not available.")
+    from pathlib import Path as _Path
+    q_col = get_qdrant_config().collection_name if get_qdrant_config else None
+    return build_deduplication_report(
+        pdf_dir=_Path(PDF_DIR),
+        extracted_dir=_Path(BASE_DIR) / "extracted",
+        chroma_collection=collection,
+        qdrant_client=qdrant_client,
+        qdrant_collection=q_col,
+    )
+
 @app.get("/api/pdfs")
 def list_pdfs():
     """
@@ -806,15 +911,214 @@ def sync_database():
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+def _synthesize_answer(
+    query: str,
+    context_text: str,
+    is_external: bool,
+    history: Optional[List[dict]],
+    active_model: Optional[str],
+) -> tuple[Optional[str], bool, Optional[str], float, float]:
+    """
+    Synthesize a grounded answer across the model fallback chain:
+    Gemini (Cloud) -> Local Fine-Tuned / Base Qwen2.5 -> Local Ollama.
+    Returns (answer, ollama_connected, used_model, prompt_ms, generation_ms).
+    """
+    global fine_tuned_pipeline
+    answer = None
+    ollama_connected = False
+    used_model = None
+    gemini_error_message = None
+    gemini_error_model = None
+    prompt_ms = 0.0
+    generation_ms = 0.0
+    has_context = bool(context_text and context_text.strip())
+
+    # Scenario A: Google Gemini API (Cloud)
+    if GEMINI_API_KEY and (has_context or is_external):
+        t_p = time.perf_counter()
+        prompt = build_flat_rag_prompt(
+            query=query,
+            context_text=context_text,
+            is_external=is_external,
+        )
+        prompt_ms += (time.perf_counter() - t_p) * 1000.0
+        print(f"Generating answer via Google Gemini API (Cloud) with enable_search={is_external}...")
+        t_g = time.perf_counter()
+        try:
+            answer = generate_gemini_response(
+                prompt,
+                max_tokens=8192,
+                enable_search=is_external,
+                history=history,
+            )
+            if answer:
+                ollama_connected = True  # Virtual online status for UI
+                used_model = "Gemini 2.5 Flash (Cloud)"
+            else:
+                print("Failed to generate response from Google Gemini API. Falling back to local models...")
+        except GeminiRateLimitError:
+            print("Gemini API rate limit hit. Falling back to local models...")
+            gemini_error_message = "⚠️ CampusGPT is currently receiving too many requests. Please try again in a few moments."
+            gemini_error_model = "Gemini 2.5 Flash (Rate Limited)"
+        except GeminiAuthError as e:
+            print(f"Gemini API authentication error: {e}. Falling back to local models...")
+            gemini_error_message = "⚠️ CampusGPT configuration error: Invalid Gemini API key or unauthorized access. Please check your .env configuration."
+            gemini_error_model = "Gemini API Auth Failure"
+        except GeminiAPIError as e:
+            print(f"Gemini API error during synthesis: {e}. Falling back to local models...")
+        generation_ms += (time.perf_counter() - t_g) * 1000.0
+
+    # Never invoke local models when there is zero retrieved/web evidence
+    if not answer and not has_context:
+        if gemini_error_message:
+            return gemini_error_message, ollama_connected, gemini_error_model, round(prompt_ms, 2), round(generation_ms, 2)
+        fallback_msg = OFFLINE_WEB_UNAVAILABLE_ANSWER if is_external else UNAVAILABLE_ANSWER
+        fallback_tag = "Offline Web Fallback (Unavailable)" if is_external else "No Evidence Guard"
+        return fallback_msg, ollama_connected, fallback_tag, round(prompt_ms, 2), round(generation_ms, 2)
+
+    # Scenario B: Local Fine-Tuned Model (Qwen2.5-0.5B-Instruct)
+    if not answer and fine_tuned_pipeline and has_context:
+        try:
+            t_p = time.perf_counter()
+            system_content = build_rag_system_prompt(is_external=is_external)
+            user_content = build_rag_user_prompt(
+                query=query,
+                context_text=context_text,
+                is_external=is_external,
+            )
+            messages = [{"role": "system", "content": system_content}]
+            if history:
+                for msg in history:
+                    messages.append({
+                        "role": msg.get("role", "user"),
+                        "content": msg.get("content", ""),
+                    })
+            messages.append({"role": "user", "content": user_content})
+
+            formatted_prompt = fine_tuned_pipeline.tokenizer.apply_chat_template(
+                messages,
+                tokenize=False,
+                add_generation_prompt=True,
+            )
+            prompt_ms += (time.perf_counter() - t_p) * 1000.0
+
+            disable_closed_book = (
+                os.environ.get("GROUNDED_RAG_DISABLE_CLOSED_BOOK_ADAPTER", "1").strip().lower()
+                not in ("0", "false", "no")
+            )
+            model_obj = getattr(fine_tuned_pipeline, "model", None)
+            use_base_for_rag = (
+                disable_closed_book
+                and has_context
+                and model_obj is not None
+                and hasattr(model_obj, "disable_adapter")
+            )
+            adapter_ctx = model_obj.disable_adapter() if use_base_for_rag else nullcontext()
+
+            try:
+                import torch as _torch
+                inf_ctx = _torch.inference_mode()
+            except Exception:
+                inf_ctx = nullcontext()
+
+            max_new = int(os.environ.get("LOCAL_MAX_NEW_TOKENS", "180"))
+            print("Generating answer locally using Fine-Tuned CampusGPT model on CPU...")
+            t_g = time.perf_counter()
+            with inf_ctx, adapter_ctx:
+                outputs = fine_tuned_pipeline(
+                    formatted_prompt,
+                    max_new_tokens=max_new,
+                    do_sample=False,
+                )
+            generation_ms += (time.perf_counter() - t_g) * 1000.0
+
+            generated_text = outputs[0]["generated_text"]
+            if generated_text.startswith(formatted_prompt):
+                answer = generated_text[len(formatted_prompt):].strip()
+            else:
+                answer = generated_text.strip()
+            used_model = "Fine-Tuned CampusGPT (Local)"
+        except Exception as e:
+            print("Error during local fine-tuned model inference:", e)
+            fine_tuned_pipeline = None
+
+    # Scenario C: Local Ollama
+    if not answer:
+        if not active_model:
+            if gemini_error_message:
+                answer = gemini_error_message
+                used_model = gemini_error_model
+            else:
+                answer = (
+                    "CampusGPT is currently offline. We are unable to load the language model. "
+                    "Please verify your Gemini API key in the .env file, or check if the local Ollama service is running and has models installed."
+                )
+                used_model = "Offline Fallback"
+        else:
+            t_p = time.perf_counter()
+            history_str = ""
+            if history:
+                history_str = "Conversation history:\n"
+                for msg in history:
+                    role_name = "User" if msg.get("role") == "user" else "CampusGPT"
+                    history_str += f"{role_name}: {msg.get('content', '')}\n"
+
+            prompt = build_flat_rag_prompt(
+                query=query,
+                context_text=context_text,
+                is_external=is_external,
+                history_text=history_str,
+            )
+            prompt_ms += (time.perf_counter() - t_p) * 1000.0
+            t_g = time.perf_counter()
+            try:
+                res = requests.post(
+                    OLLAMA_URL,
+                    json={
+                        "model": active_model,
+                        "prompt": prompt,
+                        "stream": False,
+                        "options": {"temperature": 0.1},
+                    },
+                    timeout=25,
+                )
+                if res.status_code == 200:
+                    answer = res.json().get("response")
+                    ollama_connected = True
+                    used_model = f"{active_model} (Local Ollama)"
+                elif gemini_error_message:
+                    answer = gemini_error_message
+                    used_model = gemini_error_model
+                else:
+                    answer = f"Error generating response using model '{active_model}' from local Ollama."
+                    used_model = "Failed Local Ollama"
+            except requests.exceptions.RequestException:
+                if gemini_error_message:
+                    answer = gemini_error_message
+                    used_model = gemini_error_model
+                else:
+                    answer = "CampusGPT LLM offline. Connection to local Ollama service timed out."
+                    used_model = "Offline Fallback (Timeout)"
+            generation_ms += (time.perf_counter() - t_g) * 1000.0
+
+    return answer, ollama_connected, used_model, round(prompt_ms, 2), round(generation_ms, 2)
+
+
 @app.post("/api/query")
 def query_rag(request: QueryRequest):
     """
     Retrieves document chunks from ChromaDB/BM25, reranks them, and feeds them to Ollama.
     """
     global fine_tuned_pipeline
+    t_req_start = time.perf_counter()
     query = request.query
     top_k = request.top_k
     rag_mode = request.rag_mode
+
+    if not query or not query.strip():
+        raise HTTPException(status_code=400, detail="Query cannot be empty.")
+    if top_k is None or top_k <= 0 or top_k > 20:
+        raise HTTPException(status_code=400, detail="top_k must be between 1 and 20.")
     
     # --- SECURITY GUARDRAILS ---
     # 1. Input length limitation to prevent buffer/cost exhaustion
@@ -866,70 +1170,109 @@ def query_rag(request: QueryRequest):
                 search_query = rewrite_query(query, active_model, request.history)
                 print(f"Original Query: '{query}' -> Rewritten Search Query: '{search_query}'")
 
-        # 2. Candidate Retrieval
-        candidates = []
-        where_filter = {}
-        if request.category:
-            where_filter["category"] = request.category
-        if request.document_type:
-            where_filter["document_type"] = request.document_type
-            
-        # We query more elements (up to 20) to give RRF and Reranking rich context to filter from
-        n_retrieve = min(20, db_count)
-        
-        # A. Vector Search
-        vector_candidates = []
-        try:
-            if where_filter:
-                vector_raw = collection.query(
-                    query_texts=[search_query],
-                    n_results=n_retrieve,
-                    where=where_filter
+        # 2. Candidate Retrieval & Reranking
+        retrieval_backend = os.environ.get("RETRIEVAL_BACKEND", "chroma").strip().lower()
+        top_similarity = None
+        retrieval_ms = 0.0
+        rerank_ms = 0.0
+
+        if retrieval_backend == "qdrant" and QdrantHybridRetriever is not None:
+            retriever = get_qdrant_retriever()
+            qdrant_mode = "hybrid" if request.enable_hybrid else "dense"
+            cand_limit = min(max(12, top_k * 3), 20, db_count)
+            try:
+                qdrant_out = retriever.retrieve_with_diagnostics(
+                    query=search_query,
+                    top_k=top_k,
+                    mode=qdrant_mode,
+                    category=request.category,
+                    document_type=request.document_type,
+                    enable_rerank=bool(request.enable_rerank),
+                    candidate_limit=cand_limit,
                 )
-            else:
-                vector_raw = collection.query(
-                    query_texts=[search_query],
-                    n_results=n_retrieve
+            except Exception as q_exc:
+                raise HTTPException(
+                    status_code=503,
+                    detail=f"Qdrant retrieval service unavailable or timed out: {q_exc}",
+                ) from q_exc
+            final_results = qdrant_out["results"]
+            retrieval_ms = qdrant_out["timings_ms"]["retrieval_ms"]
+            rerank_ms = qdrant_out["timings_ms"]["rerank_ms"]
+            if qdrant_out["candidates_count"] > 0:
+                top_similarity = qdrant_out["top_dense_similarity"]
+        else:
+            t_ret_start = time.perf_counter()
+            candidates = []
+            where_filter = {}
+            if request.category and request.document_type:
+                where_filter = {"$and": [{"category": request.category}, {"document_type": request.document_type}]}
+            elif request.category:
+                where_filter["category"] = request.category
+            elif request.document_type:
+                where_filter["document_type"] = request.document_type
+                
+            # We query more elements (up to 20) to give RRF and Reranking rich context to filter from
+            n_retrieve = min(20, db_count)
+            
+            # A. Vector Search
+            vector_candidates = []
+            try:
+                if where_filter:
+                    vector_raw = collection.query(
+                        query_texts=[search_query],
+                        n_results=n_retrieve,
+                        where=where_filter
+                    )
+                else:
+                    vector_raw = collection.query(
+                        query_texts=[search_query],
+                        n_results=n_retrieve
+                    )
+                    
+                if vector_raw and vector_raw.get("documents") and len(vector_raw["documents"]) > 0:
+                    docs = vector_raw["documents"][0]
+                    metas = vector_raw["metadatas"][0]
+                    dists = vector_raw["distances"][0]
+                    ids = vector_raw["ids"][0]
+                    for i in range(len(docs)):
+                        dist = dists[i]
+                        similarity = 1.0 / (1.0 + dist)
+                        vector_candidates.append({
+                            "id": ids[i],
+                            "document": docs[i],
+                            "metadata": metas[i],
+                            "similarity": round(similarity * 100, 2)
+                        })
+            except Exception as e:
+                print("ChromaDB vector query failed:", e)
+
+            # B. BM25 Search
+            bm25_candidates = []
+            if request.enable_hybrid:
+                bm25_candidates = bm25_searcher.search(
+                    search_query,
+                    top_n=n_retrieve,
+                    category=request.category,
+                    document_type=request.document_type
                 )
                 
-            if vector_raw and vector_raw.get("documents") and len(vector_raw["documents"]) > 0:
-                docs = vector_raw["documents"][0]
-                metas = vector_raw["metadatas"][0]
-                dists = vector_raw["distances"][0]
-                ids = vector_raw["ids"][0]
-                for i in range(len(docs)):
-                    dist = dists[i]
-                    similarity = 1.0 / (1.0 + dist)
-                    vector_candidates.append({
-                        "id": ids[i],
-                        "document": docs[i],
-                        "metadata": metas[i],
-                        "similarity": round(similarity * 100, 2)
-                    })
-        except Exception as e:
-            print("ChromaDB vector query failed:", e)
+            # Combine searches
+            if request.enable_hybrid:
+                candidates = reciprocal_rank_fusion(vector_candidates, bm25_candidates)
+            else:
+                candidates = vector_candidates
+            retrieval_ms = round((time.perf_counter() - t_ret_start) * 1000.0, 2)
 
-        # B. BM25 Search
-        bm25_candidates = []
-        if request.enable_hybrid:
-            bm25_candidates = bm25_searcher.search(
-                search_query,
-                top_n=n_retrieve,
-                category=request.category,
-                document_type=request.document_type
-            )
-            
-        # Combine searches
-        if request.enable_hybrid:
-            candidates = reciprocal_rank_fusion(vector_candidates, bm25_candidates)
-        else:
-            candidates = vector_candidates
+            # 3. Reranking
+            t_rr_start = time.perf_counter()
+            if request.enable_rerank and reranker:
+                final_results = rerank_passages(search_query, candidates, top_k=top_k)
+            else:
+                final_results = candidates[:top_k]
+            rerank_ms = round((time.perf_counter() - t_rr_start) * 1000.0, 2)
 
-        # 3. Reranking
-        if request.enable_rerank and reranker:
-            final_results = rerank_passages(search_query, candidates, top_k=top_k)
-        else:
-            final_results = candidates[:top_k]
+            if len(vector_candidates) > 0:
+                top_similarity = vector_candidates[0]["similarity"]
 
         # Check if the query asks for something outside of our local database
         is_external_query = False
@@ -943,339 +1286,201 @@ def query_rag(request: QueryRequest):
         ]
         has_external_keyword = any(re.search(pat, query.lower()) for pat in external_keywords)
         
+        weak_local_abstain = False
         if not final_results:
             is_external_query = True
-        elif len(vector_candidates) > 0:
-            top_similarity = vector_candidates[0]["similarity"]
-            # Trigger web search if similarity is very low (< 45.0%)
-            # OR if it's moderately low (< 48.0%) and contains external keywords
-            if top_similarity < 45.0:
+        elif top_similarity is not None:
+            if retrieval_backend == "qdrant":
+                # Empirically calibrated cosine-% thresholds for Qdrant (distinct from ChromaDB's 1/(1+L2^2) scale)
+                low_threshold = float(os.environ.get("QDRANT_FALLBACK_THRESHOLD", "44.0"))
+                kw_threshold = float(os.environ.get("QDRANT_FALLBACK_KEYWORD_THRESHOLD", "47.5"))
+            else:
+                low_threshold = 45.0
+                kw_threshold = 48.0
+
+            if top_similarity < low_threshold:
                 is_external_query = True
-            elif top_similarity < 48.0 and has_external_keyword:
+            elif top_similarity < kw_threshold and has_external_keyword:
                 is_external_query = True
 
-        # 4. Format Prompt and context
-        formatted_results = []
-        context_parts = []
-        
-        for item in final_results:
-            formatted_results.append(item)
-            context_parts.append(f"Source: {item['metadata'].get('source')}\nContent: {item['document']}\n")
+        # Check CrossEncoder weak-evidence guard when rerank scores are available
+        weak_rerank_thr = float(os.environ.get("WEAK_RERANK_THRESHOLD", "-1.5"))
+        if not is_external_query and not has_sufficient_evidence(final_results, weak_rerank_threshold=weak_rerank_thr):
+            if is_vitap_specific_query(query, category=request.category, document_type=request.document_type):
+                weak_local_abstain = True
+            else:
+                is_external_query = True
+
+        # 4. Format Prompt, detect cross-document conflicts, and structure context
+        formatted_results = list(final_results)
+        local_results_count = len(formatted_results)
+        conflicts = detect_context_conflicts(query, final_results) if (rag_mode and not is_external_query and not weak_local_abstain) else []
+        context_text = (
+            ""
+            if (is_external_query or weak_local_abstain)
+            else format_retrieved_context(final_results, is_external=False, conflicts=conflicts)
+        )
 
         # If it is an external query, perform a free web search fallback
+        web_items = []
         if is_external_query:
             print(f"Low confidence local match detected. Running Web Search fallback for: '{search_query}'...")
+            formatted_results = []
             web_results = search_web(search_query, max_results=4)
-            if web_results or GEMINI_API_KEY:
-                # Override/augment context parts with web search snippets if available
-                context_parts = []
-                if web_results:
-                    for r in web_results:
-                        context_parts.append(f"Source: {r['url']}\nContent: {r['snippet']}\n")
-                        formatted_results.append({
-                            "id": f"web_{r['url']}",
-                            "document": r["snippet"],
-                            "metadata": {
-                                "source": r["title"] + " (Web)"
-                            },
-                            "similarity": 100.0
-                        })
-            
-        # 5. RAG Synthesis via Local Fine-Tuned Model, Gemini API, or Ollama Fallback
+            if web_results:
+                for r in web_results:
+                    web_item = {
+                        "id": f"web_{r['url']}",
+                        "document": r["snippet"],
+                        "metadata": {
+                            "source": r["title"] + " (Web)"
+                        },
+                        "similarity": 100.0
+                    }
+                    formatted_results.append(web_item)
+                    web_items.append(web_item)
+                context_text = format_retrieved_context(web_items, is_external=True)
+
+        # 5. RAG Synthesis via Gemini API, Local Fine-Tuned Model, or Ollama Fallback
         answer = None
         ollama_connected = False
         used_model = None
-        
-        if rag_mode and (formatted_results or is_external_query):
-            context_text = "\n---\n".join(context_parts) if context_parts else ""
-            
-            # Scenario A: Use Google Gemini API (Cloud) if key is provided
-            if GEMINI_API_KEY:
-                if is_external_query:
-                    prompt = (
-                        f"You are CampusGPT, a helpful academic assistant for VIT-AP University. "
-                        f"The user is asking a question that is outside our local document database. "
-                        f"Please answer the user's question directly using Google Search grounding. "
-                        f"CRITICAL: Do NOT output any website names, sources, or citations (like [1], [2], or inline links) in your response text. Write a clean, direct answer without any external references.\n\n"
-                        f"USER QUESTION: {query}"
-                    )
-                else:
-                    prompt = (
-                        f"You are CampusGPT, a helpful academic assistant for VIT-AP University. "
-                        f"Your task is to answer the user's question using ONLY the provided document snippets from university policies, regulations, hosteller affidavits, etc. "
-                        f"Be factual, concise, and structured. CRITICAL: Do NOT output any PDF filenames, document names, sources, websites, or external references anywhere in your response text. Avoid phrases like 'According to...', 'based on the documents', or listing PDF names or brackets (like [1], [2]). Just answer directly and naturally.\n\n"
-                        f"CONTEXT SNIPPETS:\n{context_text}\n"
-                        f"USER QUESTION: {query}\n\n"
-                        f"CAMPUSGPT ANSWER:"
-                    )
-                print(f"Generating answer via Google Gemini API (Cloud) with enable_search={is_external_query}...")
-                try:
-                    answer = generate_gemini_response(prompt, max_tokens=8192, enable_search=is_external_query, history=request.history)
-                    if answer:
-                        ollama_connected = True  # Virtual online status for UI
-                        used_model = "Gemini 2.5 Flash (Cloud)"
-                    else:
-                        print("Failed to generate response from Google Gemini API. Falling back to local models...")
-                except GeminiRateLimitError:
-                    answer = "⚠️ CampusGPT is currently receiving too many requests. Please try again in a few moments."
-                    ollama_connected = True
-                    used_model = "Gemini 2.5 Flash (Rate Limited)"
-                except GeminiAuthError as e:
-                    answer = "⚠️ CampusGPT configuration error: Invalid Gemini API key or unauthorized access. Please check your .env configuration."
-                    ollama_connected = False
-                    used_model = "Gemini API Auth Failure"
-                except GeminiAPIError as e:
-                    print(f"Gemini API error during synthesis: {e}. Falling back to local models...")
+        prompt_ms = 0.0
+        generation_ms = 0.0
 
-            
-            # Scenario B: Local Fine-Tuned Model
-            if not answer and fine_tuned_pipeline:
-                try:
-                    # Format as standard chat template for fine-tuned Instruct model
-                    system_content = (
-                        "You are CampusGPT, a helpful academic assistant for VIT-AP University. "
-                        "Answer the user's question using the provided web search context snippets. "
-                        "Be factual, concise, and structured. CRITICAL: Do NOT output any website names, PDF filenames, sources, or external references anywhere in your response text. Avoid phrases like 'According to...', 'based on the documents', or listing brackets (like [1], [2]). Just answer directly and naturally."
-                        if is_external_query else
-                        "You are CampusGPT, a helpful academic assistant for VIT-AP University. "
-                        "Answer the user's question using ONLY the provided document snippets. "
-                        "Be factual, concise, and structured. CRITICAL: Do NOT output any PDF filenames, document names, sources, websites, or external references anywhere in your response text. Avoid phrases like 'According to...', 'based on the documents', or listing PDF names or brackets (like [1], [2]). Just answer directly and naturally."
-                    )
-                    messages = [{"role": "system", "content": system_content}]
-                    if request.history:
-                        for msg in request.history:
-                            messages.append({
-                                "role": msg.get("role", "user"),
-                                "content": msg.get("content", "")
-                            })
-                    messages.append({
-                        "role": "user",
-                        "content": f"CONTEXT SNIPPETS:\n{context_text}\nUSER QUESTION: {query}"
-                    })
-                    
-                    formatted_prompt = fine_tuned_pipeline.tokenizer.apply_chat_template(
-                        messages,
-                        tokenize=False,
-                        add_generation_prompt=True
-                    )
-                    
-                    print(f"Generating answer locally using Fine-Tuned CampusGPT model on CPU...")
-                    outputs = fine_tuned_pipeline(
-                        formatted_prompt,
-                        max_new_tokens=512,
-                        do_sample=True,
-                        temperature=0.3,
-                        top_p=0.9
-                    )
-                    
-                    generated_text = outputs[0]["generated_text"]
-                    if generated_text.startswith(formatted_prompt):
-                        answer = generated_text[len(formatted_prompt):].strip()
-                    else:
-                        answer = generated_text.strip()
-                    used_model = "Fine-Tuned CampusGPT (Local)"
-                except Exception as e:
-                    print("Error during local fine-tuned model inference:", e)
-                    # Let fallback happen
-                    fine_tuned_pipeline = None
-            
-            # Scenario C: Local Ollama
-            if not answer:
-                if not active_model:
-                    answer = (
-                        "CampusGPT is currently offline. We are unable to load the language model. "
-                        "Please verify your Gemini API key in the .env file, or check if the local Ollama service is running and has models installed."
-                    )
-                    used_model = "Offline Fallback"
-                else:
-                    history_str = ""
-                    if request.history:
-                        history_str = "Conversation history:\n"
-                        for msg in request.history:
-                            role_name = "User" if msg.get("role") == "user" else "CampusGPT"
-                            history_str += f"{role_name}: {msg.get('content', '')}\n"
-                        history_str += "\n"
-
-                    if is_external_query:
-                        prompt = (
-                            f"You are CampusGPT, a helpful academic assistant for VIT-AP University. "
-                            f"Your task is to answer the user's question using the provided web search context snippets. "
-                            f"Be factual, concise, and structured. CRITICAL: Do NOT output any website names, PDF filenames, sources, or external references anywhere in your response text. Avoid phrases like 'According to...', 'based on the documents', or listing brackets (like [1], [2]). Just answer directly and naturally.\n\n"
-                            f"WEB SEARCH SNIPPETS:\n{context_text}\n"
-                            f"{history_str}"
-                            f"USER QUESTION: {query}\n\n"
-                            f"CAMPUSGPT ANSWER:"
-                        )
-                    else:
-                        prompt = (
-                            f"You are CampusGPT, a helpful academic assistant for VIT-AP University. "
-                            f"Your task is to answer the user's question using ONLY the provided document snippets from university policies, regulations, hosteller affidavits, etc. "
-                            f"Be factual, concise, and structured. CRITICAL: Do NOT output any PDF filenames, document names, sources, websites, or external references anywhere in your response text. Avoid phrases like 'According to...', 'based on the documents', or listing PDF names or brackets (like [1], [2]). Just answer directly and naturally.\n\n"
-                            f"CONTEXT SNIPPETS:\n{context_text}\n"
-                            f"{history_str}"
-                            f"USER QUESTION: {query}\n\n"
-                            f"CAMPUSGPT ANSWER:"
-                        )
-                    
-                    try:
-                        res = requests.post(
-                            OLLAMA_URL,
-                            json={
-                                "model": active_model,
-                                "prompt": prompt,
-                                "stream": False
-                            },
-                            timeout=25
-                        )
-                        
-                        if res.status_code == 200:
-                            answer = res.json().get("response")
-                            ollama_connected = True
-                            used_model = f"{active_model} (Local Ollama)"
-                        else:
-                            answer = f"Error generating response using model '{active_model}' from local Ollama."
-                            used_model = "Failed Local Ollama"
-                    except requests.exceptions.RequestException:
-                        answer = "CampusGPT LLM offline. Connection to local Ollama service timed out."
-                        used_model = "Offline Fallback (Timeout)"
-        else:
-            answer = "No matching segments were found in the database matching your filters. Please verify query keywords or change filters."
-            
-        # Check if local generation returned a refusal/lack-of-info response,
-        # and if so, trigger web search fallback.
-        if rag_mode and answer and not is_external_query:
-            # Regex patterns for lack of info
-            insufficient_context_patterns = [
-                r"\bno\s+(?:information|details?|data|guidelines?|rules?|policies?|records?)\b",
-                r"\bnot\s+(?:mentioned|specified|provided|found|outlined|detailed|contained)\b",
-                r"\b(?:does|do|did)\s+not\s+(?:contain|outline|mention|specify|provide|have)\b",
-                r"\bcannot\s+(?:find|be found|answer)\b",
-                r"\bunable\s+to\s+(?:find|answer)\b",
-                r"\bnot\s+available\s+in\s+the\b"
-            ]
-            
-            has_insufficient_context = any(
-                re.search(pat, answer.lower()) for pat in insufficient_context_patterns
+        if not rag_mode:
+            if not formatted_results:
+                answer = "No matching segments were found in the database matching your filters. Please verify query keywords or change filters."
+        elif weak_local_abstain:
+            answer = UNAVAILABLE_ANSWER
+            used_model = "Weak Evidence Guard"
+        elif is_external_query and not web_items and not GEMINI_API_KEY:
+            answer = OFFLINE_WEB_UNAVAILABLE_ANSWER
+            used_model = "Offline Web Fallback (Unavailable)"
+        elif formatted_results or (is_external_query and GEMINI_API_KEY):
+            answer, ollama_connected, used_model, prompt_ms, generation_ms = _synthesize_answer(
+                query=query,
+                context_text=context_text,
+                is_external=is_external_query,
+                history=request.history,
+                active_model=active_model,
             )
-            
-            if has_insufficient_context:
-                print(f"LLM indicated insufficient local context: '{answer}'. Triggering Web Search fallback...")
-                is_external_query = True
-                web_results = search_web(search_query, max_results=4)
-                if web_results or GEMINI_API_KEY:
-                    context_parts = []
-                    if web_results:
-                        for r in web_results:
-                            context_parts.append(f"Source: {r['url']}\nContent: {r['snippet']}\n")
-                            formatted_results.append({
-                                "id": f"web_{r['url']}",
-                                "document": r["snippet"],
-                                "metadata": {
-                                    "source": r["title"] + " (Web)"
-                                },
-                                "similarity": 100.0
-                            })
-                    context_text = "\n---\n".join(context_parts) if context_parts else ""
-                    
-                    # Re-run Scenario A, B, or C using web context
-                    answer = None
-                    if GEMINI_API_KEY:
-                        prompt = (
-                            f"You are CampusGPT, a helpful academic assistant for VIT-AP University. "
-                            f"The user is asking a question that is outside our local document database. "
-                            f"Please answer the user's question directly using Google Search grounding. "
-                            f"CRITICAL: Do NOT output any website names, sources, or citations (like [1], [2], or inline links) in your response text. Write a clean, direct answer without any external references.\n\n"
-                            f"USER QUESTION: {query}"
-                        )
-                        print(f"Re-generating answer via Google Gemini API (Cloud) using Web Search grounding...")
-                        try:
-                            answer = generate_gemini_response(prompt, max_tokens=8192, enable_search=True, history=request.history)
-                            if answer:
-                                used_model = "Gemini 2.5 Flash (Cloud)"
-                        except GeminiRateLimitError:
-                            answer = "⚠️ CampusGPT is currently receiving too many requests. Please try again in a few moments."
-                            used_model = "Gemini 2.5 Flash (Rate Limited)"
-                        except GeminiAuthError as e:
-                            answer = "⚠️ CampusGPT configuration error: Invalid Gemini API key or unauthorized access. Please check your .env configuration."
-                            used_model = "Gemini API Auth Failure"
-                        except GeminiAPIError as e:
-                            print(f"Gemini API error during re-generation: {e}. Falling back to local models...")
-                    
-                    if not answer and fine_tuned_pipeline:
-                        try:
-                            system_content = (
-                                "You are CampusGPT, a helpful academic assistant for VIT-AP University. "
-                                "Answer the user's question using the provided web search context snippets. "
-                                "Be factual, concise, and structured. CRITICAL: Do NOT output any website names, PDF filenames, sources, or external references anywhere in your response text. Avoid phrases like 'According to...', 'based on the documents', or listing brackets (like [1], [2]). Just answer directly and naturally."
-                            )
-                            messages = [{"role": "system", "content": system_content}]
-                            if request.history:
-                                for msg in request.history:
-                                    messages.append({
-                                        "role": msg.get("role", "user"),
-                                        "content": msg.get("content", "")
-                                    })
-                            messages.append({
-                                "role": "user",
-                                "content": f"CONTEXT SNIPPETS:\n{context_text}\nUSER QUESTION: {query}"
-                            })
-                            formatted_prompt = fine_tuned_pipeline.tokenizer.apply_chat_template(
-                                messages, tokenize=False, add_generation_prompt=True
-                            )
-                            print(f"Re-generating answer locally using Fine-Tuned CampusGPT model on CPU with Web results...")
-                            outputs = fine_tuned_pipeline(
-                                formatted_prompt, max_new_tokens=512, do_sample=True, temperature=0.3, top_p=0.9
-                            )
-                            generated_text = outputs[0]["generated_text"]
-                            if generated_text.startswith(formatted_prompt):
-                                answer = generated_text[len(formatted_prompt):].strip()
-                            else:
-                                answer = generated_text.strip()
-                            used_model = "Fine-Tuned CampusGPT (Local)"
-                        except Exception as e:
-                            print("Re-generation via local fine-tuned model failed:", e)
-                            
-                    if not answer and active_model:
-                        history_str = ""
-                        if request.history:
-                            history_str = "Conversation history:\n"
-                            for msg in request.history:
-                                role_name = "User" if msg.get("role") == "user" else "CampusGPT"
-                                history_str += f"{role_name}: {msg.get('content', '')}\n"
-                            history_str += "\n"
+            # If Gemini Search grounding failed and web_items is empty, never allow fabricated output
+            if is_external_query and not web_items and used_model in ("Gemini 2.5 Flash (Rate Limited)", "Gemini API Auth Failure", "Offline Web Fallback (Unavailable)", "Offline Fallback", None):
+                if not answer or used_model is None:
+                    answer = OFFLINE_WEB_UNAVAILABLE_ANSWER
+                    used_model = "Offline Web Fallback (Unavailable)"
+        else:
+            answer = UNAVAILABLE_ANSWER
+            used_model = "No Evidence Guard"
 
-                        prompt = (
-                            f"You are CampusGPT, a helpful academic assistant for VIT-AP University. "
-                            f"Your task is to answer the user's question using the provided web search context snippets. "
-                            f"Be factual, concise, and structured. CRITICAL: Do NOT output any website names, PDF filenames, sources, or external references anywhere in your response text. Avoid phrases like 'According to...', 'based on the documents', or listing brackets (like [1], [2]). Just answer directly and naturally.\n\n"
-                            f"WEB SEARCH SNIPPETS:\n{context_text}\n"
-                            f"{history_str}"
-                            f"USER QUESTION: {query}\n\n"
-                            f"CAMPUSGPT ANSWER:"
-                        )
-                        try:
-                            res = requests.post(
-                                OLLAMA_URL,
-                                json={"model": active_model, "prompt": prompt, "stream": False},
-                                timeout=25
-                            )
-                            if res.status_code == 200:
-                                answer = res.json().get("response")
-                                used_model = f"{active_model} (Local Ollama)"
-                        except Exception as e:
-                            print("Re-generation via local Ollama failed:", e)
+        # Conservative numeric grounding validation on local RAG or web-snippet answers
+        if rag_mode and answer and not weak_local_abstain and not is_external_query and local_results_count > 0:
+            numeric_check = validate_numeric_grounding(
+                answer=answer,
+                retrieved_docs=[str(r.get("document") or "") for r in final_results],
+                query=query,
+            )
+            answer = numeric_check["answer"]
+        elif rag_mode and answer and is_external_query and web_items:
+            numeric_check = validate_numeric_grounding(
+                answer=answer,
+                retrieved_docs=[str(r.get("document") or "") for r in web_items],
+                query=query,
+            )
+            answer = numeric_check["answer"]
 
-        # Clean answer to strip any accidental references/citations
+        # Trigger web search fallback only for non-VIT-AP-scoped answers indicating missing context
+        if rag_mode and not weak_local_abstain and should_trigger_secondary_web_fallback(
+            answer=answer,
+            query=query,
+            has_local_results=(local_results_count > 0),
+            is_external_query=is_external_query,
+            category=request.category,
+            document_type=request.document_type,
+        ):
+            print(f"LLM indicated insufficient local context: '{answer}'. Triggering Web Search fallback...")
+            is_external_query = True
+            conflicts = []
+            web_results = search_web(search_query, max_results=4)
+            if web_results:
+                sec_web_items = []
+                for r in web_results:
+                    web_item = {
+                        "id": f"web_{r['url']}",
+                        "document": r["snippet"],
+                        "metadata": {
+                            "source": r["title"] + " (Web)"
+                        },
+                        "similarity": 100.0
+                    }
+                    formatted_results.append(web_item)
+                    sec_web_items.append(web_item)
+                web_context_text = format_retrieved_context(sec_web_items, is_external=True)
+                fallback_answer, fallback_connected, fallback_model, fb_p_ms, fb_g_ms = _synthesize_answer(
+                    query=query,
+                    context_text=web_context_text,
+                    is_external=True,
+                    history=request.history,
+                    active_model=active_model,
+                )
+                prompt_ms = round(prompt_ms + fb_p_ms, 2)
+                generation_ms = round(generation_ms + fb_g_ms, 2)
+                if fallback_answer:
+                    fallback_answer = validate_numeric_grounding(
+                        answer=fallback_answer,
+                        retrieved_docs=[str(r.get("document") or "") for r in sec_web_items],
+                        query=query,
+                    )["answer"]
+                    answer = fallback_answer
+                    ollama_connected = ollama_connected or fallback_connected
+                    used_model = fallback_model
+            elif GEMINI_API_KEY:
+                fallback_answer, fallback_connected, fallback_model, fb_p_ms, fb_g_ms = _synthesize_answer(
+                    query=query,
+                    context_text="",
+                    is_external=True,
+                    history=request.history,
+                    active_model=active_model,
+                )
+                prompt_ms = round(prompt_ms + fb_p_ms, 2)
+                generation_ms = round(generation_ms + fb_g_ms, 2)
+                if fallback_answer and fallback_model == "Gemini 2.5 Flash (Cloud)":
+                    answer = fallback_answer
+                    ollama_connected = ollama_connected or fallback_connected
+                    used_model = fallback_model
+                else:
+                    answer = OFFLINE_WEB_UNAVAILABLE_ANSWER
+                    used_model = "Offline Web Fallback (Unavailable)"
+            else:
+                answer = OFFLINE_WEB_UNAVAILABLE_ANSWER
+                used_model = "Offline Web Fallback (Unavailable)"
+
+        # Clean answer to strip accidental references/citations, then preserve detected conflicts
         answer = clean_llm_answer(answer)
+        if conflicts and not is_external_query:
+            answer = ensure_conflict_preservation(answer, conflicts)
+        total_ms = round((time.perf_counter() - t_req_start) * 1000.0, 2)
         
         return {
             "answer": answer,
             "results": formatted_results,
             "ollama_connected": ollama_connected or (GEMINI_API_KEY is not None),
             "active_model": used_model if used_model else ("Gemini 2.5 Flash (Cloud)" if GEMINI_API_KEY else ("Fine-Tuned CampusGPT (Local)" if fine_tuned_pipeline else active_model)),
-            "rewritten_query": search_query if request.enable_rewrite and search_query != query else None
+            "rewritten_query": search_query if request.enable_rewrite and search_query != query else None,
+            "backend": retrieval_backend,
+            "web_fallback_triggered": is_external_query,
+            "timings_ms": {
+                "retrieval_ms": retrieval_ms,
+                "rerank_ms": rerank_ms,
+                "prompt_ms": prompt_ms,
+                "generation_ms": generation_ms,
+                "total_ms": total_ms,
+            },
         }
         
+    except HTTPException:
+        raise
     except Exception as e:
         print("Error processing RAG query:", e)
         raise HTTPException(status_code=500, detail=str(e))

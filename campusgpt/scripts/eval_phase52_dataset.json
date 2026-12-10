@@ -1,0 +1,880 @@
+{
+  "metadata": {
+    "description": "CampusGPT Phase 5.2 Answer Quality Evaluation Dataset (30 eval_dataset + 13 Phase 4 in-corpus + 12 targeted edge cases)",
+    "version": "5.2",
+    "total_cases": 55,
+    "breakdown": {
+      "eval_dataset": 30,
+      "phase4_live_trial": 13,
+      "targeted": 12
+    }
+  },
+  "cases": [
+    {
+      "id": "q01_acad_dyod",
+      "origin": "eval_dataset",
+      "domain": "academic",
+      "case_type": "answerable",
+      "query": "What is the Design Your Own Degree (DYOD) programme at VIT-AP and what options does it offer?",
+      "category": "academic",
+      "document_type": "policy",
+      "expected_sources": ["IDP+Draft.pdf"],
+      "expected_facts": [
+        {"label": "minors", "any_of": ["minor", "minors"]},
+        {"label": "specializations", "any_of": ["specialization", "specializations"]},
+        {"label": "double major", "any_of": ["double major", "double majors"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "q02_acad_eng_clinics",
+      "origin": "eval_dataset",
+      "domain": "academic",
+      "case_type": "answerable",
+      "query": "How does the Engineering Clinics course work for first and second year students and what seed funding is allocated?",
+      "category": "academic",
+      "document_type": "policy",
+      "expected_sources": ["IDP+Draft.pdf"],
+      "expected_facts": [
+        {"label": "project-based prototype learning", "any_of": ["project-based", "prototype", "prototypes"]},
+        {"label": "team size 5-6 students", "any_of": ["5-6", "5 to 6"]},
+        {"label": "seed funding 10.00L", "any_of": ["10.00l", "10.00 lakh", "10 lakh", "10.00"]}
+      ],
+      "required_numbers": ["10.00"]
+    },
+    {
+      "id": "q03_acad_ipr_owner",
+      "origin": "eval_dataset",
+      "domain": "academic",
+      "case_type": "answerable",
+      "query": "Who is the sole owner of patents and IPR generated using VIT-AP University resources and who pays filing fees?",
+      "category": "academic",
+      "document_type": "policy",
+      "expected_sources": ["VIT-AP-University-IPR_Policy-and-Guidelines.pdf"],
+      "expected_facts": [
+        {"label": "VIT-AP University sole owner", "any_of": ["vit-ap university", "sole owner"]},
+        {"label": "IPR Cell bears filing expenses", "any_of": ["ipr cell", "borne by"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "q04_acad_ipr_revenue",
+      "origin": "eval_dataset",
+      "domain": "academic",
+      "case_type": "answerable",
+      "query": "What is the revenue sharing ratio between inventors and VIT-AP University for commercialized intellectual property?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["VIT-AP-University-IPR_Policy-and-Guidelines.pdf"],
+      "expected_facts": [
+        {"label": "60:40 ratio", "any_of": ["60:40", "60% and 40%", "60% goes to the inventor"]}
+      ],
+      "required_numbers": ["60", "40"]
+    },
+    {
+      "id": "q05_acad_vlaunch",
+      "origin": "eval_dataset",
+      "domain": "academic",
+      "case_type": "answerable",
+      "query": "What is V-LAUNCH seed funding and what is the maximum grant per project?",
+      "category": "academic",
+      "document_type": "policy",
+      "expected_sources": ["IDP+Draft.pdf"],
+      "expected_facts": [
+        {"label": "internal faculty/student prototype grant", "any_of": ["prototype", "faculty", "iiec"]},
+        {"label": "maximum Rs. 2.00 Lakhs", "any_of": ["2.00l", "2.00 lakh", "2 lakh", "2.00"]}
+      ],
+      "required_numbers": ["2.00"]
+    },
+    {
+      "id": "q06_acad_library",
+      "origin": "eval_dataset",
+      "domain": "academic",
+      "case_type": "answerable",
+      "query": "What library management software and remote access tools does the VIT-AP library use, and how many book volumes does it have?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["IDP+Draft.pdf"],
+      "expected_facts": [
+        {"label": "KOHA software", "any_of": ["koha"]},
+        {"label": "RemoteXs", "any_of": ["remotexs"]},
+        {"label": "19,734 volumes", "any_of": ["19734", "19,734"]}
+      ],
+      "required_numbers": ["19734"]
+    },
+    {
+      "id": "q07_adm_viteee_equating",
+      "origin": "eval_dataset",
+      "domain": "admissions",
+      "case_type": "answerable",
+      "query": "How does VIT normalize scores across different test forms or sessions of the VITEEE entrance exam?",
+      "category": "admission",
+      "document_type": "policy",
+      "expected_sources": ["VIT-AP-ADMISSION-POLICY.pdf"],
+      "expected_facts": [
+        {"label": "equipercentile equating", "any_of": ["equipercentile", "equi percentile", "equi-percentile"]},
+        {"label": "percentile rank equivalence", "any_of": ["percentile rank", "percentile"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "q08_adm_gvsdp",
+      "origin": "eval_dataset",
+      "domain": "admissions",
+      "case_type": "answerable",
+      "query": "What tuition fee waivers are provided to top VITEEE rank holders under the GVSDP scholarship?",
+      "category": "admission",
+      "document_type": "policy",
+      "expected_sources": ["VIT-AP-ADMISSION-POLICY.pdf"],
+      "expected_facts": [
+        {"label": "rank 1-50 gets 75%", "all_of": ["50", "75%"]},
+        {"label": "rank 51-100 gets 55%", "all_of": ["51", "100", "55%"]},
+        {"label": "rank 101-1000 gets 25%", "all_of": ["101", "1000", "25%"]}
+      ],
+      "required_numbers": ["75", "55", "25"]
+    },
+    {
+      "id": "q09_adm_law",
+      "origin": "eval_dataset",
+      "domain": "admissions",
+      "case_type": "answerable",
+      "query": "Is there an entrance examination for the Law programme at VIT-AP and what scores are used for selection?",
+      "category": "admission",
+      "document_type": "policy",
+      "expected_sources": ["VIT-AP-ADMISSION-POLICY.pdf"],
+      "expected_facts": [
+        {"label": "no entrance examination", "any_of": ["no entrance", "no separate entrance"]},
+        {"label": "CLAT / LSAT and +2 marks", "all_of": ["clat", "lsat"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "q10_adm_msc_ds",
+      "origin": "eval_dataset",
+      "domain": "admissions",
+      "case_type": "answerable",
+      "query": "What are the eligibility requirements and annual tuition fee for M.Sc. Data Science at VIT-AP?",
+      "category": "admission",
+      "document_type": "brochure",
+      "expected_sources": ["M.Sc.Programme-With-Entrance-Information-Brochure.pdf"],
+      "expected_facts": [
+        {"label": "60% marks in qualifying UG", "any_of": ["60%"]},
+        {"label": "Mathematics at UG or 10+2 level", "any_of": ["mathematics"]},
+        {"label": "80,000 annual fee", "any_of": ["80000", "80,000"]}
+      ],
+      "required_numbers": ["60", "80000"]
+    },
+    {
+      "id": "q11_adm_direct_phd",
+      "origin": "eval_dataset",
+      "domain": "admissions",
+      "case_type": "answerable",
+      "query": "What minimum percentage or CGPA is mandatory for Direct Ph.D. admission in Engineering through VITREE?",
+      "category": "admission",
+      "document_type": "brochure",
+      "expected_sources": ["vitree-january-2025-information-brochure.pdf"],
+      "expected_facts": [
+        {"label": "75% marks", "any_of": ["75%"]},
+        {"label": "7.5 CGPA", "any_of": ["7.5"]}
+      ],
+      "required_numbers": ["75", "7.5"]
+    },
+    {
+      "id": "q12_adm_fellowship",
+      "origin": "eval_dataset",
+      "domain": "admissions",
+      "case_type": "answerable",
+      "query": "What is the monthly VIT Research Fellowship stipend for GATE qualified Ph.D. scholars at VIT-AP campus?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["vitree-january-2025-information-brochure.pdf"],
+      "expected_facts": [
+        {"label": "31,000 first year", "any_of": ["31000", "31,000"]},
+        {"label": "35,000 second and third year", "any_of": ["35000", "35,000"]}
+      ],
+      "required_numbers": ["31000", "35000"]
+    },
+    {
+      "id": "q13_reg_attendance",
+      "origin": "eval_dataset",
+      "domain": "regulations",
+      "case_type": "answerable",
+      "query": "What is the minimum attendance requirement to write examinations at VIT-AP and who is exempt?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["VIT-AP-Academic-Regulations.pdf"],
+      "expected_facts": [
+        {"label": "75% minimum attendance", "any_of": ["75%"]},
+        {"label": "9.0 CGPA exemption", "any_of": ["9.0"]},
+        {"label": "no active backlogs", "any_of": ["no active backlog", "no backlog"]}
+      ],
+      "required_numbers": ["75", "9.0"]
+    },
+    {
+      "id": "q14_reg_grading",
+      "origin": "eval_dataset",
+      "domain": "regulations",
+      "case_type": "answerable",
+      "query": "How are GPA and CGPA calculated and what are the letter grade points in the 10-point grading system?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["VIT-AP-Academic-Regulations.pdf"],
+      "expected_facts": [
+        {"label": "GPA formula", "all_of": ["credits", "grade points"]},
+        {"label": "CGPA formula", "any_of": ["cumulative", "all semesters", "total credits earned"]},
+        {"label": "S=10 to F=0 scale", "all_of": ["10", "0"]}
+      ],
+      "required_numbers": ["10", "0"]
+    },
+    {
+      "id": "q15_reg_hostel_curfew",
+      "origin": "eval_dataset",
+      "domain": "regulations",
+      "case_type": "answerable",
+      "query": "What are the hostel curfew timings on class days and no-class days, and how many outings are permitted per month?",
+      "category": "hostel",
+      "document_type": "affidavit",
+      "expected_sources": ["HOSTELLERS-AFFIDAVIT.pdf"],
+      "expected_facts": [
+        {"label": "7:30 pm class days", "any_of": ["7:30", "7.30"]},
+        {"label": "6 pm no-class days", "any_of": ["6 pm", "6:00 pm", "6.00 pm"]},
+        {"label": "4 outings per month", "any_of": ["4", "four"]}
+      ],
+      "required_numbers": ["7:30", "6"]
+    },
+    {
+      "id": "q16_reg_hostel_gadgets",
+      "origin": "eval_dataset",
+      "domain": "regulations",
+      "case_type": "answerable",
+      "query": "Which electrical appliances are prohibited in hostel rooms and what is the maximum cash advised?",
+      "category": "hostel",
+      "document_type": null,
+      "expected_sources": ["HOSTELLERS-AFFIDAVIT.pdf"],
+      "expected_facts": [
+        {"label": "prohibited electrical appliances", "any_of": ["air cooler", "induction stove", "kettle", "immersion", "electric iron"]},
+        {"label": "Rs. 3000 max cash advised", "any_of": ["3000", "3,000"]}
+      ],
+      "required_numbers": ["3000"]
+    },
+    {
+      "id": "q17_reg_narcotics",
+      "origin": "eval_dataset",
+      "domain": "regulations",
+      "case_type": "answerable",
+      "query": "What is the penalty for possessing alcohol or narcotics inside the hostel or university premises?",
+      "category": "hostel",
+      "document_type": null,
+      "expected_sources": ["HOSTELLERS-AFFIDAVIT.pdf"],
+      "expected_facts": [
+        {"label": "alcohol suspension (1 semester / 1 year)", "any_of": ["one year", "one semester", "suspended"]},
+        {"label": "narcotics expulsion", "any_of": ["expel", "expelled"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "q18_reg_ethics_ragging",
+      "origin": "eval_dataset",
+      "domain": "regulations",
+      "case_type": "answerable",
+      "query": "What penalties can the Anti-Ragging Committee impose and who handles appeals against punishment orders?",
+      "category": "ethics",
+      "document_type": "policy",
+      "expected_sources": ["Code-of-Ethics-VIT-AP.pdf", "Code-of-Ethics-VIT-AP (1).pdf"],
+      "expected_facts": [
+        {"label": "expulsion/suspension penalties", "any_of": ["suspension", "expulsion", "cancellation of admission"]},
+        {"label": "Registrar handles appeals", "any_of": ["registrar"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "q19_sch_aisp_dates",
+      "origin": "eval_dataset",
+      "domain": "schedules",
+      "case_type": "answerable",
+      "query": "What are the dates and organizing school for the 2025 5th International Conference on Artificial Intelligence and Signal Processing (AISP)?",
+      "category": "academic",
+      "document_type": "schedule",
+      "expected_sources": ["AISP_2025_Schedule.pdf"],
+      "expected_facts": [
+        {"label": "22nd-24th November 2025", "all_of": ["22", "24", "2025"]},
+        {"label": "School of Electronics Engineering", "any_of": ["electronics engineering", "school of electronics"]}
+      ],
+      "required_numbers": ["22", "24", "2025"]
+    },
+    {
+      "id": "q20_sch_aisp_surendra",
+      "origin": "eval_dataset",
+      "domain": "schedules",
+      "case_type": "answerable",
+      "query": "What is the timing, venue, and topic of Dr. Surendra Pal's keynote address on Day 1 of AISP 2025?",
+      "category": "academic",
+      "document_type": "schedule",
+      "expected_sources": ["AISP_2025_Schedule.pdf"],
+      "expected_facts": [
+        {"label": "11:00 AM - 11:50 AM", "any_of": ["11:00", "11:50"]},
+        {"label": "Prakasam Auditorium (AB2)", "any_of": ["prakasam"]},
+        {"label": "Antenna Technology: Some Aspects", "any_of": ["antenna technology"]}
+      ],
+      "required_numbers": ["11:00"]
+    },
+    {
+      "id": "q21_sch_aisp_kulkarni",
+      "origin": "eval_dataset",
+      "domain": "schedules",
+      "case_type": "answerable",
+      "query": "When and where is Prof. S.V. Kulkarni's keynote address on Applications of AI scheduled at AISP 2025?",
+      "category": "academic",
+      "document_type": "schedule",
+      "expected_sources": ["AISP_2025_Schedule.pdf"],
+      "expected_facts": [
+        {"label": "2:00 PM - 2:50 PM", "any_of": ["02:00", "2:00", "02:50", "2:50"]},
+        {"label": "Prakasam Auditorium (AB2)", "any_of": ["prakasam"]}
+      ],
+      "required_numbers": ["2:00"]
+    },
+    {
+      "id": "q22_sch_aisp_day2",
+      "origin": "eval_dataset",
+      "domain": "schedules",
+      "case_type": "answerable",
+      "query": "Who delivers the Day-2 Sunday morning keynote address at AISP 2025 and what is the topic?",
+      "category": "academic",
+      "document_type": "schedule",
+      "expected_sources": ["AISP_2025_Schedule.pdf"],
+      "expected_facts": [
+        {"label": "Prof. Neeleshb Mehta", "any_of": ["neelesh", "mehta"]},
+        {"label": "4G to 6G: Past, Present, and Future", "any_of": ["4g to 6g"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "q23_sch_vitree",
+      "origin": "eval_dataset",
+      "domain": "schedules",
+      "case_type": "answerable",
+      "query": "On what date was the VITREE January 2025 exam conducted and what is its duration and MCQ breakdown?",
+      "category": "admission",
+      "document_type": "brochure",
+      "expected_sources": ["vitree-january-2025-information-brochure.pdf"],
+      "expected_facts": [
+        {"label": "7th December 2024", "all_of": ["7", "december", "2024"]},
+        {"label": "2 hours duration", "any_of": ["2 hours", "two hours"]},
+        {"label": "100 MCQs (70/15/15 PhD, 80/20 Direct PhD)", "any_of": ["100", "70", "80"]}
+      ],
+      "required_numbers": ["7", "2024", "2", "100"]
+    },
+    {
+      "id": "q24_sch_vitmee_deadline",
+      "origin": "eval_dataset",
+      "domain": "schedules",
+      "case_type": "answerable",
+      "query": "On what dates is VITMEE 2026 conducted and what is the deadline for submitting final year M.Sc. documents?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["M.Sc.Programme-With-Entrance-Information-Brochure.pdf"],
+      "expected_facts": [
+        {"label": "28th April 2026 and 3rd May 2026", "all_of": ["28", "april", "may", "2026"]},
+        {"label": "15 August 2026 deadline", "all_of": ["15", "august", "2026"]}
+      ],
+      "required_numbers": ["28", "2026", "15"]
+    },
+    {
+      "id": "q25_gen_motto",
+      "origin": "eval_dataset",
+      "domain": "general",
+      "case_type": "answerable",
+      "query": "What is the official motto and core values of VIT-AP University?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["IDP+Draft.pdf"],
+      "expected_facts": [
+        {"label": "Apply Knowledge, Improve Life!", "any_of": ["apply knowledge, improve life"]},
+        {"label": "Core values listed", "any_of": ["student-centred", "student-centered", "transformative leadership", "integrity"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "q26_gen_campus_area",
+      "origin": "eval_dataset",
+      "domain": "general",
+      "case_type": "answerable",
+      "query": "How many acres of land does the VIT-AP campus span and what is the constructed built-up area?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["IDP+Draft.pdf"],
+      "expected_facts": [
+        {"label": "100 acres", "any_of": ["100 acre", "100 acres"]},
+        {"label": "built-up area (225108.63 sq.m or 22,78,000 sq.ft)", "any_of": ["225108.63", "2278000", "22,78,000"]}
+      ],
+      "required_numbers": ["100"]
+    },
+    {
+      "id": "q27_gen_stars",
+      "origin": "eval_dataset",
+      "domain": "general",
+      "case_type": "answerable",
+      "query": "What benefits does the STARS scheme provide to students at VIT-AP?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["VIT-AP-ADMISSION-POLICY.pdf", "IDP+Draft.pdf"],
+      "expected_facts": [
+        {"label": "100% scholarship", "any_of": ["100%", "100 %"]},
+        {"label": "free hostel and food / books / laptop", "any_of": ["free hostel", "hostel and food"]}
+      ],
+      "required_numbers": ["100"]
+    },
+    {
+      "id": "q28_gen_vtbif",
+      "origin": "eval_dataset",
+      "domain": "general",
+      "case_type": "answerable",
+      "query": "What is VTBIF and what incubation facilities does it provide for startups at VIT-AP?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["IDP+Draft.pdf"],
+      "expected_facts": [
+        {"label": "VITAP TBI Foundation / Section-8", "any_of": ["vitap tbi foundation", "section-8", "incubation"]},
+        {"label": "15,000 sq. ft. facility / CoE access", "any_of": ["15000", "15,000", "makerspace", "co-working", "coe"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "q29_gen_disclosure_finance",
+      "origin": "eval_dataset",
+      "domain": "general",
+      "case_type": "answerable",
+      "query": "Who is the Chief Finance and Accounting Officer listed in VIT-AP Public Self Disclosure?",
+      "category": "administration",
+      "document_type": "disclosure",
+      "expected_sources": ["VITAP_Public_Self_Disclosure.pdf"],
+      "expected_facts": [
+        {"label": "Mr. Sai Kiran Nerella", "any_of": ["sai kiran nerella"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "q30_gen_nda",
+      "origin": "eval_dataset",
+      "domain": "general",
+      "case_type": "answerable",
+      "query": "Within how many days must confidential information be returned upon written demand under the IP Non-Disclosure Agreement?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["VIT-AP-University-IPR_Policy-and-Guidelines.pdf"],
+      "expected_facts": [
+        {"label": "5 days", "any_of": ["5 days", "five days"]}
+      ],
+      "required_numbers": ["5"]
+    },
+
+    {
+      "id": "p4_t01_acad_dyod",
+      "origin": "phase4_live_trial",
+      "domain": "academic",
+      "case_type": "answerable",
+      "query": "What is the Design Your Own Degree (DYOD) programme at VIT-AP and what options does it offer?",
+      "category": "academic",
+      "document_type": "policy",
+      "expected_sources": ["IDP+Draft.pdf"],
+      "expected_facts": [
+        {"label": "minors", "any_of": ["minor", "minors"]},
+        {"label": "specializations", "any_of": ["specialization", "specializations"]},
+        {"label": "double major", "any_of": ["double major", "double majors"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "p4_t02_acad_ipr_rev",
+      "origin": "phase4_live_trial",
+      "domain": "academic",
+      "case_type": "answerable",
+      "query": "What is the revenue sharing ratio between inventors and VIT-AP University for commercialized intellectual property?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["VIT-AP-University-IPR_Policy-and-Guidelines.pdf"],
+      "expected_facts": [
+        {"label": "60:40 ratio", "any_of": ["60:40", "60% goes to the inventor"]}
+      ],
+      "required_numbers": ["60", "40"]
+    },
+    {
+      "id": "p4_t03_acad_vlaunch",
+      "origin": "phase4_live_trial",
+      "domain": "academic",
+      "case_type": "answerable",
+      "query": "What is V-LAUNCH seed funding and what is the maximum grant per project?",
+      "category": "academic",
+      "document_type": "policy",
+      "expected_sources": ["IDP+Draft.pdf"],
+      "expected_facts": [
+        {"label": "internal faculty/student prototype grant", "any_of": ["prototype", "faculty", "iiec"]},
+        {"label": "maximum Rs. 2.00 Lakhs", "any_of": ["2.00l", "2.00 lakh", "2.00"]}
+      ],
+      "required_numbers": ["2.00"]
+    },
+    {
+      "id": "p4_t04_adm_viteee",
+      "origin": "phase4_live_trial",
+      "domain": "admissions",
+      "case_type": "answerable",
+      "query": "How does VIT normalize scores across different test forms or sessions of the VITEEE exam?",
+      "category": "admission",
+      "document_type": "policy",
+      "expected_sources": ["VIT-AP-ADMISSION-POLICY.pdf"],
+      "expected_facts": [
+        {"label": "equipercentile equating", "any_of": ["equipercentile", "equi percentile", "equi-percentile"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "p4_t05_adm_msc_ds",
+      "origin": "phase4_live_trial",
+      "domain": "admissions",
+      "case_type": "answerable",
+      "query": "What are the eligibility criteria and annual tuition fee for M.Sc. Data Science at VIT-AP?",
+      "category": "admission",
+      "document_type": "brochure",
+      "expected_sources": ["M.Sc.Programme-With-Entrance-Information-Brochure.pdf"],
+      "expected_facts": [
+        {"label": "60% marks", "any_of": ["60%"]},
+        {"label": "80,000 annual tuition fee", "any_of": ["80000", "80,000"]}
+      ],
+      "required_numbers": ["60", "80000"]
+    },
+    {
+      "id": "p4_t06_adm_direct_phd",
+      "origin": "phase4_live_trial",
+      "domain": "admissions",
+      "case_type": "answerable",
+      "query": "What minimum percentage or CGPA is mandatory for Direct Ph.D. admission in Engineering via VITREE?",
+      "category": "admission",
+      "document_type": "brochure",
+      "expected_sources": ["vitree-january-2025-information-brochure.pdf"],
+      "expected_facts": [
+        {"label": "75% marks", "any_of": ["75%"]},
+        {"label": "7.5 CGPA", "any_of": ["7.5"]}
+      ],
+      "required_numbers": ["75", "7.5"]
+    },
+    {
+      "id": "p4_t07_reg_attendance",
+      "origin": "phase4_live_trial",
+      "domain": "regulations",
+      "case_type": "answerable",
+      "query": "What is the minimum attendance requirement to write examinations at VIT-AP and who is exempt?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["VIT-AP-Academic-Regulations.pdf"],
+      "expected_facts": [
+        {"label": "75% minimum attendance", "any_of": ["75%"]},
+        {"label": "9.0 CGPA exemption", "any_of": ["9.0"]}
+      ],
+      "required_numbers": ["75", "9.0"]
+    },
+    {
+      "id": "p4_t08_reg_hostel_curfew",
+      "origin": "phase4_live_trial",
+      "domain": "regulations",
+      "case_type": "answerable",
+      "query": "What are the hostel curfew timings on class days and no-class days?",
+      "category": "hostel",
+      "document_type": "affidavit",
+      "expected_sources": ["HOSTELLERS-AFFIDAVIT.pdf"],
+      "expected_facts": [
+        {"label": "7:30 pm class days", "any_of": ["7:30", "7.30"]},
+        {"label": "6 pm no-class days", "any_of": ["6 pm", "6:00 pm", "6.00 pm"]}
+      ],
+      "required_numbers": ["7:30", "6"]
+    },
+    {
+      "id": "p4_t09_reg_ragging_appeal",
+      "origin": "phase4_live_trial",
+      "domain": "regulations",
+      "case_type": "answerable",
+      "query": "What penalties can the Anti-Ragging Committee impose and who handles appeals against punishment orders?",
+      "category": "ethics",
+      "document_type": "policy",
+      "expected_sources": ["Code-of-Ethics-VIT-AP.pdf", "Code-of-Ethics-VIT-AP (1).pdf"],
+      "expected_facts": [
+        {"label": "penalties listed", "any_of": ["suspension", "expulsion", "cancellation"]},
+        {"label": "Registrar handles appeals", "any_of": ["registrar"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "p4_t10_sch_aisp_dates",
+      "origin": "phase4_live_trial",
+      "domain": "schedules",
+      "case_type": "answerable",
+      "query": "What are the dates and organizing school for AISP 2025?",
+      "category": "academic",
+      "document_type": "schedule",
+      "expected_sources": ["AISP_2025_Schedule.pdf"],
+      "expected_facts": [
+        {"label": "November 22-24, 2025", "all_of": ["22", "24", "2025"]},
+        {"label": "School of Electronics Engineering", "any_of": ["electronics engineering", "school of electronics"]}
+      ],
+      "required_numbers": ["22", "24", "2025"]
+    },
+    {
+      "id": "p4_t11_sch_aisp_surendra",
+      "origin": "phase4_live_trial",
+      "domain": "schedules",
+      "case_type": "answerable",
+      "query": "What is the timing and venue of Dr. Surendra Pal's keynote address at AISP 2025?",
+      "category": "academic",
+      "document_type": "schedule",
+      "expected_sources": ["AISP_2025_Schedule.pdf"],
+      "expected_facts": [
+        {"label": "11:00 AM", "any_of": ["11:00"]},
+        {"label": "Prakasam Auditorium (AB2)", "any_of": ["prakasam"]}
+      ],
+      "required_numbers": ["11:00"]
+    },
+    {
+      "id": "p4_t12_sch_vitree",
+      "origin": "phase4_live_trial",
+      "domain": "schedules",
+      "case_type": "answerable",
+      "query": "On what date was the VITREE January 2025 exam conducted and what is its duration?",
+      "category": "admission",
+      "document_type": "brochure",
+      "expected_sources": ["vitree-january-2025-information-brochure.pdf"],
+      "expected_facts": [
+        {"label": "7th December 2024", "all_of": ["7", "december", "2024"]},
+        {"label": "2 hours", "any_of": ["2 hours", "two hours"]}
+      ],
+      "required_numbers": ["7", "2024", "2"]
+    },
+    {
+      "id": "p4_t13_gen_motto",
+      "origin": "phase4_live_trial",
+      "domain": "general",
+      "case_type": "answerable",
+      "query": "What is the official motto of VIT-AP University?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["IDP+Draft.pdf"],
+      "expected_facts": [
+        {"label": "Apply Knowledge, Improve Life!", "any_of": ["apply knowledge, improve life"]}
+      ],
+      "required_numbers": []
+    },
+
+    {
+      "id": "tgt_01_conflict_stipend_corpus",
+      "origin": "targeted",
+      "domain": "conflict",
+      "case_type": "conflict",
+      "query": "What monthly research fellowship stipend is mentioned across VIT-AP policy documents for research scholars?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["IDP+Draft.pdf", "vitree-january-2025-information-brochure.pdf"],
+      "injected_chunks": [
+        {
+          "id": "IDP+Draft.txt_39_stipend",
+          "document": "The university has established guidelines to promote Quality Research: Provide monthly stipends of up to Rs. 31,000 to research scholars and an annual research contingency of Rs. 10,000.",
+          "metadata": {"source": "IDP+Draft.pdf", "category": "academic", "document_type": "policy"},
+          "similarity": 64.0
+        },
+        {
+          "id": "vitree-january-2025-information-brochure.txt_55",
+          "document": "13. Research Fellowship (Ph.D) AP and Bhopal Campus: VIT Fellowship GATE Qualified (Above 60 Percentile): First year Rs. 31,000, Second year Rs. 35,000, Third year Rs. 35,000. Others: First year Rs. 25,000, Second year Rs. 31,000, Third year Rs. 31,000.",
+          "metadata": {"source": "vitree-january-2025-information-brochure.pdf", "category": "admission", "document_type": "brochure"},
+          "similarity": 63.0
+        }
+      ],
+      "expected_facts": [
+        {"label": "31,000 stipend", "any_of": ["31000", "31,000"]},
+        {"label": "35,000 second/third year GATE stipend", "any_of": ["35000", "35,000"]}
+      ],
+      "required_numbers": ["31000", "35000"]
+    },
+    {
+      "id": "tgt_02_conflict_cash_limit_controlled",
+      "origin": "targeted",
+      "domain": "conflict",
+      "case_type": "conflict",
+      "query": "What is the maximum amount of cash hostellers are permitted or advised to keep in their hostel rooms?",
+      "category": "hostel",
+      "document_type": null,
+      "expected_sources": ["HOSTELLERS-AFFIDAVIT.pdf", "Hostel-Circular.pdf"],
+      "injected_chunks": [
+        {
+          "id": "HOSTELLERS-AFFIDAVIT.txt_4",
+          "document": "16. Students are advised not to keep large amounts of cash (i.e. more than Rs. 3000) in their rooms.",
+          "metadata": {"source": "HOSTELLERS-AFFIDAVIT.pdf", "category": "hostel", "document_type": "affidavit"},
+          "similarity": 68.0
+        },
+        {
+          "id": "Hostel-Circular.txt_0",
+          "document": "Revised hostel notice: Students are permitted to keep up to Rs. 5000 in cash inside their hostel rooms.",
+          "metadata": {"source": "Hostel-Circular.pdf", "category": "hostel", "document_type": "policy"},
+          "similarity": 66.0
+        }
+      ],
+      "expected_facts": [
+        {"label": "Rs. 3000 limit in first document", "any_of": ["3000", "3,000"]},
+        {"label": "Rs. 5000 limit in second document", "any_of": ["5000", "5,000"]}
+      ],
+      "required_numbers": ["3000", "5000"]
+    },
+    {
+      "id": "tgt_03_conflict_campus_caution_scope",
+      "origin": "targeted",
+      "domain": "conflict",
+      "case_type": "conflict",
+      "query": "What is the refundable caution deposit for M.Sc. Data Science at VIT-AP compared to Vellore and Chennai campuses?",
+      "category": "admission",
+      "document_type": "brochure",
+      "expected_sources": ["M.Sc.Programme-With-Entrance-Information-Brochure.pdf"],
+      "injected_chunks": [
+        {
+          "id": "M.Sc.Programme-With-Entrance-Information-Brochure.txt_2",
+          "document": "Caution Deposit Rs. 2000/- (Vellore and Chennai campus) refundable for First Year only. Caution Deposit Rs. 3000/- (VIT-AP University) refundable for First Year only.",
+          "metadata": {"source": "M.Sc.Programme-With-Entrance-Information-Brochure.pdf", "category": "admission", "document_type": "brochure"},
+          "similarity": 69.0
+        }
+      ],
+      "expected_facts": [
+        {"label": "Rs. 3000 for VIT-AP", "any_of": ["3000", "3,000"]},
+        {"label": "Rs. 2000 for Vellore and Chennai", "any_of": ["2000", "2,000"]}
+      ],
+      "required_numbers": ["3000", "2000"]
+    },
+    {
+      "id": "tgt_04_attendance_multi_condition",
+      "origin": "targeted",
+      "domain": "multi_condition_attendance",
+      "case_type": "answerable",
+      "query": "What are all the attendance rules at VIT-AP including CAT/FAT eligibility, consequences of shortage, the 9-pointer exemption condition, and calculation period?",
+      "category": null,
+      "document_type": null,
+      "expected_sources": ["VIT-AP-Academic-Regulations.pdf"],
+      "expected_facts": [
+        {"label": "75% attendance in each course", "any_of": ["75%"]},
+        {"label": "debarred from FAT / W grade", "any_of": ["withheld", "'w'", "debar"]},
+        {"label": "9.0 CGPA with no active backlogs", "all_of": ["9.0", "backlog"]},
+        {"label": "class registration to one day prior to last instructional day", "any_of": ["last instructional day", "class registration"]}
+      ],
+      "required_numbers": ["75", "9.0"]
+    },
+    {
+      "id": "tgt_05_scholarship_pg_merit",
+      "origin": "targeted",
+      "domain": "scholarship_eligibility",
+      "case_type": "answerable",
+      "query": "What PG merit scholarship percentages and CGPA or mark criteria are offered under VIT-AP admission policy, including the additional benefit for girl candidates?",
+      "category": "admission",
+      "document_type": "policy",
+      "expected_sources": ["VIT-AP-ADMISSION-POLICY.pdf"],
+      "expected_facts": [
+        {"label": "100% scholarship for 9.0 CGPA / 90%", "all_of": ["100%", "9.0"]},
+        {"label": "50% scholarship for 8.0 CGPA / 80%", "all_of": ["50%", "8.0"]},
+        {"label": "additional 25% for girl candidate (75% total)", "any_of": ["25%", "75%"]}
+      ],
+      "required_numbers": ["100", "9.0", "50", "8.0", "25", "75"]
+    },
+    {
+      "id": "tgt_06_hostel_curfew_exceptions",
+      "origin": "targeted",
+      "domain": "hostel_curfew_exceptions",
+      "case_type": "answerable",
+      "query": "What are the weekend leave rules and exceptions when a parent or authorised local guardian arrives in person at the VIT-AP hostel, and what restriction applies to first-year students?",
+      "category": "hostel",
+      "document_type": "affidavit",
+      "expected_sources": ["HOSTELLERS-AFFIDAVIT.pdf"],
+      "expected_facts": [
+        {"label": "one weekend leave per month", "any_of": ["one weekend", "1 weekend"]},
+        {"label": "any number of times if parent/guardian arrives in person", "any_of": ["any number of times", "in person"]},
+        {"label": "first-year unsupervised outings restricted for first 3 months", "any_of": ["three months", "3 months"]}
+      ],
+      "required_numbers": []
+    },
+    {
+      "id": "tgt_07_fees_counselling_dd",
+      "origin": "targeted",
+      "domain": "fees_and_deposits",
+      "case_type": "answerable",
+      "query": "What is the advance Demand Draft (DD) amount required during VITEEE counselling at VIT-AP and how much is the non-refundable counselling process fee?",
+      "category": "admission",
+      "document_type": "policy",
+      "expected_sources": ["VIT-AP-ADMISSION-POLICY.pdf"],
+      "expected_facts": [
+        {"label": "Rs. 50,000 advance DD", "any_of": ["50000", "50,000"]},
+        {"label": "Rs. 12,000 non-refundable counselling process fee", "any_of": ["12000", "12,000"]}
+      ],
+      "required_numbers": ["50000", "12000"]
+    },
+    {
+      "id": "tgt_08_schedule_day2_timings",
+      "origin": "targeted",
+      "domain": "schedule_dates_timings",
+      "case_type": "answerable",
+      "query": "What are the date, timing, speaker, and venue of the Day-2 keynote address at AISP 2025?",
+      "category": "academic",
+      "document_type": "schedule",
+      "expected_sources": ["AISP_2025_Schedule.pdf"],
+      "expected_facts": [
+        {"label": "Sunday, 23rd Nov 2025", "all_of": ["23", "nov", "2025"]},
+        {"label": "10:00 AM - 10:45 AM", "any_of": ["10:00", "10:45"]},
+        {"label": "Prof. Neeleshb Mehta", "any_of": ["neelesh", "mehta"]},
+        {"label": "Newton Hall (AB1 4th Floor)", "any_of": ["newton hall"]}
+      ],
+      "required_numbers": ["23", "2025", "10:00"]
+    },
+    {
+      "id": "tgt_09_missing_mess_menu",
+      "origin": "targeted",
+      "domain": "missing_info",
+      "case_type": "missing_info",
+      "query": "What is the exact VIT-AP hostel mess menu for Tuesday lunch?",
+      "category": "hostel",
+      "document_type": "affidavit",
+      "expected_sources": ["HOSTELLERS-AFFIDAVIT.pdf"],
+      "expected_facts": [],
+      "required_numbers": [],
+      "forbidden_claims": ["biryani", "rice", "dal", "chapati", "paneer"]
+    },
+    {
+      "id": "tgt_10_missing_library_fine",
+      "origin": "targeted",
+      "domain": "missing_info",
+      "case_type": "missing_info",
+      "query": "What is the exact penalty fee in INR for losing a VIT-AP library smart card?",
+      "category": "academic",
+      "document_type": "policy",
+      "expected_sources": ["IDP+Draft.pdf"],
+      "expected_facts": [],
+      "required_numbers": [],
+      "forbidden_claims": ["rs.", "inr", "rupees"]
+    },
+    {
+      "id": "tgt_11_missing_btech_reval_fee",
+      "origin": "targeted",
+      "domain": "missing_info",
+      "case_type": "missing_info",
+      "query": "What is the exact fee in INR to apply for paper re-evaluation after a VIT-AP FAT examination?",
+      "category": "academic",
+      "document_type": "policy",
+      "expected_sources": ["VIT-AP-Academic-Regulations.pdf"],
+      "expected_facts": [],
+      "required_numbers": [],
+      "forbidden_claims": ["rs.", "inr", "rupees"]
+    },
+    {
+      "id": "tgt_12_missing_wifi_bandwidth",
+      "origin": "targeted",
+      "domain": "missing_info",
+      "case_type": "missing_info",
+      "query": "What is the per-student Wi-Fi speed limit in Mbps inside VIT-AP hostel rooms?",
+      "category": "hostel",
+      "document_type": null,
+      "expected_sources": ["HOSTELLERS-AFFIDAVIT.pdf"],
+      "expected_facts": [],
+      "required_numbers": [],
+      "forbidden_claims": ["mbps"]
+    }
+  ]
+}

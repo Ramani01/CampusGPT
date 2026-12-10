@@ -1,0 +1,383 @@
+{
+  "metadata": {
+    "description": "Phase 3.1 Representative VIT-AP Retrieval Evaluation & Web-Fallback Calibration Set",
+    "in_corpus_count": 30,
+    "external_count": 10,
+    "domains": ["academic", "admissions", "regulations", "schedules", "general"]
+  },
+  "in_corpus_queries": [
+    {
+      "id": "q01_acad_dyod",
+      "domain": "academic",
+      "query": "What is the Design Your Own Degree (DYOD) programme at VIT-AP and what options does it offer?",
+      "category": "academic",
+      "document_type": "policy",
+      "relevant_ids": ["IDP+Draft.txt_9", "IDP+Draft.txt_15"],
+      "relevant_groups": [["IDP+Draft.txt_9"], ["IDP+Draft.txt_15"]]
+    },
+    {
+      "id": "q02_acad_eng_clinics",
+      "domain": "academic",
+      "query": "How does the Engineering Clinics course work for first and second year students and what seed funding is allocated?",
+      "category": "academic",
+      "document_type": "policy",
+      "relevant_ids": ["IDP+Draft.txt_37", "IDP+Draft.txt_38"],
+      "relevant_groups": [["IDP+Draft.txt_37"], ["IDP+Draft.txt_38"]]
+    },
+    {
+      "id": "q03_acad_ipr_owner",
+      "domain": "academic",
+      "query": "Who is the sole owner of patents and IPR generated using VIT-AP University resources and who pays filing fees?",
+      "category": "academic",
+      "document_type": "policy",
+      "relevant_ids": ["VIT-AP-University-IPR_Policy-and-Guidelines.txt_47"],
+      "relevant_groups": [["VIT-AP-University-IPR_Policy-and-Guidelines.txt_47"]]
+    },
+    {
+      "id": "q04_acad_ipr_revenue",
+      "domain": "academic",
+      "query": "What is the revenue sharing ratio between inventors and VIT-AP University for commercialized intellectual property?",
+      "category": null,
+      "document_type": null,
+      "relevant_ids": [
+        "VIT-AP-University-IPR_Policy-and-Guidelines.txt_58",
+        "VIT-AP-University-IPR_Policy-and-Guidelines.txt_59"
+      ],
+      "relevant_groups": [
+        [
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_58",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_59"
+        ]
+      ]
+    },
+    {
+      "id": "q05_acad_vlaunch",
+      "domain": "academic",
+      "query": "What is V-LAUNCH seed funding and what is the maximum grant per project?",
+      "category": "academic",
+      "document_type": "policy",
+      "relevant_ids": ["IDP+Draft.txt_39"],
+      "relevant_groups": [["IDP+Draft.txt_39"]]
+    },
+    {
+      "id": "q06_acad_library",
+      "domain": "academic",
+      "query": "What library management software and remote access tools does the VIT-AP library use, and how many book volumes does it have?",
+      "category": null,
+      "document_type": null,
+      "relevant_ids": ["IDP+Draft.txt_50"],
+      "relevant_groups": [["IDP+Draft.txt_50"]]
+    },
+    {
+      "id": "q07_adm_viteee_equating",
+      "domain": "admissions",
+      "query": "How does VIT normalize scores across different test forms or sessions of the VITEEE entrance exam?",
+      "category": "admission",
+      "document_type": "policy",
+      "relevant_ids": ["VIT-AP-ADMISSION-POLICY.txt_19"],
+      "relevant_groups": [["VIT-AP-ADMISSION-POLICY.txt_19"]]
+    },
+    {
+      "id": "q08_adm_gvsdp",
+      "domain": "admissions",
+      "query": "What tuition fee waivers are provided to top VITEEE rank holders under the GVSDP scholarship?",
+      "category": "admission",
+      "document_type": "policy",
+      "relevant_ids": ["VIT-AP-ADMISSION-POLICY.txt_24"],
+      "relevant_groups": [["VIT-AP-ADMISSION-POLICY.txt_24"]]
+    },
+    {
+      "id": "q09_adm_law",
+      "domain": "admissions",
+      "query": "Is there an entrance examination for the Law programme at VIT-AP and what scores are used for selection?",
+      "category": "admission",
+      "document_type": "policy",
+      "relevant_ids": ["VIT-AP-ADMISSION-POLICY.txt_45"],
+      "relevant_groups": [["VIT-AP-ADMISSION-POLICY.txt_45"]]
+    },
+    {
+      "id": "q10_adm_msc_ds",
+      "domain": "admissions",
+      "query": "What are the eligibility requirements and annual tuition fee for M.Sc. Data Science at VIT-AP?",
+      "category": "admission",
+      "document_type": "brochure",
+      "relevant_ids": [
+        "M.Sc.Programme-With-Entrance-Information-Brochure.txt_1",
+        "M.Sc.Programme-With-Entrance-Information-Brochure.txt_2"
+      ],
+      "relevant_groups": [
+        ["M.Sc.Programme-With-Entrance-Information-Brochure.txt_1"],
+        ["M.Sc.Programme-With-Entrance-Information-Brochure.txt_2"]
+      ]
+    },
+    {
+      "id": "q11_adm_direct_phd",
+      "domain": "admissions",
+      "query": "What minimum percentage or CGPA is mandatory for Direct Ph.D. admission in Engineering through VITREE?",
+      "category": "admission",
+      "document_type": "brochure",
+      "relevant_ids": ["vitree-january-2025-information-brochure.txt_35"],
+      "relevant_groups": [["vitree-january-2025-information-brochure.txt_35"]]
+    },
+    {
+      "id": "q12_adm_fellowship",
+      "domain": "admissions",
+      "query": "What is the monthly VIT Research Fellowship stipend for GATE qualified Ph.D. scholars at VIT-AP campus?",
+      "category": null,
+      "document_type": null,
+      "relevant_ids": ["vitree-january-2025-information-brochure.txt_55"],
+      "relevant_groups": [["vitree-january-2025-information-brochure.txt_55"]]
+    },
+    {
+      "id": "q13_reg_attendance",
+      "domain": "regulations",
+      "query": "What is the minimum attendance requirement to write examinations at VIT-AP and who is exempt?",
+      "category": null,
+      "document_type": null,
+      "relevant_ids": [
+        "VIT-AP-Academic-Regulations.txt_0",
+        "VIT-AP-Academic-Regulations.txt_1"
+      ],
+      "relevant_groups": [
+        ["VIT-AP-Academic-Regulations.txt_0"],
+        ["VIT-AP-Academic-Regulations.txt_1"]
+      ]
+    },
+    {
+      "id": "q14_reg_grading",
+      "domain": "regulations",
+      "query": "How are GPA and CGPA calculated and what are the letter grade points in the 10-point grading system?",
+      "category": null,
+      "document_type": null,
+      "relevant_ids": [
+        "VIT-AP-Academic-Regulations.txt_1",
+        "VIT-AP-Academic-Regulations.txt_2"
+      ],
+      "relevant_groups": [
+        ["VIT-AP-Academic-Regulations.txt_1"],
+        ["VIT-AP-Academic-Regulations.txt_2"]
+      ]
+    },
+    {
+      "id": "q15_reg_hostel_curfew",
+      "domain": "regulations",
+      "query": "What are the hostel curfew timings on class days and no-class days, and how many outings are permitted per month?",
+      "category": "hostel",
+      "document_type": "affidavit",
+      "relevant_ids": ["HOSTELLERS-AFFIDAVIT.txt_0"],
+      "relevant_groups": [["HOSTELLERS-AFFIDAVIT.txt_0"]]
+    },
+    {
+      "id": "q16_reg_hostel_gadgets",
+      "domain": "regulations",
+      "query": "Which electrical appliances are prohibited in hostel rooms and what is the maximum cash advised?",
+      "category": "hostel",
+      "document_type": null,
+      "relevant_ids": ["HOSTELLERS-AFFIDAVIT.txt_4"],
+      "relevant_groups": [["HOSTELLERS-AFFIDAVIT.txt_4"]]
+    },
+    {
+      "id": "q17_reg_narcotics",
+      "domain": "regulations",
+      "query": "What is the penalty for possessing alcohol or narcotics inside the hostel or university premises?",
+      "category": "hostel",
+      "document_type": null,
+      "relevant_ids": [
+        "HOSTELLERS-AFFIDAVIT.txt_2",
+        "HOSTELLERS-AFFIDAVIT.txt_3"
+      ],
+      "relevant_groups": [
+        ["HOSTELLERS-AFFIDAVIT.txt_2"],
+        ["HOSTELLERS-AFFIDAVIT.txt_3"]
+      ]
+    },
+    {
+      "id": "q18_reg_ethics_ragging",
+      "domain": "regulations",
+      "query": "What penalties can the Anti-Ragging Committee impose and who handles appeals against punishment orders?",
+      "category": "ethics",
+      "document_type": "policy",
+      "relevant_ids": [
+        "Code-of-Ethics-VIT-AP.txt_10",
+        "Code-of-Ethics-VIT-AP.txt_11",
+        "Code-of-Ethics-VIT-AP (1).txt_10",
+        "Code-of-Ethics-VIT-AP (1).txt_11"
+      ],
+      "relevant_groups": [
+        ["Code-of-Ethics-VIT-AP.txt_10", "Code-of-Ethics-VIT-AP (1).txt_10"],
+        ["Code-of-Ethics-VIT-AP.txt_11", "Code-of-Ethics-VIT-AP (1).txt_11"]
+      ]
+    },
+    {
+      "id": "q19_sch_aisp_dates",
+      "domain": "schedules",
+      "query": "What are the dates and organizing school for the 2025 5th International Conference on Artificial Intelligence and Signal Processing (AISP)?",
+      "category": "academic",
+      "document_type": "schedule",
+      "relevant_ids": ["AISP_2025_Schedule.txt_0"],
+      "relevant_groups": [["AISP_2025_Schedule.txt_0"]]
+    },
+    {
+      "id": "q20_sch_aisp_surendra",
+      "domain": "schedules",
+      "query": "What is the timing, venue, and topic of Dr. Surendra Pal's keynote address on Day 1 of AISP 2025?",
+      "category": "academic",
+      "document_type": "schedule",
+      "relevant_ids": ["AISP_2025_Schedule.txt_1"],
+      "relevant_groups": [["AISP_2025_Schedule.txt_1"]]
+    },
+    {
+      "id": "q21_sch_aisp_kulkarni",
+      "domain": "schedules",
+      "query": "When and where is Prof. S.V. Kulkarni's keynote address on Applications of AI scheduled at AISP 2025?",
+      "category": "academic",
+      "document_type": "schedule",
+      "relevant_ids": ["AISP_2025_Schedule.txt_3"],
+      "relevant_groups": [["AISP_2025_Schedule.txt_3"]]
+    },
+    {
+      "id": "q22_sch_aisp_day2",
+      "domain": "schedules",
+      "query": "Who delivers the Day-2 Sunday morning keynote address at AISP 2025 and what is the topic?",
+      "category": "academic",
+      "document_type": "schedule",
+      "relevant_ids": ["AISP_2025_Schedule.txt_5"],
+      "relevant_groups": [["AISP_2025_Schedule.txt_5"]]
+    },
+    {
+      "id": "q23_sch_vitree",
+      "domain": "schedules",
+      "query": "On what date was the VITREE January 2025 exam conducted and what is its duration and MCQ breakdown?",
+      "category": "admission",
+      "document_type": "brochure",
+      "relevant_ids": ["vitree-january-2025-information-brochure.txt_4"],
+      "relevant_groups": [["vitree-january-2025-information-brochure.txt_4"]]
+    },
+    {
+      "id": "q24_sch_vitmee_deadline",
+      "domain": "schedules",
+      "query": "On what dates is VITMEE 2026 conducted and what is the deadline for submitting final year M.Sc. documents?",
+      "category": null,
+      "document_type": null,
+      "relevant_ids": [
+        "M.Sc.Programme-With-Entrance-Information-Brochure.txt_0",
+        "M.Sc.Programme-With-Entrance-Information-Brochure.txt_5"
+      ],
+      "relevant_groups": [
+        ["M.Sc.Programme-With-Entrance-Information-Brochure.txt_0"],
+        ["M.Sc.Programme-With-Entrance-Information-Brochure.txt_5"]
+      ]
+    },
+    {
+      "id": "q25_gen_motto",
+      "domain": "general",
+      "query": "What is the official motto and core values of VIT-AP University?",
+      "category": null,
+      "document_type": null,
+      "relevant_ids": ["IDP+Draft.txt_8"],
+      "relevant_groups": [["IDP+Draft.txt_8"]]
+    },
+    {
+      "id": "q26_gen_campus_area",
+      "domain": "general",
+      "query": "How many acres of land does the VIT-AP campus span and what is the constructed built-up area?",
+      "category": null,
+      "document_type": null,
+      "relevant_ids": ["IDP+Draft.txt_2", "IDP+Draft.txt_49"],
+      "relevant_groups": [["IDP+Draft.txt_2", "IDP+Draft.txt_49"]]
+    },
+    {
+      "id": "q27_gen_stars",
+      "domain": "general",
+      "query": "What benefits does the STARS scheme provide to students at VIT-AP?",
+      "category": null,
+      "document_type": null,
+      "relevant_ids": [
+        "VIT-AP-ADMISSION-POLICY.txt_8",
+        "VIT-AP-ADMISSION-POLICY.txt_9"
+      ],
+      "relevant_groups": [
+        ["VIT-AP-ADMISSION-POLICY.txt_8", "VIT-AP-ADMISSION-POLICY.txt_9"]
+      ]
+    },
+    {
+      "id": "q28_gen_vtbif",
+      "domain": "general",
+      "query": "What is VTBIF and what incubation facilities does it provide for startups at VIT-AP?",
+      "category": null,
+      "document_type": null,
+      "relevant_ids": ["IDP+Draft.txt_42", "IDP+Draft.txt_43"],
+      "relevant_groups": [["IDP+Draft.txt_42"], ["IDP+Draft.txt_43"]]
+    },
+    {
+      "id": "q29_gen_disclosure_finance",
+      "domain": "general",
+      "query": "Who is the Chief Finance and Accounting Officer listed in VIT-AP Public Self Disclosure?",
+      "category": "administration",
+      "document_type": "disclosure",
+      "relevant_ids": ["VITAP_Public_Self_Disclosure.txt_2"],
+      "relevant_groups": [["VITAP_Public_Self_Disclosure.txt_2"]]
+    },
+    {
+      "id": "q30_gen_nda",
+      "domain": "general",
+      "query": "Within how many days must confidential information be returned upon written demand under the IP Non-Disclosure Agreement?",
+      "category": null,
+      "document_type": null,
+      "relevant_ids": ["VIT-AP-University-IPR_Policy-and-Guidelines.txt_94"],
+      "relevant_groups": [["VIT-AP-University-IPR_Policy-and-Guidelines.txt_94"]]
+    }
+  ],
+  "external_queries": [
+    {
+      "id": "ext01_weather",
+      "query": "What is the weather forecast in Amaravati today?",
+      "type": "realtime_external"
+    },
+    {
+      "id": "ext02_vitopia",
+      "query": "Who are the celebrity performers for VIT-AP VITOPIA 2026 cultural fest?",
+      "type": "time_sensitive_campus"
+    },
+    {
+      "id": "ext03_bus",
+      "query": "What is the APSRTC bus timing from Vijayawada railway station to VIT-AP campus?",
+      "type": "local_external"
+    },
+    {
+      "id": "ext04_cricket",
+      "query": "Who won the ICC Champions Trophy 2025 cricket final?",
+      "type": "off_topic"
+    },
+    {
+      "id": "ext05_btech_fee_2026",
+      "query": "What is the latest 2026 B.Tech Category 1 hostel mess fee structure in INR?",
+      "type": "missing_specific_data"
+    },
+    {
+      "id": "ext06_vc_name",
+      "query": "Who is the current Vice Chancellor of VIT-AP University and what is their email?",
+      "type": "missing_detail"
+    },
+    {
+      "id": "ext07_placement_package",
+      "query": "What was the highest placement package at VIT-AP in 2025?",
+      "type": "missing_specific_data"
+    },
+    {
+      "id": "ext08_python_code",
+      "query": "How do I reverse a linked list in Python using recursion?",
+      "type": "off_topic"
+    },
+    {
+      "id": "ext09_train",
+      "query": "Which train goes from Hyderabad to Guntur tonight?",
+      "type": "off_topic"
+    },
+    {
+      "id": "ext10_holiday",
+      "query": "Is tomorrow a public holiday in Andhra Pradesh?",
+      "type": "realtime_external"
+    }
+  ]
+}

@@ -1,0 +1,3041 @@
+{
+  "corpus_stats": {
+    "doc_count": 412,
+    "total_tokens": 38001,
+    "avgdl": 92.23543689320388,
+    "k1": 1.5,
+    "b": 0.75,
+    "remove_stopwords": true,
+    "source": "qdrant:vitap",
+    "updated_at": "2026-12-06T18:24:00.645299+00:00"
+  },
+  "chroma_count": 412,
+  "qdrant_count": 412,
+  "reranker_loaded": true,
+  "num_in_corpus_queries": 30,
+  "num_external_queries": 10,
+  "configurations": {
+    "chroma_hybrid_no_rerank": {
+      "overall": {
+        "recall_at_5": 0.9833,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.95,
+        "chunk_recall_at_10": 0.9667,
+        "mrr": 0.8861,
+        "ndcg_at_10": 0.9082,
+        "chunk_ndcg_at_10": 0.8897
+      },
+      "by_domain": {
+        "academic": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 0.9167,
+          "chunk_recall_at_10": 0.9167,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "chunk_ndcg_at_10": 0.9355
+        },
+        "admissions": {
+          "recall_at_5": 0.9167,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 0.9167,
+          "chunk_recall_at_10": 1.0,
+          "mrr": 0.8056,
+          "ndcg_at_10": 0.8202,
+          "chunk_ndcg_at_10": 0.8202
+        },
+        "regulations": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 1.0,
+          "chunk_recall_at_10": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_10": 0.9385,
+          "chunk_ndcg_at_10": 0.9385
+        },
+        "schedules": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 1.0,
+          "chunk_recall_at_10": 1.0,
+          "mrr": 0.8333,
+          "ndcg_at_10": 0.877,
+          "chunk_ndcg_at_10": 0.877
+        },
+        "general": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 0.9167,
+          "chunk_recall_at_10": 0.9167,
+          "mrr": 0.875,
+          "ndcg_at_10": 0.9051,
+          "chunk_ndcg_at_10": 0.8773
+        }
+      },
+      "filtered_subset": {
+        "recall_at_5": 0.9737,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.9737,
+        "chunk_recall_at_10": 1.0,
+        "mrr": 0.8596,
+        "ndcg_at_10": 0.885,
+        "chunk_ndcg_at_10": 0.885
+      },
+      "unfiltered_subset": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.9091,
+        "chunk_recall_at_10": 0.9091,
+        "mrr": 0.9318,
+        "ndcg_at_10": 0.9482,
+        "chunk_ndcg_at_10": 0.8979
+      },
+      "latency": {
+        "retrieval_ms": {
+          "mean_ms": 446.95,
+          "p50_ms": 435.99,
+          "p95_ms": 606.15,
+          "min_ms": 343.62,
+          "max_ms": 621.01
+        },
+        "rerank_ms": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "min_ms": 0.0,
+          "max_ms": 0.03
+        },
+        "total_ms": {
+          "mean_ms": 446.95,
+          "p50_ms": 435.99,
+          "p95_ms": 606.15,
+          "min_ms": 343.62,
+          "max_ms": 621.01
+        }
+      }
+    },
+    "chroma_hybrid_rerank": {
+      "overall": {
+        "recall_at_5": 0.9833,
+        "recall_at_10": 0.9833,
+        "chunk_recall_at_5": 0.95,
+        "chunk_recall_at_10": 0.9667,
+        "mrr": 0.9333,
+        "ndcg_at_10": 0.9394,
+        "chunk_ndcg_at_10": 0.9231
+      },
+      "by_domain": {
+        "academic": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 0.9167,
+          "chunk_recall_at_10": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_10": 0.9489,
+          "chunk_ndcg_at_10": 0.9185
+        },
+        "admissions": {
+          "recall_at_5": 0.9167,
+          "recall_at_10": 0.9167,
+          "chunk_recall_at_5": 0.9167,
+          "chunk_recall_at_10": 0.9167,
+          "mrr": 0.9167,
+          "ndcg_at_10": 0.874,
+          "chunk_ndcg_at_10": 0.874
+        },
+        "regulations": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 1.0,
+          "chunk_recall_at_10": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_10": 0.9251,
+          "chunk_ndcg_at_10": 0.9385
+        },
+        "schedules": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 1.0,
+          "chunk_recall_at_10": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_10": 0.9489,
+          "chunk_ndcg_at_10": 0.9489
+        },
+        "general": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 0.9167,
+          "chunk_recall_at_10": 0.9167,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "chunk_ndcg_at_10": 0.9355
+        }
+      },
+      "filtered_subset": {
+        "recall_at_5": 0.9737,
+        "recall_at_10": 0.9737,
+        "chunk_recall_at_5": 0.9737,
+        "chunk_recall_at_10": 0.9737,
+        "mrr": 0.9211,
+        "ndcg_at_10": 0.9204,
+        "chunk_ndcg_at_10": 0.9247
+      },
+      "unfiltered_subset": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.9091,
+        "chunk_recall_at_10": 0.9545,
+        "mrr": 0.9545,
+        "ndcg_at_10": 0.9721,
+        "chunk_ndcg_at_10": 0.9204
+      },
+      "latency": {
+        "retrieval_ms": {
+          "mean_ms": 442.74,
+          "p50_ms": 447.72,
+          "p95_ms": 537.97,
+          "min_ms": 315.5,
+          "max_ms": 583.58
+        },
+        "rerank_ms": {
+          "mean_ms": 1656.64,
+          "p50_ms": 1676.2,
+          "p95_ms": 2337.46,
+          "min_ms": 660.63,
+          "max_ms": 2889.43
+        },
+        "total_ms": {
+          "mean_ms": 2099.39,
+          "p50_ms": 2143.16,
+          "p95_ms": 2821.4,
+          "min_ms": 1046.94,
+          "max_ms": 3349.27
+        }
+      }
+    },
+    "qdrant_hybrid_no_rerank": {
+      "overall": {
+        "recall_at_5": 0.9833,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.95,
+        "chunk_recall_at_10": 0.9667,
+        "mrr": 0.8817,
+        "ndcg_at_10": 0.902,
+        "chunk_ndcg_at_10": 0.8841
+      },
+      "by_domain": {
+        "academic": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 0.9167,
+          "chunk_recall_at_10": 0.9167,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "chunk_ndcg_at_10": 0.9355
+        },
+        "admissions": {
+          "recall_at_5": 0.9167,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 0.9167,
+          "chunk_recall_at_10": 1.0,
+          "mrr": 0.7917,
+          "ndcg_at_10": 0.8099,
+          "chunk_ndcg_at_10": 0.8099
+        },
+        "regulations": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 1.0,
+          "chunk_recall_at_10": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_10": 0.9385,
+          "chunk_ndcg_at_10": 0.9385
+        },
+        "schedules": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 1.0,
+          "chunk_recall_at_10": 1.0,
+          "mrr": 0.8333,
+          "ndcg_at_10": 0.8636,
+          "chunk_ndcg_at_10": 0.8636
+        },
+        "general": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 0.9167,
+          "chunk_recall_at_10": 0.9167,
+          "mrr": 0.8667,
+          "ndcg_at_10": 0.8978,
+          "chunk_ndcg_at_10": 0.8729
+        }
+      },
+      "filtered_subset": {
+        "recall_at_5": 0.9737,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.9737,
+        "chunk_recall_at_10": 1.0,
+        "mrr": 0.8553,
+        "ndcg_at_10": 0.8817,
+        "chunk_ndcg_at_10": 0.8817
+      },
+      "unfiltered_subset": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.9091,
+        "chunk_recall_at_10": 0.9091,
+        "mrr": 0.9273,
+        "ndcg_at_10": 0.937,
+        "chunk_ndcg_at_10": 0.8882
+      },
+      "latency": {
+        "retrieval_ms": {
+          "mean_ms": 376.9,
+          "p50_ms": 359.65,
+          "p95_ms": 479.67,
+          "min_ms": 305.92,
+          "max_ms": 520.16
+        },
+        "rerank_ms": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.01,
+          "min_ms": 0.0,
+          "max_ms": 0.01
+        },
+        "total_ms": {
+          "mean_ms": 379.04,
+          "p50_ms": 361.7,
+          "p95_ms": 482.38,
+          "min_ms": 307.34,
+          "max_ms": 523.45
+        }
+      }
+    },
+    "qdrant_hybrid_rerank": {
+      "overall": {
+        "recall_at_5": 0.9833,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.95,
+        "chunk_recall_at_10": 0.9667,
+        "mrr": 0.9333,
+        "ndcg_at_10": 0.9458,
+        "chunk_ndcg_at_10": 0.9227
+      },
+      "by_domain": {
+        "academic": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 0.9167,
+          "chunk_recall_at_10": 0.9167,
+          "mrr": 0.9167,
+          "ndcg_at_10": 0.9489,
+          "chunk_ndcg_at_10": 0.8844
+        },
+        "admissions": {
+          "recall_at_5": 0.9167,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 0.9167,
+          "chunk_recall_at_10": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_10": 0.9063,
+          "chunk_ndcg_at_10": 0.9063
+        },
+        "regulations": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 1.0,
+          "chunk_recall_at_10": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_10": 0.9251,
+          "chunk_ndcg_at_10": 0.9385
+        },
+        "schedules": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 1.0,
+          "chunk_recall_at_10": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_10": 0.9489,
+          "chunk_ndcg_at_10": 0.9489
+        },
+        "general": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "chunk_recall_at_5": 0.9167,
+          "chunk_recall_at_10": 0.9167,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "chunk_ndcg_at_10": 0.9355
+        }
+      },
+      "filtered_subset": {
+        "recall_at_5": 0.9737,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.9737,
+        "chunk_recall_at_10": 1.0,
+        "mrr": 0.9211,
+        "ndcg_at_10": 0.9306,
+        "chunk_ndcg_at_10": 0.9348
+      },
+      "unfiltered_subset": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "chunk_recall_at_5": 0.9091,
+        "chunk_recall_at_10": 0.9091,
+        "mrr": 0.9545,
+        "ndcg_at_10": 0.9721,
+        "chunk_ndcg_at_10": 0.9018
+      },
+      "latency": {
+        "retrieval_ms": {
+          "mean_ms": 437.09,
+          "p50_ms": 425.08,
+          "p95_ms": 524.95,
+          "min_ms": 357.08,
+          "max_ms": 569.6
+        },
+        "rerank_ms": {
+          "mean_ms": 1253.29,
+          "p50_ms": 1133.71,
+          "p95_ms": 1913.07,
+          "min_ms": 690.55,
+          "max_ms": 2094.34
+        },
+        "total_ms": {
+          "mean_ms": 1692.87,
+          "p50_ms": 1613.97,
+          "p95_ms": 2308.6,
+          "min_ms": 1127.14,
+          "max_ms": 2525.65
+        }
+      }
+    }
+  },
+  "per_query_comparison": [
+    {
+      "query": "What is the Design Your Own Degree (DYOD) programme at VIT-AP and what options does it offer?",
+      "domain": "academic",
+      "filters": {
+        "category": "academic",
+        "document_type": "policy"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 56.36,
+        "retrieval_ms": 566.49,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_9",
+          "IDP+Draft.txt_15",
+          "IDP+Draft.txt_12"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 56.36,
+        "retrieval_ms": 399.28,
+        "rerank_ms": 1836.7,
+        "top3_ids": [
+          "IDP+Draft.txt_15",
+          "IDP+Draft.txt_9",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_9"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 61.28,
+        "retrieval_ms": 400.95,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_9",
+          "IDP+Draft.txt_15",
+          "IDP+Draft.txt_12"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 61.28,
+        "retrieval_ms": 405.29,
+        "rerank_ms": 965.3,
+        "top3_ids": [
+          "IDP+Draft.txt_15",
+          "IDP+Draft.txt_9",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_9"
+        ]
+      }
+    },
+    {
+      "query": "How does the Engineering Clinics course work for first and second year students and what seed funding is allocated?",
+      "domain": "academic",
+      "filters": {
+        "category": "academic",
+        "document_type": "policy"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 59.65,
+        "retrieval_ms": 606.15,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_37",
+          "IDP+Draft.txt_38",
+          "IDP+Draft.txt_36"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6934,
+        "top_dense_similarity": 59.65,
+        "retrieval_ms": 421.58,
+        "rerank_ms": 1088.89,
+        "top3_ids": [
+          "IDP+Draft.txt_36",
+          "IDP+Draft.txt_37",
+          "IDP+Draft.txt_38"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 66.18,
+        "retrieval_ms": 463.85,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_38",
+          "IDP+Draft.txt_37",
+          "IDP+Draft.txt_36"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6934,
+        "top_dense_similarity": 66.18,
+        "retrieval_ms": 464.95,
+        "rerank_ms": 918.33,
+        "top3_ids": [
+          "IDP+Draft.txt_36",
+          "IDP+Draft.txt_37",
+          "IDP+Draft.txt_38"
+        ]
+      }
+    },
+    {
+      "query": "Who is the sole owner of patents and IPR generated using VIT-AP University resources and who pays filing fees?",
+      "domain": "academic",
+      "filters": {
+        "category": "academic",
+        "document_type": "policy"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 65.44,
+        "retrieval_ms": 470.0,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_47",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_67",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_64"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 65.44,
+        "retrieval_ms": 537.97,
+        "rerank_ms": 1374.68,
+        "top3_ids": [
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_47",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_46",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_66"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 73.59,
+        "retrieval_ms": 385.26,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_47",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_67",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_64"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 73.59,
+        "retrieval_ms": 393.88,
+        "rerank_ms": 901.62,
+        "top3_ids": [
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_47",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_46",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_66"
+        ]
+      }
+    },
+    {
+      "query": "What is the revenue sharing ratio between inventors and VIT-AP University for commercialized intellectual property?",
+      "domain": "academic",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 61.99,
+        "retrieval_ms": 458.84,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_58",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_46",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_53"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 61.99,
+        "retrieval_ms": 491.72,
+        "rerank_ms": 1367.83,
+        "top3_ids": [
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_58",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_56",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_46"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 69.34,
+        "retrieval_ms": 479.67,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_58",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_46",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_57"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 69.34,
+        "retrieval_ms": 422.62,
+        "rerank_ms": 2094.34,
+        "top3_ids": [
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_58",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_56",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_46"
+        ]
+      }
+    },
+    {
+      "query": "What is V-LAUNCH seed funding and what is the maximum grant per project?",
+      "domain": "academic",
+      "filters": {
+        "category": "academic",
+        "document_type": "policy"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 56.96,
+        "retrieval_ms": 621.01,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_39",
+          "IDP+Draft.txt_46",
+          "IDP+Draft.txt_38"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 56.96,
+        "retrieval_ms": 450.88,
+        "rerank_ms": 1289.16,
+        "top3_ids": [
+          "IDP+Draft.txt_39",
+          "IDP+Draft.txt_46",
+          "IDP+Draft.txt_38"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 62.21,
+        "retrieval_ms": 331.17,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_39",
+          "IDP+Draft.txt_46",
+          "IDP+Draft.txt_38"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 62.21,
+        "retrieval_ms": 406.76,
+        "rerank_ms": 870.6,
+        "top3_ids": [
+          "IDP+Draft.txt_39",
+          "IDP+Draft.txt_46",
+          "IDP+Draft.txt_38"
+        ]
+      }
+    },
+    {
+      "query": "What library management software and remote access tools does the VIT-AP library use, and how many book volumes does it have?",
+      "domain": "academic",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 52.39,
+        "retrieval_ms": 402.55,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_50",
+          "IDP+Draft.txt_53",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_10"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 52.39,
+        "retrieval_ms": 438.24,
+        "rerank_ms": 2109.78,
+        "top3_ids": [
+          "IDP+Draft.txt_50",
+          "IDP+Draft.txt_49",
+          "VIT-AP-ADMISSION-POLICY.txt_4"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 54.56,
+        "retrieval_ms": 345.59,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_50",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_10",
+          "VITAP_Public_Self_Disclosure.txt_4"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 54.56,
+        "retrieval_ms": 413.94,
+        "rerank_ms": 1261.64,
+        "top3_ids": [
+          "IDP+Draft.txt_50",
+          "VIT-AP-ADMISSION-POLICY.txt_4",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_9"
+        ]
+      }
+    },
+    {
+      "query": "How does VIT normalize scores across different test forms or sessions of the VITEEE entrance exam?",
+      "domain": "admissions",
+      "filters": {
+        "category": "admission",
+        "document_type": "policy"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.3333,
+        "ndcg_at_10": 0.5,
+        "top_dense_similarity": 55.97,
+        "retrieval_ms": 429.13,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_16",
+          "VIT-AP-ADMISSION-POLICY.txt_15",
+          "VIT-AP-ADMISSION-POLICY.txt_19"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 55.97,
+        "retrieval_ms": 583.58,
+        "rerank_ms": 1039.4,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_19",
+          "VIT-AP-ADMISSION-POLICY.txt_16",
+          "VIT-AP-ADMISSION-POLICY.txt_17"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.25,
+        "ndcg_at_10": 0.4307,
+        "top_dense_similarity": 60.66,
+        "retrieval_ms": 338.47,
+        "rerank_ms": 0.01,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_16",
+          "VIT-AP-ADMISSION-POLICY.txt_15",
+          "VIT-AP-ADMISSION-POLICY.txt_18"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 60.66,
+        "retrieval_ms": 399.08,
+        "rerank_ms": 957.28,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_19",
+          "VIT-AP-ADMISSION-POLICY.txt_16",
+          "VIT-AP-ADMISSION-POLICY.txt_17"
+        ]
+      }
+    },
+    {
+      "query": "What tuition fee waivers are provided to top VITEEE rank holders under the GVSDP scholarship?",
+      "domain": "admissions",
+      "filters": {
+        "category": "admission",
+        "document_type": "policy"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top_dense_similarity": 64.16,
+        "retrieval_ms": 434.44,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_23",
+          "VIT-AP-ADMISSION-POLICY.txt_24",
+          "VIT-AP-ADMISSION-POLICY.txt_7"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 64.16,
+        "retrieval_ms": 505.39,
+        "rerank_ms": 1375.51,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_24",
+          "VIT-AP-ADMISSION-POLICY.txt_23",
+          "VIT-AP-ADMISSION-POLICY.txt_7"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top_dense_similarity": 72.07,
+        "retrieval_ms": 344.71,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_23",
+          "VIT-AP-ADMISSION-POLICY.txt_24",
+          "VIT-AP-ADMISSION-POLICY.txt_7"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 72.07,
+        "retrieval_ms": 410.97,
+        "rerank_ms": 1431.93,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_24",
+          "VIT-AP-ADMISSION-POLICY.txt_23",
+          "VIT-AP-ADMISSION-POLICY.txt_7"
+        ]
+      }
+    },
+    {
+      "query": "Is there an entrance examination for the Law programme at VIT-AP and what scores are used for selection?",
+      "domain": "admissions",
+      "filters": {
+        "category": "admission",
+        "document_type": "policy"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 64.56,
+        "retrieval_ms": 437.53,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_45",
+          "VIT-AP-ADMISSION-POLICY.txt_0",
+          "VIT-AP-ADMISSION-POLICY.txt_15"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 64.56,
+        "retrieval_ms": 470.21,
+        "rerank_ms": 1043.48,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_45",
+          "VIT-AP-ADMISSION-POLICY.txt_15",
+          "VIT-AP-ADMISSION-POLICY.txt_44"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 72.55,
+        "retrieval_ms": 425.95,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_45",
+          "VIT-AP-ADMISSION-POLICY.txt_0",
+          "VIT-AP-ADMISSION-POLICY.txt_35"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 72.55,
+        "retrieval_ms": 512.92,
+        "rerank_ms": 1010.5,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_45",
+          "VIT-AP-ADMISSION-POLICY.txt_15",
+          "VIT-AP-ADMISSION-POLICY.txt_44"
+        ]
+      }
+    },
+    {
+      "query": "What are the eligibility requirements and annual tuition fee for M.Sc. Data Science at VIT-AP?",
+      "domain": "admissions",
+      "filters": {
+        "category": "admission",
+        "document_type": "brochure"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 0.5,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7904,
+        "top_dense_similarity": 59.35,
+        "retrieval_ms": 414.81,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_1",
+          "vitree-january-2025-information-brochure.txt_53",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_5"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 0.5,
+        "recall_at_10": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.6131,
+        "top_dense_similarity": 59.35,
+        "retrieval_ms": 527.34,
+        "rerank_ms": 1636.01,
+        "top3_ids": [
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_1",
+          "vitree-january-2025-information-brochure.txt_42",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_3"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 0.5,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7977,
+        "top_dense_similarity": 65.76,
+        "retrieval_ms": 340.61,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_1",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_5",
+          "vitree-january-2025-information-brochure.txt_42"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 0.5,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8066,
+        "top_dense_similarity": 65.76,
+        "retrieval_ms": 524.95,
+        "rerank_ms": 1122.99,
+        "top3_ids": [
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_1",
+          "vitree-january-2025-information-brochure.txt_42",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_3"
+        ]
+      }
+    },
+    {
+      "query": "What minimum percentage or CGPA is mandatory for Direct Ph.D. admission in Engineering through VITREE?",
+      "domain": "admissions",
+      "filters": {
+        "category": "admission",
+        "document_type": "brochure"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 62.14,
+        "retrieval_ms": 392.55,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "vitree-january-2025-information-brochure.txt_35",
+          "vitree-january-2025-information-brochure.txt_34",
+          "vitree-january-2025-information-brochure.txt_4"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top_dense_similarity": 62.14,
+        "retrieval_ms": 505.67,
+        "rerank_ms": 1485.14,
+        "top3_ids": [
+          "vitree-january-2025-information-brochure.txt_36",
+          "vitree-january-2025-information-brochure.txt_35",
+          "vitree-january-2025-information-brochure.txt_42"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 69.54,
+        "retrieval_ms": 432.03,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "vitree-january-2025-information-brochure.txt_35",
+          "vitree-january-2025-information-brochure.txt_34",
+          "vitree-january-2025-information-brochure.txt_4"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top_dense_similarity": 69.54,
+        "retrieval_ms": 451.29,
+        "rerank_ms": 1114.07,
+        "top3_ids": [
+          "vitree-january-2025-information-brochure.txt_36",
+          "vitree-january-2025-information-brochure.txt_35",
+          "vitree-january-2025-information-brochure.txt_42"
+        ]
+      }
+    },
+    {
+      "query": "What is the monthly VIT Research Fellowship stipend for GATE qualified Ph.D. scholars at VIT-AP campus?",
+      "domain": "admissions",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 61.3,
+        "retrieval_ms": 458.27,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "vitree-january-2025-information-brochure.txt_55",
+          "vitree-january-2025-information-brochure.txt_54",
+          "vitree-january-2025-information-brochure.txt_5"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 61.3,
+        "retrieval_ms": 370.55,
+        "rerank_ms": 1520.51,
+        "top3_ids": [
+          "vitree-january-2025-information-brochure.txt_55",
+          "vitree-january-2025-information-brochure.txt_46",
+          "IDP+Draft.txt_31"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 68.44,
+        "retrieval_ms": 351.87,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "vitree-january-2025-information-brochure.txt_55",
+          "vitree-january-2025-information-brochure.txt_54",
+          "vitree-january-2025-information-brochure.txt_5"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 68.44,
+        "retrieval_ms": 422.46,
+        "rerank_ms": 1093.26,
+        "top3_ids": [
+          "vitree-january-2025-information-brochure.txt_55",
+          "vitree-january-2025-information-brochure.txt_46",
+          "IDP+Draft.txt_31"
+        ]
+      }
+    },
+    {
+      "query": "What is the minimum attendance requirement to write examinations at VIT-AP and who is exempt?",
+      "domain": "regulations",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 70.15,
+        "retrieval_ms": 451.29,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-Academic-Regulations.txt_0",
+          "VIT-AP-Academic-Regulations.txt_1",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_5"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 70.15,
+        "retrieval_ms": 411.36,
+        "rerank_ms": 1583.45,
+        "top3_ids": [
+          "VIT-AP-Academic-Regulations.txt_0",
+          "VIT-AP-Academic-Regulations.txt_1",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_5"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 78.73,
+        "retrieval_ms": 358.85,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-Academic-Regulations.txt_0",
+          "VIT-AP-Academic-Regulations.txt_1",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_5"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 78.73,
+        "retrieval_ms": 499.42,
+        "rerank_ms": 1197.36,
+        "top3_ids": [
+          "VIT-AP-Academic-Regulations.txt_0",
+          "VIT-AP-Academic-Regulations.txt_1",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_5"
+        ]
+      }
+    },
+    {
+      "query": "How are GPA and CGPA calculated and what are the letter grade points in the 10-point grading system?",
+      "domain": "regulations",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 68.99,
+        "retrieval_ms": 477.99,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-Academic-Regulations.txt_2",
+          "VIT-AP-Academic-Regulations.txt_1",
+          "VIT-AP-Academic-Regulations.txt_0"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 68.99,
+        "retrieval_ms": 454.93,
+        "rerank_ms": 1474.27,
+        "top3_ids": [
+          "VIT-AP-Academic-Regulations.txt_1",
+          "VIT-AP-Academic-Regulations.txt_2",
+          "vitree-january-2025-information-brochure.txt_45"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 77.53,
+        "retrieval_ms": 345.22,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-Academic-Regulations.txt_2",
+          "VIT-AP-Academic-Regulations.txt_1",
+          "vitree-january-2025-information-brochure.txt_40"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 77.53,
+        "retrieval_ms": 374.37,
+        "rerank_ms": 1084.69,
+        "top3_ids": [
+          "VIT-AP-Academic-Regulations.txt_1",
+          "VIT-AP-Academic-Regulations.txt_2",
+          "vitree-january-2025-information-brochure.txt_45"
+        ]
+      }
+    },
+    {
+      "query": "What are the hostel curfew timings on class days and no-class days, and how many outings are permitted per month?",
+      "domain": "regulations",
+      "filters": {
+        "category": "hostel",
+        "document_type": "affidavit"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 59.63,
+        "retrieval_ms": 531.63,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "HOSTELLERS-AFFIDAVIT.txt_0",
+          "HOSTELLERS-AFFIDAVIT.txt_4",
+          "HOSTELLERS-AFFIDAVIT.txt_1"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 59.63,
+        "retrieval_ms": 400.12,
+        "rerank_ms": 1722.86,
+        "top3_ids": [
+          "HOSTELLERS-AFFIDAVIT.txt_0",
+          "HOSTELLERS-AFFIDAVIT.txt_1",
+          "HOSTELLERS-AFFIDAVIT.txt_4"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 66.15,
+        "retrieval_ms": 333.11,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "HOSTELLERS-AFFIDAVIT.txt_0",
+          "HOSTELLERS-AFFIDAVIT.txt_4",
+          "HOSTELLERS-AFFIDAVIT.txt_1"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 66.15,
+        "retrieval_ms": 392.09,
+        "rerank_ms": 1913.07,
+        "top3_ids": [
+          "HOSTELLERS-AFFIDAVIT.txt_0",
+          "HOSTELLERS-AFFIDAVIT.txt_1",
+          "HOSTELLERS-AFFIDAVIT.txt_4"
+        ]
+      }
+    },
+    {
+      "query": "Which electrical appliances are prohibited in hostel rooms and what is the maximum cash advised?",
+      "domain": "regulations",
+      "filters": {
+        "category": "hostel",
+        "document_type": null
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top_dense_similarity": 56.46,
+        "retrieval_ms": 430.31,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "HOSTELLERS-AFFIDAVIT.txt_3",
+          "HOSTELLERS-AFFIDAVIT.txt_4",
+          "HOSTELLERS-AFFIDAVIT.txt_2"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top_dense_similarity": 56.46,
+        "retrieval_ms": 503.04,
+        "rerank_ms": 1825.67,
+        "top3_ids": [
+          "HOSTELLERS-AFFIDAVIT.txt_3",
+          "HOSTELLERS-AFFIDAVIT.txt_4",
+          "HOSTELLERS-AFFIDAVIT.txt_2"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top_dense_similarity": 61.45,
+        "retrieval_ms": 319.53,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "HOSTELLERS-AFFIDAVIT.txt_3",
+          "HOSTELLERS-AFFIDAVIT.txt_4",
+          "HOSTELLERS-AFFIDAVIT.txt_2"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top_dense_similarity": 61.45,
+        "retrieval_ms": 431.72,
+        "rerank_ms": 1707.75,
+        "top3_ids": [
+          "HOSTELLERS-AFFIDAVIT.txt_3",
+          "HOSTELLERS-AFFIDAVIT.txt_4",
+          "HOSTELLERS-AFFIDAVIT.txt_2"
+        ]
+      }
+    },
+    {
+      "query": "What is the penalty for possessing alcohol or narcotics inside the hostel or university premises?",
+      "domain": "regulations",
+      "filters": {
+        "category": "hostel",
+        "document_type": null
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 68.72,
+        "retrieval_ms": 443.58,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "HOSTELLERS-AFFIDAVIT.txt_2",
+          "HOSTELLERS-AFFIDAVIT.txt_3",
+          "HOSTELLERS-AFFIDAVIT.txt_12"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 68.72,
+        "retrieval_ms": 527.93,
+        "rerank_ms": 1716.4,
+        "top3_ids": [
+          "HOSTELLERS-AFFIDAVIT.txt_2",
+          "HOSTELLERS-AFFIDAVIT.txt_3",
+          "HOSTELLERS-AFFIDAVIT.txt_10"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 77.25,
+        "retrieval_ms": 327.14,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "HOSTELLERS-AFFIDAVIT.txt_2",
+          "HOSTELLERS-AFFIDAVIT.txt_3",
+          "HOSTELLERS-AFFIDAVIT.txt_9"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 77.25,
+        "retrieval_ms": 481.02,
+        "rerank_ms": 1639.28,
+        "top3_ids": [
+          "HOSTELLERS-AFFIDAVIT.txt_2",
+          "HOSTELLERS-AFFIDAVIT.txt_3",
+          "HOSTELLERS-AFFIDAVIT.txt_10"
+        ]
+      }
+    },
+    {
+      "query": "What penalties can the Anti-Ragging Committee impose and who handles appeals against punishment orders?",
+      "domain": "regulations",
+      "filters": {
+        "category": "ethics",
+        "document_type": "policy"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 61.89,
+        "retrieval_ms": 474.05,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "Code-of-Ethics-VIT-AP (1).txt_10",
+          "Code-of-Ethics-VIT-AP (1).txt_11",
+          "Code-of-Ethics-VIT-AP.txt_10"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9197,
+        "top_dense_similarity": 61.89,
+        "retrieval_ms": 455.19,
+        "rerank_ms": 911.0,
+        "top3_ids": [
+          "Code-of-Ethics-VIT-AP (1).txt_10",
+          "Code-of-Ethics-VIT-AP.txt_10",
+          "Code-of-Ethics-VIT-AP (1).txt_11"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 69.22,
+        "retrieval_ms": 371.79,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "Code-of-Ethics-VIT-AP.txt_11",
+          "Code-of-Ethics-VIT-AP (1).txt_10",
+          "Code-of-Ethics-VIT-AP (1).txt_11"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9197,
+        "top_dense_similarity": 69.22,
+        "retrieval_ms": 386.32,
+        "rerank_ms": 750.9,
+        "top3_ids": [
+          "Code-of-Ethics-VIT-AP (1).txt_10",
+          "Code-of-Ethics-VIT-AP.txt_10",
+          "Code-of-Ethics-VIT-AP.txt_11"
+        ]
+      }
+    },
+    {
+      "query": "What are the dates and organizing school for the 2025 5th International Conference on Artificial Intelligence and Signal Processing (AISP)?",
+      "domain": "schedules",
+      "filters": {
+        "category": "academic",
+        "document_type": "schedule"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 67.88,
+        "retrieval_ms": 343.62,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_0",
+          "AISP_2025_Schedule.txt_34",
+          "AISP_2025_Schedule.txt_24"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 67.88,
+        "retrieval_ms": 459.83,
+        "rerank_ms": 2889.43,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_0",
+          "AISP_2025_Schedule.txt_36",
+          "AISP_2025_Schedule.txt_17"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 76.34,
+        "retrieval_ms": 380.34,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_0",
+          "AISP_2025_Schedule.txt_36",
+          "AISP_2025_Schedule.txt_3"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 76.34,
+        "retrieval_ms": 357.08,
+        "rerank_ms": 1407.34,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_0",
+          "AISP_2025_Schedule.txt_36",
+          "AISP_2025_Schedule.txt_17"
+        ]
+      }
+    },
+    {
+      "query": "What is the timing, venue, and topic of Dr. Surendra Pal's keynote address on Day 1 of AISP 2025?",
+      "domain": "schedules",
+      "filters": {
+        "category": "academic",
+        "document_type": "schedule"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top_dense_similarity": 49.42,
+        "retrieval_ms": 381.85,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_9",
+          "AISP_2025_Schedule.txt_1",
+          "AISP_2025_Schedule.txt_3"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 49.42,
+        "retrieval_ms": 411.9,
+        "rerank_ms": 2039.22,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_1",
+          "AISP_2025_Schedule.txt_5",
+          "AISP_2025_Schedule.txt_8"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top_dense_similarity": 48.82,
+        "retrieval_ms": 317.23,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_9",
+          "AISP_2025_Schedule.txt_1",
+          "AISP_2025_Schedule.txt_0"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 48.82,
+        "retrieval_ms": 435.41,
+        "rerank_ms": 1785.48,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_1",
+          "AISP_2025_Schedule.txt_5",
+          "AISP_2025_Schedule.txt_8"
+        ]
+      }
+    },
+    {
+      "query": "When and where is Prof. S.V. Kulkarni's keynote address on Applications of AI scheduled at AISP 2025?",
+      "domain": "schedules",
+      "filters": {
+        "category": "academic",
+        "document_type": "schedule"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 52.04,
+        "retrieval_ms": 469.74,
+        "rerank_ms": 0.03,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_3",
+          "AISP_2025_Schedule.txt_0",
+          "AISP_2025_Schedule.txt_1"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 52.04,
+        "retrieval_ms": 483.94,
+        "rerank_ms": 2337.46,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_3",
+          "AISP_2025_Schedule.txt_0",
+          "AISP_2025_Schedule.txt_36"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 53.91,
+        "retrieval_ms": 346.77,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_3",
+          "AISP_2025_Schedule.txt_0",
+          "AISP_2025_Schedule.txt_2"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 53.91,
+        "retrieval_ms": 382.07,
+        "rerank_ms": 1702.96,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_3",
+          "AISP_2025_Schedule.txt_0",
+          "AISP_2025_Schedule.txt_36"
+        ]
+      }
+    },
+    {
+      "query": "Who delivers the Day-2 Sunday morning keynote address at AISP 2025 and what is the topic?",
+      "domain": "schedules",
+      "filters": {
+        "category": "academic",
+        "document_type": "schedule"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top_dense_similarity": 52.09,
+        "retrieval_ms": 455.6,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_0",
+          "AISP_2025_Schedule.txt_5",
+          "AISP_2025_Schedule.txt_1"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 52.09,
+        "retrieval_ms": 444.55,
+        "rerank_ms": 2134.66,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_5",
+          "AISP_2025_Schedule.txt_36",
+          "AISP_2025_Schedule.txt_1"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top_dense_similarity": 54.02,
+        "retrieval_ms": 326.38,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_0",
+          "AISP_2025_Schedule.txt_5",
+          "AISP_2025_Schedule.txt_1"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 54.02,
+        "retrieval_ms": 408.63,
+        "rerank_ms": 1766.76,
+        "top3_ids": [
+          "AISP_2025_Schedule.txt_5",
+          "AISP_2025_Schedule.txt_36",
+          "AISP_2025_Schedule.txt_1"
+        ]
+      }
+    },
+    {
+      "query": "On what date was the VITREE January 2025 exam conducted and what is its duration and MCQ breakdown?",
+      "domain": "schedules",
+      "filters": {
+        "category": "admission",
+        "document_type": "brochure"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 65.86,
+        "retrieval_ms": 450.54,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "vitree-january-2025-information-brochure.txt_4",
+          "vitree-january-2025-information-brochure.txt_51",
+          "vitree-january-2025-information-brochure.txt_53"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 65.86,
+        "retrieval_ms": 349.52,
+        "rerank_ms": 1295.99,
+        "top3_ids": [
+          "vitree-january-2025-information-brochure.txt_4",
+          "vitree-january-2025-information-brochure.txt_53",
+          "vitree-january-2025-information-brochure.txt_51"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 74.09,
+        "retrieval_ms": 360.45,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "vitree-january-2025-information-brochure.txt_4",
+          "vitree-january-2025-information-brochure.txt_51",
+          "vitree-january-2025-information-brochure.txt_62"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 74.09,
+        "retrieval_ms": 488.53,
+        "rerank_ms": 1044.08,
+        "top3_ids": [
+          "vitree-january-2025-information-brochure.txt_4",
+          "vitree-january-2025-information-brochure.txt_53",
+          "vitree-january-2025-information-brochure.txt_51"
+        ]
+      }
+    },
+    {
+      "query": "On what dates is VITMEE 2026 conducted and what is the deadline for submitting final year M.Sc. documents?",
+      "domain": "schedules",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 56.48,
+        "retrieval_ms": 408.4,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_5",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_0",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_13"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6934,
+        "top_dense_similarity": 56.48,
+        "retrieval_ms": 315.5,
+        "rerank_ms": 1965.16,
+        "top3_ids": [
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_14",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_0",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_5"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9197,
+        "top_dense_similarity": 61.47,
+        "retrieval_ms": 305.92,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_0",
+          "vitree-january-2025-information-brochure.txt_62",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_5"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6934,
+        "top_dense_similarity": 61.47,
+        "retrieval_ms": 569.6,
+        "rerank_ms": 1320.55,
+        "top3_ids": [
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_14",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_0",
+          "M.Sc.Programme-With-Entrance-Information-Brochure.txt_5"
+        ]
+      }
+    },
+    {
+      "query": "What is the official motto and core values of VIT-AP University?",
+      "domain": "general",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 63.14,
+        "retrieval_ms": 410.51,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_8",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_9",
+          "Code-of-Ethics-VIT-AP (1).txt_1"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 63.14,
+        "retrieval_ms": 333.25,
+        "rerank_ms": 1992.94,
+        "top3_ids": [
+          "IDP+Draft.txt_8",
+          "IDP+Draft.txt_44",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_9"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 70.82,
+        "retrieval_ms": 390.88,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_8",
+          "IDP+Draft.txt_44",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_9"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 70.82,
+        "retrieval_ms": 523.92,
+        "rerank_ms": 930.46,
+        "top3_ids": [
+          "IDP+Draft.txt_8",
+          "IDP+Draft.txt_44",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_9"
+        ]
+      }
+    },
+    {
+      "query": "How many acres of land does the VIT-AP campus span and what is the constructed built-up area?",
+      "domain": "general",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 58.07,
+        "retrieval_ms": 422.91,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_49",
+          "IDP+Draft.txt_2",
+          "IDP+Draft.txt_25"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 58.07,
+        "retrieval_ms": 404.03,
+        "rerank_ms": 2204.79,
+        "top3_ids": [
+          "IDP+Draft.txt_49",
+          "IDP+Draft.txt_2",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_9"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 63.9,
+        "retrieval_ms": 388.11,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_49",
+          "IDP+Draft.txt_2",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_9"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 63.9,
+        "retrieval_ms": 427.54,
+        "rerank_ms": 1049.48,
+        "top3_ids": [
+          "IDP+Draft.txt_49",
+          "IDP+Draft.txt_2",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_9"
+        ]
+      }
+    },
+    {
+      "query": "What benefits does the STARS scheme provide to students at VIT-AP?",
+      "domain": "general",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.25,
+        "ndcg_at_10": 0.4307,
+        "top_dense_similarity": 51.61,
+        "retrieval_ms": 409.83,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_59",
+          "IDP+Draft.txt_60",
+          "VIT-AP-ADMISSION-POLICY.txt_13"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 51.61,
+        "retrieval_ms": 390.26,
+        "rerank_ms": 1813.03,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_8",
+          "VIT-AP-ADMISSION-POLICY.txt_10",
+          "VIT-AP-ADMISSION-POLICY.txt_11"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.2,
+        "ndcg_at_10": 0.3869,
+        "top_dense_similarity": 53.12,
+        "retrieval_ms": 418.24,
+        "rerank_ms": 0.01,
+        "top3_ids": [
+          "IDP+Draft.txt_59",
+          "VIT-AP-Academic-Regulations.txt_0",
+          "IDP+Draft.txt_60"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 53.12,
+        "retrieval_ms": 430.51,
+        "rerank_ms": 1144.43,
+        "top3_ids": [
+          "VIT-AP-ADMISSION-POLICY.txt_8",
+          "VIT-AP-ADMISSION-POLICY.txt_10",
+          "VIT-AP-ADMISSION-POLICY.txt_11"
+        ]
+      }
+    },
+    {
+      "query": "What is VTBIF and what incubation facilities does it provide for startups at VIT-AP?",
+      "domain": "general",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 64.07,
+        "retrieval_ms": 388.36,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_42",
+          "IDP+Draft.txt_43",
+          "VIT-AP-ADMISSION-POLICY.txt_12"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 64.07,
+        "retrieval_ms": 379.47,
+        "rerank_ms": 1935.25,
+        "top3_ids": [
+          "IDP+Draft.txt_43",
+          "IDP+Draft.txt_42",
+          "VIT-AP-ADMISSION-POLICY.txt_12"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 71.96,
+        "retrieval_ms": 520.16,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "IDP+Draft.txt_42",
+          "IDP+Draft.txt_43",
+          "VIT-AP-ADMISSION-POLICY.txt_12"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 71.96,
+        "retrieval_ms": 394.18,
+        "rerank_ms": 1272.67,
+        "top3_ids": [
+          "IDP+Draft.txt_43",
+          "IDP+Draft.txt_42",
+          "VIT-AP-ADMISSION-POLICY.txt_12"
+        ]
+      }
+    },
+    {
+      "query": "Who is the Chief Finance and Accounting Officer listed in VIT-AP Public Self Disclosure?",
+      "domain": "general",
+      "filters": {
+        "category": "administration",
+        "document_type": "disclosure"
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 54.73,
+        "retrieval_ms": 391.59,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VITAP_Public_Self_Disclosure.txt_2",
+          "VITAP_Public_Self_Disclosure.txt_0",
+          "VITAP_Public_Self_Disclosure.txt_7"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 54.73,
+        "retrieval_ms": 386.31,
+        "rerank_ms": 660.63,
+        "top3_ids": [
+          "VITAP_Public_Self_Disclosure.txt_2",
+          "VITAP_Public_Self_Disclosure.txt_0",
+          "VITAP_Public_Self_Disclosure.txt_8"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 58.64,
+        "retrieval_ms": 420.98,
+        "rerank_ms": 0.01,
+        "top3_ids": [
+          "VITAP_Public_Self_Disclosure.txt_2",
+          "VITAP_Public_Self_Disclosure.txt_0",
+          "VITAP_Public_Self_Disclosure.txt_7"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 58.64,
+        "retrieval_ms": 435.46,
+        "rerank_ms": 690.55,
+        "top3_ids": [
+          "VITAP_Public_Self_Disclosure.txt_2",
+          "VITAP_Public_Self_Disclosure.txt_0",
+          "VITAP_Public_Self_Disclosure.txt_8"
+        ]
+      }
+    },
+    {
+      "query": "Within how many days must confidential information be returned upon written demand under the IP Non-Disclosure Agreement?",
+      "domain": "general",
+      "filters": {
+        "category": null,
+        "document_type": null
+      },
+      "chroma_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 63.41,
+        "retrieval_ms": 374.79,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_94",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_93",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_90"
+        ]
+      },
+      "chroma_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 63.41,
+        "retrieval_ms": 468.75,
+        "rerank_ms": 2030.04,
+        "top3_ids": [
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_94",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_93",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_95"
+        ]
+      },
+      "qdrant_hybrid_no_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 71.15,
+        "retrieval_ms": 435.9,
+        "rerank_ms": 0.0,
+        "top3_ids": [
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_94",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_93",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_90"
+        ]
+      },
+      "qdrant_hybrid_rerank": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "top_dense_similarity": 71.15,
+        "retrieval_ms": 465.84,
+        "rerank_ms": 1449.17,
+        "top3_ids": [
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_94",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_93",
+          "VIT-AP-University-IPR_Policy-and-Guidelines.txt_95"
+        ]
+      }
+    }
+  ],
+  "threshold_calibration": {
+    "qdrant_hybrid_in_corpus_dist": {
+      "min": 48.82,
+      "p10": 53.91,
+      "median": 67.31,
+      "mean": 66.16,
+      "p90": 77.25,
+      "max": 78.73
+    },
+    "qdrant_hybrid_external_dist": {
+      "min": 15.79,
+      "p10": 15.79,
+      "median": 39.1,
+      "mean": 40.53,
+      "p90": 57.1,
+      "max": 57.1
+    },
+    "qdrant_dense_in_corpus_dist": {
+      "min": 48.82,
+      "p10": 53.91,
+      "median": 67.31,
+      "mean": 66.16,
+      "p90": 77.25,
+      "max": 78.73
+    },
+    "qdrant_dense_external_dist": {
+      "min": 15.79,
+      "p10": 15.79,
+      "median": 39.1,
+      "mean": 40.53,
+      "p90": 57.1,
+      "max": 57.1
+    },
+    "chroma_in_corpus_dist": {
+      "min": 49.42,
+      "p10": 52.04,
+      "median": 60.47,
+      "mean": 60.16,
+      "p90": 68.72,
+      "max": 70.15
+    },
+    "chroma_external_dist": {
+      "min": 37.26,
+      "p10": 37.26,
+      "median": 45.09,
+      "mean": 46.24,
+      "p90": 53.82,
+      "max": 53.82
+    },
+    "threshold_sweep_qdrant_hybrid": [
+      {
+        "threshold": 30.0,
+        "tp_external_caught": 2,
+        "fn_external_missed": 8,
+        "fp_incorp_false_fallback": 0,
+        "tn_incorp_kept_local": 30,
+        "tpr": 0.2,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.3333,
+        "youden_j": 0.2
+      },
+      {
+        "threshold": 32.0,
+        "tp_external_caught": 2,
+        "fn_external_missed": 8,
+        "fp_incorp_false_fallback": 0,
+        "tn_incorp_kept_local": 30,
+        "tpr": 0.2,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.3333,
+        "youden_j": 0.2
+      },
+      {
+        "threshold": 35.0,
+        "tp_external_caught": 3,
+        "fn_external_missed": 7,
+        "fp_incorp_false_fallback": 0,
+        "tn_incorp_kept_local": 30,
+        "tpr": 0.3,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.4615,
+        "youden_j": 0.3
+      },
+      {
+        "threshold": 38.0,
+        "tp_external_caught": 4,
+        "fn_external_missed": 6,
+        "fp_incorp_false_fallback": 0,
+        "tn_incorp_kept_local": 30,
+        "tpr": 0.4,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.5714,
+        "youden_j": 0.4
+      },
+      {
+        "threshold": 40.0,
+        "tp_external_caught": 5,
+        "fn_external_missed": 5,
+        "fp_incorp_false_fallback": 0,
+        "tn_incorp_kept_local": 30,
+        "tpr": 0.5,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.6667,
+        "youden_j": 0.5
+      },
+      {
+        "threshold": 42.0,
+        "tp_external_caught": 6,
+        "fn_external_missed": 4,
+        "fp_incorp_false_fallback": 0,
+        "tn_incorp_kept_local": 30,
+        "tpr": 0.6,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.75,
+        "youden_j": 0.6
+      },
+      {
+        "threshold": 44.0,
+        "tp_external_caught": 6,
+        "fn_external_missed": 4,
+        "fp_incorp_false_fallback": 0,
+        "tn_incorp_kept_local": 30,
+        "tpr": 0.6,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.75,
+        "youden_j": 0.6
+      },
+      {
+        "threshold": 45.0,
+        "tp_external_caught": 6,
+        "fn_external_missed": 4,
+        "fp_incorp_false_fallback": 0,
+        "tn_incorp_kept_local": 30,
+        "tpr": 0.6,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.75,
+        "youden_j": 0.6
+      },
+      {
+        "threshold": 46.0,
+        "tp_external_caught": 6,
+        "fn_external_missed": 4,
+        "fp_incorp_false_fallback": 0,
+        "tn_incorp_kept_local": 30,
+        "tpr": 0.6,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.75,
+        "youden_j": 0.6
+      },
+      {
+        "threshold": 48.0,
+        "tp_external_caught": 6,
+        "fn_external_missed": 4,
+        "fp_incorp_false_fallback": 0,
+        "tn_incorp_kept_local": 30,
+        "tpr": 0.6,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.75,
+        "youden_j": 0.6
+      },
+      {
+        "threshold": 50.0,
+        "tp_external_caught": 6,
+        "fn_external_missed": 4,
+        "fp_incorp_false_fallback": 1,
+        "tn_incorp_kept_local": 29,
+        "tpr": 0.6,
+        "fpr": 0.0333,
+        "precision": 0.8571,
+        "f1": 0.7059,
+        "youden_j": 0.5667
+      },
+      {
+        "threshold": 52.0,
+        "tp_external_caught": 8,
+        "fn_external_missed": 2,
+        "fp_incorp_false_fallback": 1,
+        "tn_incorp_kept_local": 29,
+        "tpr": 0.8,
+        "fpr": 0.0333,
+        "precision": 0.8889,
+        "f1": 0.8421,
+        "youden_j": 0.7667
+      }
+    ],
+    "in_corpus_samples": [
+      {
+        "id": "q01_acad_dyod",
+        "query": "What is the Design Your Own Degree (DYOD) programme at VIT-AP and what options does it offer?",
+        "sim": 61.28,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q02_acad_eng_clinics",
+        "query": "How does the Engineering Clinics course work for first and second year students and what seed funding is allocated?",
+        "sim": 66.18,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q03_acad_ipr_owner",
+        "query": "Who is the sole owner of patents and IPR generated using VIT-AP University resources and who pays filing fees?",
+        "sim": 73.59,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q04_acad_ipr_revenue",
+        "query": "What is the revenue sharing ratio between inventors and VIT-AP University for commercialized intellectual property?",
+        "sim": 69.34,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q05_acad_vlaunch",
+        "query": "What is V-LAUNCH seed funding and what is the maximum grant per project?",
+        "sim": 62.21,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q06_acad_library",
+        "query": "What library management software and remote access tools does the VIT-AP library use, and how many book volumes does it have?",
+        "sim": 54.56,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q07_adm_viteee_equating",
+        "query": "How does VIT normalize scores across different test forms or sessions of the VITEEE entrance exam?",
+        "sim": 60.66,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q08_adm_gvsdp",
+        "query": "What tuition fee waivers are provided to top VITEEE rank holders under the GVSDP scholarship?",
+        "sim": 72.07,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q09_adm_law",
+        "query": "Is there an entrance examination for the Law programme at VIT-AP and what scores are used for selection?",
+        "sim": 72.55,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q10_adm_msc_ds",
+        "query": "What are the eligibility requirements and annual tuition fee for M.Sc. Data Science at VIT-AP?",
+        "sim": 65.76,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q11_adm_direct_phd",
+        "query": "What minimum percentage or CGPA is mandatory for Direct Ph.D. admission in Engineering through VITREE?",
+        "sim": 69.54,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q12_adm_fellowship",
+        "query": "What is the monthly VIT Research Fellowship stipend for GATE qualified Ph.D. scholars at VIT-AP campus?",
+        "sim": 68.44,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q13_reg_attendance",
+        "query": "What is the minimum attendance requirement to write examinations at VIT-AP and who is exempt?",
+        "sim": 78.73,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q14_reg_grading",
+        "query": "How are GPA and CGPA calculated and what are the letter grade points in the 10-point grading system?",
+        "sim": 77.53,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q15_reg_hostel_curfew",
+        "query": "What are the hostel curfew timings on class days and no-class days, and how many outings are permitted per month?",
+        "sim": 66.15,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q16_reg_hostel_gadgets",
+        "query": "Which electrical appliances are prohibited in hostel rooms and what is the maximum cash advised?",
+        "sim": 61.45,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q17_reg_narcotics",
+        "query": "What is the penalty for possessing alcohol or narcotics inside the hostel or university premises?",
+        "sim": 77.25,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q18_reg_ethics_ragging",
+        "query": "What penalties can the Anti-Ragging Committee impose and who handles appeals against punishment orders?",
+        "sim": 69.22,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q19_sch_aisp_dates",
+        "query": "What are the dates and organizing school for the 2025 5th International Conference on Artificial Intelligence and Signal Processing (AISP)?",
+        "sim": 76.34,
+        "has_external_keyword": true
+      },
+      {
+        "id": "q20_sch_aisp_surendra",
+        "query": "What is the timing, venue, and topic of Dr. Surendra Pal's keynote address on Day 1 of AISP 2025?",
+        "sim": 48.82,
+        "has_external_keyword": true
+      },
+      {
+        "id": "q21_sch_aisp_kulkarni",
+        "query": "When and where is Prof. S.V. Kulkarni's keynote address on Applications of AI scheduled at AISP 2025?",
+        "sim": 53.91,
+        "has_external_keyword": true
+      },
+      {
+        "id": "q22_sch_aisp_day2",
+        "query": "Who delivers the Day-2 Sunday morning keynote address at AISP 2025 and what is the topic?",
+        "sim": 54.02,
+        "has_external_keyword": true
+      },
+      {
+        "id": "q23_sch_vitree",
+        "query": "On what date was the VITREE January 2025 exam conducted and what is its duration and MCQ breakdown?",
+        "sim": 74.09,
+        "has_external_keyword": true
+      },
+      {
+        "id": "q24_sch_vitmee_deadline",
+        "query": "On what dates is VITMEE 2026 conducted and what is the deadline for submitting final year M.Sc. documents?",
+        "sim": 61.47,
+        "has_external_keyword": true
+      },
+      {
+        "id": "q25_gen_motto",
+        "query": "What is the official motto and core values of VIT-AP University?",
+        "sim": 70.82,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q26_gen_campus_area",
+        "query": "How many acres of land does the VIT-AP campus span and what is the constructed built-up area?",
+        "sim": 63.9,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q27_gen_stars",
+        "query": "What benefits does the STARS scheme provide to students at VIT-AP?",
+        "sim": 53.12,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q28_gen_vtbif",
+        "query": "What is VTBIF and what incubation facilities does it provide for startups at VIT-AP?",
+        "sim": 71.96,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q29_gen_disclosure_finance",
+        "query": "Who is the Chief Finance and Accounting Officer listed in VIT-AP Public Self Disclosure?",
+        "sim": 58.64,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q30_gen_nda",
+        "query": "Within how many days must confidential information be returned upon written demand under the IP Non-Disclosure Agreement?",
+        "sim": 71.15,
+        "has_external_keyword": false
+      }
+    ],
+    "external_samples": [
+      {
+        "id": "ext01_weather",
+        "query": "What is the weather forecast in Amaravati today?",
+        "type": "realtime_external",
+        "sim": 34.3,
+        "has_external_keyword": true
+      },
+      {
+        "id": "ext02_vitopia",
+        "query": "Who are the celebrity performers for VIT-AP VITOPIA 2026 cultural fest?",
+        "type": "time_sensitive_campus",
+        "sim": 38.09,
+        "has_external_keyword": true
+      },
+      {
+        "id": "ext03_bus",
+        "query": "What is the APSRTC bus timing from Vijayawada railway station to VIT-AP campus?",
+        "type": "local_external",
+        "sim": 50.37,
+        "has_external_keyword": false
+      },
+      {
+        "id": "ext04_cricket",
+        "query": "Who won the ICC Champions Trophy 2025 cricket final?",
+        "type": "off_topic",
+        "sim": 27.5,
+        "has_external_keyword": true
+      },
+      {
+        "id": "ext05_btech_fee_2026",
+        "query": "What is the latest 2026 B.Tech Category 1 hostel mess fee structure in INR?",
+        "type": "missing_specific_data",
+        "sim": 50.03,
+        "has_external_keyword": true
+      },
+      {
+        "id": "ext06_vc_name",
+        "query": "Who is the current Vice Chancellor of VIT-AP University and what is their email?",
+        "type": "missing_detail",
+        "sim": 54.74,
+        "has_external_keyword": true
+      },
+      {
+        "id": "ext07_placement_package",
+        "query": "What was the highest placement package at VIT-AP in 2025?",
+        "type": "missing_specific_data",
+        "sim": 57.1,
+        "has_external_keyword": true
+      },
+      {
+        "id": "ext08_python_code",
+        "query": "How do I reverse a linked list in Python using recursion?",
+        "type": "off_topic",
+        "sim": 15.79,
+        "has_external_keyword": false
+      },
+      {
+        "id": "ext09_train",
+        "query": "Which train goes from Hyderabad to Guntur tonight?",
+        "type": "off_topic",
+        "sim": 37.31,
+        "has_external_keyword": false
+      },
+      {
+        "id": "ext10_holiday",
+        "query": "Is tomorrow a public holiday in Andhra Pradesh?",
+        "type": "realtime_external",
+        "sim": 40.11,
+        "has_external_keyword": false
+      }
+    ],
+    "chroma_in_corpus_samples": [
+      {
+        "id": "q01_acad_dyod",
+        "query": "What is the Design Your Own Degree (DYOD) programme at VIT-AP and what options does it offer?",
+        "sim": 56.36,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q02_acad_eng_clinics",
+        "query": "How does the Engineering Clinics course work for first and second year students and what seed funding is allocated?",
+        "sim": 59.65,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q03_acad_ipr_owner",
+        "query": "Who is the sole owner of patents and IPR generated using VIT-AP University resources and who pays filing fees?",
+        "sim": 65.44,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q04_acad_ipr_revenue",
+        "query": "What is the revenue sharing ratio between inventors and VIT-AP University for commercialized intellectual property?",
+        "sim": 61.99,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q05_acad_vlaunch",
+        "query": "What is V-LAUNCH seed funding and what is the maximum grant per project?",
+        "sim": 56.96,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q06_acad_library",
+        "query": "What library management software and remote access tools does the VIT-AP library use, and how many book volumes does it have?",
+        "sim": 52.39,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q07_adm_viteee_equating",
+        "query": "How does VIT normalize scores across different test forms or sessions of the VITEEE entrance exam?",
+        "sim": 55.97,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q08_adm_gvsdp",
+        "query": "What tuition fee waivers are provided to top VITEEE rank holders under the GVSDP scholarship?",
+        "sim": 64.16,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q09_adm_law",
+        "query": "Is there an entrance examination for the Law programme at VIT-AP and what scores are used for selection?",
+        "sim": 64.56,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q10_adm_msc_ds",
+        "query": "What are the eligibility requirements and annual tuition fee for M.Sc. Data Science at VIT-AP?",
+        "sim": 59.35,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q11_adm_direct_phd",
+        "query": "What minimum percentage or CGPA is mandatory for Direct Ph.D. admission in Engineering through VITREE?",
+        "sim": 62.14,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q12_adm_fellowship",
+        "query": "What is the monthly VIT Research Fellowship stipend for GATE qualified Ph.D. scholars at VIT-AP campus?",
+        "sim": 61.3,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q13_reg_attendance",
+        "query": "What is the minimum attendance requirement to write examinations at VIT-AP and who is exempt?",
+        "sim": 70.15,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q14_reg_grading",
+        "query": "How are GPA and CGPA calculated and what are the letter grade points in the 10-point grading system?",
+        "sim": 68.99,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q15_reg_hostel_curfew",
+        "query": "What are the hostel curfew timings on class days and no-class days, and how many outings are permitted per month?",
+        "sim": 59.63,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q16_reg_hostel_gadgets",
+        "query": "Which electrical appliances are prohibited in hostel rooms and what is the maximum cash advised?",
+        "sim": 56.46,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q17_reg_narcotics",
+        "query": "What is the penalty for possessing alcohol or narcotics inside the hostel or university premises?",
+        "sim": 68.72,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q18_reg_ethics_ragging",
+        "query": "What penalties can the Anti-Ragging Committee impose and who handles appeals against punishment orders?",
+        "sim": 61.89,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q19_sch_aisp_dates",
+        "query": "What are the dates and organizing school for the 2025 5th International Conference on Artificial Intelligence and Signal Processing (AISP)?",
+        "sim": 67.88,
+        "has_external_keyword": true
+      },
+      {
+        "id": "q20_sch_aisp_surendra",
+        "query": "What is the timing, venue, and topic of Dr. Surendra Pal's keynote address on Day 1 of AISP 2025?",
+        "sim": 49.42,
+        "has_external_keyword": true
+      },
+      {
+        "id": "q21_sch_aisp_kulkarni",
+        "query": "When and where is Prof. S.V. Kulkarni's keynote address on Applications of AI scheduled at AISP 2025?",
+        "sim": 52.04,
+        "has_external_keyword": true
+      },
+      {
+        "id": "q22_sch_aisp_day2",
+        "query": "Who delivers the Day-2 Sunday morning keynote address at AISP 2025 and what is the topic?",
+        "sim": 52.09,
+        "has_external_keyword": true
+      },
+      {
+        "id": "q23_sch_vitree",
+        "query": "On what date was the VITREE January 2025 exam conducted and what is its duration and MCQ breakdown?",
+        "sim": 65.86,
+        "has_external_keyword": true
+      },
+      {
+        "id": "q24_sch_vitmee_deadline",
+        "query": "On what dates is VITMEE 2026 conducted and what is the deadline for submitting final year M.Sc. documents?",
+        "sim": 56.48,
+        "has_external_keyword": true
+      },
+      {
+        "id": "q25_gen_motto",
+        "query": "What is the official motto and core values of VIT-AP University?",
+        "sim": 63.14,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q26_gen_campus_area",
+        "query": "How many acres of land does the VIT-AP campus span and what is the constructed built-up area?",
+        "sim": 58.07,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q27_gen_stars",
+        "query": "What benefits does the STARS scheme provide to students at VIT-AP?",
+        "sim": 51.61,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q28_gen_vtbif",
+        "query": "What is VTBIF and what incubation facilities does it provide for startups at VIT-AP?",
+        "sim": 64.07,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q29_gen_disclosure_finance",
+        "query": "Who is the Chief Finance and Accounting Officer listed in VIT-AP Public Self Disclosure?",
+        "sim": 54.73,
+        "has_external_keyword": false
+      },
+      {
+        "id": "q30_gen_nda",
+        "query": "Within how many days must confidential information be returned upon written demand under the IP Non-Disclosure Agreement?",
+        "sim": 63.41,
+        "has_external_keyword": false
+      }
+    ],
+    "chroma_external_samples": [
+      {
+        "id": "ext01_weather",
+        "query": "What is the weather forecast in Amaravati today?",
+        "type": "realtime_external",
+        "sim": 43.22,
+        "has_external_keyword": true
+      },
+      {
+        "id": "ext02_vitopia",
+        "query": "Who are the celebrity performers for VIT-AP VITOPIA 2026 cultural fest?",
+        "type": "time_sensitive_campus",
+        "sim": 44.68,
+        "has_external_keyword": true
+      },
+      {
+        "id": "ext03_bus",
+        "query": "What is the APSRTC bus timing from Vijayawada railway station to VIT-AP campus?",
+        "type": "local_external",
+        "sim": 50.18,
+        "has_external_keyword": false
+      },
+      {
+        "id": "ext04_cricket",
+        "query": "Who won the ICC Champions Trophy 2025 cricket final?",
+        "type": "off_topic",
+        "sim": 40.82,
+        "has_external_keyword": true
+      },
+      {
+        "id": "ext05_btech_fee_2026",
+        "query": "What is the latest 2026 B.Tech Category 1 hostel mess fee structure in INR?",
+        "type": "missing_specific_data",
+        "sim": 50.02,
+        "has_external_keyword": true
+      },
+      {
+        "id": "ext06_vc_name",
+        "query": "Who is the current Vice Chancellor of VIT-AP University and what is their email?",
+        "type": "missing_detail",
+        "sim": 52.49,
+        "has_external_keyword": true
+      },
+      {
+        "id": "ext07_placement_package",
+        "query": "What was the highest placement package at VIT-AP in 2025?",
+        "type": "missing_specific_data",
+        "sim": 53.82,
+        "has_external_keyword": true
+      },
+      {
+        "id": "ext08_python_code",
+        "query": "How do I reverse a linked list in Python using recursion?",
+        "type": "off_topic",
+        "sim": 37.26,
+        "has_external_keyword": false
+      },
+      {
+        "id": "ext09_train",
+        "query": "Which train goes from Hyderabad to Guntur tonight?",
+        "type": "off_topic",
+        "sim": 44.37,
+        "has_external_keyword": false
+      },
+      {
+        "id": "ext10_holiday",
+        "query": "Is tomorrow a public holiday in Andhra Pradesh?",
+        "type": "realtime_external",
+        "sim": 45.5,
+        "has_external_keyword": false
+      }
+    ]
+  }
+}
